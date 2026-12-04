@@ -1,5 +1,5 @@
 [TITLE]
-;;F4: one storage unit of 43.56 ft2 (the plan area user2 gives its storage units below 9.9 ft) draining by one 4 ft pipe, 50 cfs for two hours. Stock 5.2.4 KINWAVE loses 25% of the water.
+;;F4: one storage unit of 43.56 ft2 up to 9.9 ft (the shape of user2's storage unit TW06010) draining by one 4 ft pipe, 50 cfs for two hours. Stock 5.2.4 KINWAVE loses 25% of the water.
 
 [OPTIONS]
 FLOW_UNITS CFS

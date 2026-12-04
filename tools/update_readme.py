@@ -31,20 +31,29 @@ if S.get('passes'):
 Wf = S.get('whatif')
 if Wf:
     codes = ', '.join(f"ERROR {k} ×{v}" for k, v in sorted(Wf['census_error_codes'].items(), key=lambda kv: -kv[1]))
-    L += ['', f"**What-if: every DYNWAVE corpus model switched to KINWAVE** (`tools/corpus_gate.py --force-routing KINWAVE --modes {','.join(Wf.get('modes', ['11']))}`, interface-file models left out; rules {', '.join({'11': 'HEAD', '21': 'CAPACITY', '31': 'AREA'}[m] for m in Wf.get('modes', ['11']))}, loops iterated). Not how these models were built; it measures how often a real network has a fork or a loop.", '',
+    V2 = Wf.get('v12') or {}
+    L += ['', f"**What-if: every DYNWAVE corpus model switched to KINWAVE** (`tools/corpus_gate.py --force-routing KINWAVE --modes {','.join(Wf.get('modes', ['11']))}{',111' if V2 else ''}`, interface-file models left out; rules {', '.join({'11': 'HEAD', '21': 'CAPACITY', '31': 'AREA'}[m] for m in Wf.get('modes', ['11']))}, loops iterated{'; mode 111 is HEAD with adverse conduits reversed' if V2 else ''}). Not how these models were built; it measures how often a real network has a fork, a loop, a regulator leaving a manhole or a conduit drawn uphill." + (f" The {V2['rerun']:,} models stock refuses were rerun on engine v1.2 (4 December 2026); the {Wf['stock_ran']:,} it runs cannot reach the v1.2 code." if V2 else ''), '',
           '| | Models |', '|---|---|',
           f"| Switched to KINWAVE | {Wf['models']:,} |",
           f"| Stock runs it | {Wf['stock_ran']:,} (swmm5-kw identical in {Wf['identical']:,}, different in {Wf['different']}) |",
-          f"| Stock stops on another input check (not a fork or loop) | {Wf['stock_other_errors']:,} (swmm5-kw gives the same report) |",
-          f"| Stock refuses with ERROR 133 or 131 | {Wf['census']:,} |",
-          f"| ... and swmm5-kw runs it to the end | {Wf['census_ran']:,} (per network, a median of {Wf['split_median']:g} split junction{'' if Wf['split_median'] == 1 else 's'} and {Wf['loop_median']:g} loop-closing link{'' if Wf['loop_median'] == 1 else 's'}, at most {Wf['split_max']:g} and {Wf['loop_max']:g}; routing continuity error beyond ±1% in {Wf['cont_over_1']}) |",
-          f"| ... and swmm5-kw then stops on another check | {Wf['census_error']:,}" + (f" ({codes})" if codes else '') + ' |',
-          f"| Inconclusive or stock crashes | {Wf['inconclusive'] + Wf['crash_same']} |"]
+          f"| Stock stops on another input check (not a fork, loop, regulator or adverse slope) | {Wf['stock_other_errors']:,} (swmm5-kw gives the same report) |"]
+    if V2:
+        rb = V2['refused_by']
+        L += [f"| Stock refuses with ERROR 133, 131, 139 or 115 | {Wf['census']:,} (133 in {rb['133']:,}, 131 in {rb['131']:,}, 139 in {rb['139']:,}, 115 in {rb['115']:,}; a model can have several) |",
+              f"| ... and swmm5-kw runs it to the end, adverse conduits refused | {Wf['census_ran']:,} (per network, a median of {Wf['split_median']:g} split junction{'' if Wf['split_median'] == 1 else 's'} and {Wf['loop_median']:g} loop-closing link{'' if Wf['loop_median'] == 1 else 's'}, at most {Wf['split_max']:g} and {Wf['loop_max']:g}; routing continuity error beyond ±1% in {Wf['cont_over_1']}) |",
+              f"| ... and swmm5-kw runs it to the end with adverse conduits reversed | {V2['ran_reverse']:,} |",
+              f"| ... and swmm5-kw still stops, reversal on | {Wf['census'] - V2['ran_reverse']:,} (" + ', '.join(f"{'time cap' if k == 'timeout' else 'ERROR ' + k} ×{v}" for k, v in sorted(V2['reverse_stops'].items(), key=lambda kv: -kv[1])) + ") |"]
+    else:
+        L += [f"| Stock refuses with ERROR 133 or 131 | {Wf['census']:,} |",
+              f"| ... and swmm5-kw runs it to the end | {Wf['census_ran']:,} |",
+              f"| ... and swmm5-kw then stops on another check | {Wf['census_error']:,}" + (f" ({codes})" if codes else '') + ' |']
+    L.append(f"| Inconclusive or stock crashes | {Wf['inconclusive'] + Wf['crash_same']} |")
+    if V2: L += ['', 'Still refused with reversal on: ERROR 141 (an outfall with more than one connection), ERROR 133 where a fork has a pump among its outlets, ERROR 139 where a regulator leaves a divider or a junction that also has a pump, ERROR 107, and one run at the 120 s cap. The v1.1 networks among the rerun models (those v1.1 already routed) give the same continuity and run statistics in all three rules under v1.2.']
 OL = os.path.join(R, 'results', 'whatif_outliers.json'); VCp = os.path.join(R, 'results', 'version_check.json')
 if Wf and os.path.exists(OL):
     import collections
     O = json.load(open(OL)); cc = collections.Counter(o['cause'] for o in O)
-    L += ['', f"The {len(O)} largest continuity errors among the switched models, traced with `tools/conduit_balance.sh` (`results/whatif_outliers.json`): "
+    L += ['', f"In the v1.1 pass (the 234 networks it routed), the {len(O)} largest continuity errors among the switched models, traced with `tools/conduit_balance.sh` (`results/whatif_outliers.json`): "
           f"{cc.get('F1 at capacity', 0)} make water in conduits pinned at capacity (finding 1), {cc.get('F3 flat conduits', 0)} in flat conduits that never fill (finding 3), "
           f"{cc.get('model (stock DW also fails)', 0)} {'fails' if cc.get('model (stock DW also fails)', 0) == 1 else 'fail'} under stock DYNWAVE as well, {cc.get('not attributed (no conduit imbalance found)', 0) + cc.get('not attributed', 0)} not attributed. Three were made into trees and run through stock 5.2.4 (`results/tree_tests.md`)."]
 if os.path.exists(VCp):

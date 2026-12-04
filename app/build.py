@@ -40,6 +40,12 @@ def main():
     D, S = essay.load_data()
     G = json.load(open(os.path.join(R, 'results', 'gates.json')))
     B = essay.blocks(D, S)
+    meta = B[0][1] if B and B[0][0] == 'meta' else {}
+    # the Doc standard: a unique section, three to five questions answered at the end, three or more related apps
+    assert meta.get('unique'), 'essay: "What is unique about this app" is missing'
+    assert 3 <= len(meta.get('questions', [])) <= 5, 'essay: needs three to five opening questions'
+    assert len(meta.get('related', [])) >= 3 and all(u.startswith('https://') and u.endswith('.netlify.app') for _, u, _, _ in meta['related']), 'essay: related topics'
+    assert any(b[0] == 'h2' and b[1] == 'Answers to the opening questions' for b in B), 'essay: answers missing'
     essay_html = essay.to_html(B, {k: (lambda P, f=f: f(P, D)) for k, f in figures.FIGS.items()}, figures.APP)
     # docx sources: blocks as JSON, figures as light-theme SVG
     out = os.path.join(HERE, 'doc', 'out'); os.makedirs(out, exist_ok=True)

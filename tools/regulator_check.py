@@ -107,6 +107,10 @@ for f in nets:
         if meth == 'STEADY' and f in analytic:
             o = outread.read(on['out']); outs = model_outlets(inp); qin = o['node'](o['nodes'].index('J1'), 4)
             fl = {k: o['link'](o['links'].index(k), 0) for k, _ in outs}; bad = 0
+            if f == 'weir_overflow.inp':   # the Doc essay's figure: engine against the independent split
+                FIG = dict(network=f, qin=[round(x, 5) for x in qin], engine={k: [round(x, 5) for x in v] for k, v in fl.items()},
+                           python={k: [round(split(outs, q)[k], 5) for q in [i * 0.25 for i in range(0, 181)]] for k, _ in outs},
+                           python_q=[i * 0.25 for i in range(0, 181)])
             for k in range(o['periods']):
                 exp = split(outs, qin[k]); nper += 1
                 for name in fl:
@@ -161,6 +165,8 @@ for meth in ('KINWAVE', 'STEADY'):
 dw = run(STOCK, routed(bk, 'DYNWAVE'), tag='d'); o = outread.read(dw['out']); c2 = o['link'](o['links'].index('C2'), 0)
 say(min(c2) < 0 and max(c2) <= 1e-6, f'adverse_backwards.inp DYNWAVE in stock 5.2.4 reports C2 negative too (min {min(c2):.3f} cfs): same sign convention')
 
+import json
+if 'FIG' in globals(): json.dump(FIG, open(os.path.join(R, 'results', 'regulator_fig.json'), 'w'))
 print('\n'.join(lines))
 print(f'regulator gate: {len(lines)} checks, {len(fails)} failures; {nper} periods split independently, largest difference {worst:.2e} cfs')
 sys.exit(1 if fails else 0)

@@ -142,6 +142,17 @@ Three new checks, all run by `tools/gates.py` or beside it:
 The WebAssembly gate now runs the regulator networks too, in five settings including reversal:
 115 of 115 `.out` files byte-identical to the native musl build.
 
+**The what-if pass, rerun.** The 1,799 switched models stock 5.2.4 refuses were rerun on v1.2 in
+modes 11, 21, 31 and 111 (HEAD with adverse conduits reversed); the 1,412 it runs cannot reach the
+v1.2 code (they have no regulator leaving a junction and no adverse conduit, or stock would stop
+them). Of 1,460 models stock refuses with ERROR 133, 131, 139 or 115, v1.2 runs 371 to the end in
+all three rules with adverse conduits refused (v1.1: 234) and 1,150 with them reversed. The 234
+networks v1.1 routed give the same routing continuity and the same `swmm_getKwStats` in all three
+rules under v1.2. One run with reversal hit the 120 s cap (`SWMM5_NCIMM/669_Subs_4500_Nodes.inp`,
+which stock dynamic wave does not finish in 300 s either). No native KINWAVE or STEADY model in
+the corpus has a regulator leaving a junction or an adverse conduit, so the KINWAVE/STEADY,
+DYNWAVE and interface-file passes, which v1.2 cannot change, were not rerun.
+
 ## Comparison with dynamic wave
 
 `tools/figure_runs.py` runs the split and loop networks under swmm5-kw and under stock dynamic

@@ -352,5 +352,48 @@ def fig_timeaxis(P, D):
     s += T(14, 228, 'Six hourly reporting periods. SWMM writes the first at the end of hour 1, not at hour 0; the axis runs from the report start to the last sample.', P, 11, 'dim')
     return _svg(W, H, s, 'Six hourly samples on the time axis, v1.0 and v1.1')
 
+# ---------------------------------------------------------------- v1.2: a pipe and an overflow weir share one level
+def fig_weirsplit(P, D):
+    G = D['regfig']; W, H = 760, 320; X0, X1, Y0, Y1 = 64, 600, 16, 262
+    qmax = 40.0; fx = lambda q: X0 + (X1 - X0) * q / qmax; fy = lambda v: Y0 + (Y1 - Y0) * (25 - v) / 25
+    s = axes(P, X0, Y0, X1, Y1, [0, 10, 20, 30, 40], [0, 5, 10, 15, 20, 25], fx, fy, 'flow arriving at junction J1 (cfs)', 'flow in each outlet (cfs)')
+    pts = [(q, i) for i, q in enumerate(G['python_q']) if q <= qmax]
+    for k, col, lab in (('C1', 'kw', 'C1, channel'), ('W1', 'a', 'W1, weir')):
+        s += path('M' + 'L'.join(f'{fx(q):.1f} {fy(G["python"][k][i]):.1f}' for q, i in pts), P, col, 2.2)
+        for q, v in zip(G['qin'], G['engine'][k]): s += circle(fx(q), fy(v), 3.2, P, 'face', col, 1.5)
+        v_end = G['python'][k][pts[-1][1]]; s += T(X1 + 10, fy(v_end) + 4, lab, P, 12, col, weight=600)
+    cap = max(G['engine']['C1'])
+    s += line(X0, fy(cap), X1, fy(cap), P, 'kw', 1, '4 4') + T(fx(0.5), fy(cap) - 6, f'channel capacity {cap:.2f} cfs', P, 11, 'kw')
+    s += T(X0 + 6, Y0 + 12, 'rings: swmm5-kw, every 15-minute report (STEADY)', P, 11, 'dim') + T(X0 + 6, Y0 + 26, 'lines: the same split worked out in Python from the equations', P, 11, 'dim')
+    return _svg(W, H, s, 'Junction with a channel and an overflow weir: engine against an independent calculation')
+
+
+# ---------------------------------------------------------------- v1.2: OWA user1 to user5 against stock dynamic wave
+def fig_owa(P, D):
+    J = D['owa']['networks']; W, H = 760, 300; X0, X1, Y0, Y1 = 120, 740, 30, 250
+    lo, hi = -60, 110; fx = lambda v: X0 + (X1 - X0) * (v - lo) / (hi - lo)
+    names = list(J.keys()); dy = (Y1 - Y0) / len(names)
+    s = ''
+    for v in (-50, -25, 0, 25, 50, 75, 100):
+        s += line(fx(v), Y0 - 6, fx(v), Y1, P, 'line' if v else 'dim', 1) + T(fx(v), Y1 + 16, f'{v:+d}%' if v else '0', P, 11, 'dim', 'middle')
+    s += T((X0 + X1) / 2, Y1 + 34, 'kinematic wave against stock 5.2.4 dynamic wave on the original file', P, 11.5, 'dim', 'middle')
+    for i, n in enumerate(names):
+        y = Y0 + dy * (i + 0.5); rec = J[n]
+        k = rec['KINWAVE | HEAD + loops + reversal']; st = rec['KINWAVE | stock 5.2.4']
+        s += T(X0 - 10, y + 4, n.replace('.inp', ''), P, 12, 'ink', 'end', 600)
+        if k.get('vs_dw'):
+            o, pk = k['vs_dw']['outflow_pct'], k['vs_dw']['peak_pct']
+            s += line(fx(o), y - 6, fx(pk), y + 6, P, 'line', 1)
+            s += f'<rect x="{fx(o) - 4:.1f}" y="{y - 10:.1f}" width="8" height="8" style="fill:{P["kw"]}"/>'
+            s += circle(fx(pk), y + 6, 4.2, P, 'face', 'kw', 1.6)
+            tag = 'stock runs it too' if not st.get('errors') else 'stock: ERROR ' + ', '.join(map(str, st['errors']))
+            right = max(fx(o), fx(pk)) + 10
+            s += T(right, y + 2, tag, P, 10.5, 'dim') if right < X1 - 150 else T(min(fx(o), fx(pk)) - 10, y + 2, tag, P, 10.5, 'dim', 'end')
+    s += f'<rect x="{X0:.1f}" y="6" width="8" height="8" style="fill:{P["kw"]}"/>' + T(X0 + 12, 14, 'volume leaving at the outfalls', P, 11, 'ink')
+    s += circle(X0 + 230, 10, 4.2, P, 'face', 'kw', 1.6) + T(X0 + 240, 14, 'peak of the summed outfall inflow', P, 11, 'ink')
+    return _svg(W, H, s, 'OWA user1 to user5 under kinematic wave against stock dynamic wave')
+
+
 FIGS = dict(tree=fig_tree, head=fig_head, sfactor=fig_sfactor, shares=fig_shares, hydro=fig_hydro,
-            loopstep=fig_loopstep, backwards=fig_backwards, chain=fig_chain, peaks=fig_peaks, corpus=fig_corpus, flat=fig_flat, fanout=fig_fanout, timeaxis=fig_timeaxis)
+            loopstep=fig_loopstep, backwards=fig_backwards, chain=fig_chain, peaks=fig_peaks, corpus=fig_corpus, flat=fig_flat, fanout=fig_fanout, timeaxis=fig_timeaxis,
+            weirsplit=fig_weirsplit, owa=fig_owa)

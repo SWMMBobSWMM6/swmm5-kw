@@ -208,31 +208,32 @@
   ],
   "models": 3218,
   "cont_over_1_by_rule": {
-   "11": 60,
-   "21": 63,
-   "31": 79
+   "11": 110,
+   "21": 113,
+   "31": 130
   },
-  "census": 925,
-  "census_ran": 234,
-  "census_error": 691,
+  "census": 1460,
+  "census_ran": 371,
+  "census_error": 1089,
   "census_error_codes": {
-   "115": 583,
-   "133": 323,
-   "139": 357,
-   "141": 12
+   "115": 1058,
+   "107": 2,
+   "139": 7,
+   "133": 79,
+   "141": 13
   },
   "stock_ran": 1412,
   "identical": 1412,
-  "stock_other_errors": 874,
+  "stock_other_errors": 339,
   "different": 0,
   "inconclusive": 1,
   "crash_same": 6,
   "split_median": 1.0,
   "loop_median": 0.0,
-  "split_max": 15,
-  "loop_max": 8,
-  "cont_median_abs": 0.167,
-  "cont_over_1": 60,
+  "split_max": 26,
+  "loop_max": 11,
+  "cont_median_abs": 0.247,
+  "cont_over_1": 110,
   "ran": [
    {
     "inp": "OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_reverse-positive.inp",
@@ -241,10 +242,172 @@
     "continuity": "0.000"
    },
    {
+    "inp": "OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/sentinel_outlet_neg_crest.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-09-outlet-only-junction-depth-frozen/NUM-09_outlet-junction.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.247"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-10-ideal-pump-dummy-link-order/NUM-10_ideal-pump.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.054"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/6-api/API-01-settings-before-start-reset/API-01_forcing.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_xsect-below-weirs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.177"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-10-ideal-pump-dummy-link-order/NUM-10_dummy-conduit.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.054"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_xsect-above-weirs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.719"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_time-eq.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.247"
+   },
+   {
     "inp": "OpenSWMM_Code_Review_2026/4-io/IO-56-normal-flow-limited-when-dry/IO-56_overflow.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-0.451"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_no-subcatch.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.247"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt10.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.994"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-53-rule-step-uses-routing-step/NUM-53_pid-rt60.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.459"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs30.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.393"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_p-rs60.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.443"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/1-numerical/NUM-52-pid-steady-error-reset/NUM-52_pi-small-error.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.454"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_pump-minus-one.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.276"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/2-conceptual/CON-22-pump-status-on-needs-setting-one/CON-22_pump-half-speed.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.368"
+   },
+   {
+    "inp": "OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/force_legacy.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.329"
+   },
+   {
+    "inp": "OpenSWMM_Engine_Test_Decks/tests/parity/corpus/decks/orif_legacy.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.329"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/2-conceptual/CON-23-control-only-gage-never-updated/CON-23_with-subcatch.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.247"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_modulated.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.275"
+   },
+   {
+    "inp": "OpenSWMM_Code_Review_2026/4-io/IO-30-rule-variable-prefix-match/IO-30_prefix-names.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "OWA_ROUTING/routing_orifice.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.277"
+   },
+   {
+    "inp": "OWA_ROUTING/routing_weir_transverse.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.277"
+   },
+   {
+    "inp": "XPSWMM/WHIT.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/SNOWJOB.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "OWA_ROUTING/routing_outlet_rating.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.277"
+   },
+   {
+    "inp": "XPSWMM/exq1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
    },
    {
     "inp": "XPSWMM/GRAY1.inp",
@@ -269,6 +432,54 @@
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-1.151"
+   },
+   {
+    "inp": "XPSWMM/TH23SPI4.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/BIGXP1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-51.193"
+   },
+   {
+    "inp": "XPSWMM/WQ_VOR~1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.003"
+   },
+   {
+    "inp": "XPSWMM/RUN7.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-51.193"
+   },
+   {
+    "inp": "XPSWMM/FT2.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/FT3.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/FUNCONE.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "4.348"
+   },
+   {
+    "inp": "OWA_ROUTING/routing_combo_all_links.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.066"
    },
    {
     "inp": "XPSWMM/trqsplit.inp",
@@ -299,6 +510,12 @@
     "split": 1.0,
     "loops": 2.0,
     "continuity": "-0.070"
+   },
+   {
+    "inp": "Hydraulics/orifice_rectangular_box_comparison.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.237"
    },
    {
     "inp": "XPSWMM/HASAN.inp",
@@ -361,6 +578,42 @@
     "continuity": "-0.139"
    },
    {
+    "inp": "XPSWMM/MPORF.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/LAUR&T1(1).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/LAUR&T1(2).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/flxalloy.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/LAUR&T1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/CLAY.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.044"
+   },
+   {
     "inp": "XPSWMM/FUBAR.inp",
     "split": 1.0,
     "loops": 2.0,
@@ -407,6 +660,12 @@
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-0.217"
+   },
+   {
+    "inp": "XPSWMM/LAKE3.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.145"
    },
    {
     "inp": "XPSWMM/EXMGD1.inp",
@@ -499,6 +758,24 @@
     "continuity": "0.002"
    },
    {
+    "inp": "XPSWMM/WARDR1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.840"
+   },
+   {
+    "inp": "XPSWMM/OGDEN1.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.023"
+   },
+   {
+    "inp": "XPSWMM/OGDEN.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.044"
+   },
+   {
     "inp": "XPSWMM/TAMPA1.inp",
     "split": 2.0,
     "loops": 0.0,
@@ -509,6 +786,24 @@
     "split": 1.0,
     "loops": 3.0,
     "continuity": "-4.865"
+   },
+   {
+    "inp": "XPSWMM/BUG1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.004"
+   },
+   {
+    "inp": "OpenSWMM_Engine_Test_Decks/tests/unit/engine/data/fv_structures.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.247"
+   },
+   {
+    "inp": "XPSWMM/RUNTEST2.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.084"
    },
    {
     "inp": "XPSWMM/STRTMAT.inp",
@@ -529,10 +824,34 @@
     "continuity": "-3.906"
    },
    {
+    "inp": "XPSWMM/SSM.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
     "inp": "XPSWMM/DATA2.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-1.156"
+   },
+   {
+    "inp": "XPSWMM/RUNTEST1.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.084"
+   },
+   {
+    "inp": "XPSWMM/baseball.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.116"
+   },
+   {
+    "inp": "XPSWMM/DAMPER.inp",
+    "split": 1.0,
+    "loops": 4.0,
+    "continuity": "-0.007"
    },
    {
     "inp": "XPSWMM/FRED1-SC.inp",
@@ -613,6 +932,12 @@
     "continuity": "-0.073"
    },
    {
+    "inp": "XPSWMM/WARDROP2.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.835"
+   },
+   {
     "inp": "XPSWMM/TEST2SWM.inp",
     "split": 0.0,
     "loops": 1.0,
@@ -647,6 +972,12 @@
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-0.034"
+   },
+   {
+    "inp": "XPSWMM/ORIFICE2.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-1.348"
    },
    {
     "inp": "XPSWMM/note2a.inp",
@@ -685,6 +1016,24 @@
     "continuity": "0.000"
    },
    {
+    "inp": "XPSWMM/ICPOND.inp",
+    "split": 2.0,
+    "loops": 6.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/WEIRTEST.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.006"
+   },
+   {
+    "inp": "XPSWMM/BIGDROP1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.018"
+   },
+   {
     "inp": "XPSWMM/ERPONDS.inp",
     "split": 1.0,
     "loops": 4.0,
@@ -703,16 +1052,94 @@
     "continuity": "0.000"
    },
    {
+    "inp": "XPSWMM/example1.inp",
+    "split": 2.0,
+    "loops": 6.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "XPSWMM/note3a.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.034"
+   },
+   {
+    "inp": "XPSWMM/MAJMIN1.inp",
+    "split": 1.0,
+    "loops": 3.0,
+    "continuity": "-0.013"
+   },
+   {
+    "inp": "XPSWMM/Majmin.inp",
+    "split": 1.0,
+    "loops": 3.0,
+    "continuity": "-0.017"
+   },
+   {
     "inp": "SWMM5_NCIMM/Inlets.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "0.000"
    },
    {
+    "inp": "XPSWMM/DATA12.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/RN1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/RUN1XP.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/DATA11.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/GRND4GAU.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/RUN8.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-3.781"
+   },
+   {
+    "inp": "XPSWMM/RUN26.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-17.089"
+   },
+   {
+    "inp": "XPSWMM/Peter.inp",
+    "split": 1.0,
+    "loops": 3.0,
+    "continuity": "-0.061"
+   },
+   {
     "inp": "XPSWMM/FLOOD2.inp",
     "split": 2.0,
     "loops": 0.0,
     "continuity": "-0.402"
+   },
+   {
+    "inp": "XPSWMM/RUNOFF1.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-4.944"
    },
    {
     "inp": "XPSWMM/T11VALVE.inp",
@@ -805,6 +1232,12 @@
     "continuity": "-0.047"
    },
    {
+    "inp": "XPSWMM/RNF1.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.412"
+   },
+   {
     "inp": "XPSWMM/IMPORTLL.inp",
     "split": 1.0,
     "loops": 8.0,
@@ -869,6 +1302,12 @@
     "split": 1.0,
     "loops": 8.0,
     "continuity": "-1.147"
+   },
+   {
+    "inp": "XPSWMM/AGANDE.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.043"
    },
    {
     "inp": "XPSWMM/TESTSWM2.inp",
@@ -979,6 +1418,18 @@
     "continuity": "-0.617"
    },
    {
+    "inp": "XPSWMM/NEWT150.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.977"
+   },
+   {
+    "inp": "XPSWMM/HERRTST.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.228"
+   },
+   {
     "inp": "SWMM5_NCIMM/SurchargeModel.inp",
     "split": 1.0,
     "loops": 0.0,
@@ -1007,6 +1458,18 @@
     "split": 3.0,
     "loops": 0.0,
     "continuity": "-1.317"
+   },
+   {
+    "inp": "XPSWMM/DATA13.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-10.314"
+   },
+   {
+    "inp": "XPSWMM/TEST-1_.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.414"
    },
    {
     "inp": "XPSWMM/OFFLINE5.inp",
@@ -1183,6 +1646,24 @@
     "continuity": "0.005"
    },
    {
+    "inp": "EPA/constant_inflow_example_1.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.485"
+   },
+   {
+    "inp": "Hydraulics/constant_inflow_example_1.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.485"
+   },
+   {
+    "inp": "SWMM5_NCIMM/constant_inflow_example.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-0.485"
+   },
+   {
     "inp": "EPA/ALL_Outfall_Types_Model.inp",
     "split": 1.0,
     "loops": 0.0,
@@ -1207,6 +1688,18 @@
     "continuity": "-0.066"
    },
    {
+    "inp": "OWA_EXTRAN/extran3_noInflow.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3_noInflow_circular_outfall.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.000"
+   },
+   {
     "inp": "NCIMM_ROUTING/Session66_ALL_Outfall_Types.inp",
     "split": 1.0,
     "loops": 0.0,
@@ -1219,6 +1712,12 @@
     "continuity": "0.066"
    },
    {
+    "inp": "Viewer-Demo-Results/extran3.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.483"
+   },
+   {
     "inp": "EPA/SurchargeTest.inp",
     "split": 1.0,
     "loops": 0.0,
@@ -1229,6 +1728,18 @@
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-0.257"
+   },
+   {
+    "inp": "Weirs/2_Weirs_4Subs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.007"
+   },
+   {
+    "inp": "Viewer-Demo-Results/extran4.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.786"
    },
    {
     "inp": "XPSWMM/PEBBLA13.inp",
@@ -1267,16 +1778,94 @@
     "continuity": "-0.024"
    },
    {
+    "inp": "XPSWMM/Detentionpond.inp",
+    "split": 2.0,
+    "loops": 11.0,
+    "continuity": "-0.055"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.483"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3_dummy_link.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.525"
+   },
+   {
+    "inp": "Orifices/extran3_side_rect_orifice_si_units.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.257"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3_slot.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.483"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran4.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.518"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3_RTC.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.271"
+   },
+   {
     "inp": "Viewer-Demo-Results/extran6.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-1.468"
    },
    {
+    "inp": "OWA_EXTRAN/extran4_slot.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.786"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran4_slot_zero_width.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.611"
+   },
+   {
+    "inp": "Weirs/extran3_bottom_orifice_pid.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.290"
+   },
+   {
+    "inp": "Orifices/extran3_bottom_orifice_pid.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.290"
+   },
+   {
+    "inp": "LEW_update_v5113/Extran4mod_v12.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.749"
+   },
+   {
     "inp": "XPSWMM/NCHANNEL.inp",
     "split": 2.0,
     "loops": 0.0,
     "continuity": "-0.004"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran4_roadway.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.588"
    },
    {
     "inp": "Pumps/extran6_type1.inp",
@@ -1357,10 +1946,34 @@
     "continuity": "-1.468"
    },
    {
+    "inp": "OWA_EXTRAN/extran4_slot_outlet_bc.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.191"
+   },
+   {
+    "inp": "LEW_update_v5113/RW_Extran4mod.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.411"
+   },
+   {
+    "inp": "XPSWMM/59th_10e.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.054"
+   },
+   {
     "inp": "XPSWMM/HLAKE.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "0.575"
+   },
+   {
+    "inp": "OWA_EXTRAN/extran3_RC.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.715"
    },
    {
     "inp": "15100/15100_ALL_Outfall_Types_Model.inp",
@@ -1411,10 +2024,58 @@
     "continuity": "-0.026"
    },
    {
+    "inp": "Hydrology/SI_GW_Model.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.017"
+   },
+   {
+    "inp": "XPSWMM/TEST3.inp",
+    "split": 5.0,
+    "loops": 0.0,
+    "continuity": "-44.860"
+   },
+   {
+    "inp": "XPSWMM/TEST4.inp",
+    "split": 5.0,
+    "loops": 0.0,
+    "continuity": "-44.860"
+   },
+   {
+    "inp": "XPSWMM/TEST5.inp",
+    "split": 5.0,
+    "loops": 0.0,
+    "continuity": "-44.860"
+   },
+   {
     "inp": "XPSWMM/TORONTO.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-1.188"
+   },
+   {
+    "inp": "XPSWMM/COCOMAR.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-1.396"
+   },
+   {
+    "inp": "XPSWMM/MWPUMP1.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-3.165"
+   },
+   {
+    "inp": "XPSWMM/COCORNF.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-11.217"
+   },
+   {
+    "inp": "XPSWMM/COCONEW.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-11.217"
    },
    {
     "inp": "XPSWMM/UPWSH1.inp",
@@ -1483,6 +2144,18 @@
     "continuity": "-6.492"
    },
    {
+    "inp": "XPSWMM/COOK-XPH.inp",
+    "split": 19.0,
+    "loops": 0.0,
+    "continuity": "-0.025"
+   },
+   {
+    "inp": "SWMM5_NCIMM/ALLWEIRS_ORIFICES.inp",
+    "split": 5.0,
+    "loops": 0.0,
+    "continuity": "0.446"
+   },
+   {
     "inp": "XPSWMM/SENSTVTY.inp",
     "split": 2.0,
     "loops": 0.0,
@@ -1501,6 +2174,72 @@
     "continuity": "-30.287"
    },
    {
+    "inp": "XPSWMM/TESTSEA.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.129"
+   },
+   {
+    "inp": "XPSWMM/SEACL2A.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.129"
+   },
+   {
+    "inp": "XPSWMM/SEACL2.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.130"
+   },
+   {
+    "inp": "XPSWMM/SCATP.inp",
+    "split": 21.0,
+    "loops": 2.0,
+    "continuity": "-0.143"
+   },
+   {
+    "inp": "Hydrology/29a_H&H_Elements_SI_Units (1).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.127"
+   },
+   {
+    "inp": "Hydrology/29a_H&H_Elements_SI_Units (2).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.127"
+   },
+   {
+    "inp": "Hydrology/29a_H&H_Elements_SI_Units(1).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.127"
+   },
+   {
+    "inp": "Hydrology/29a_H&H_Elements_SI_Units(2).inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.127"
+   },
+   {
+    "inp": "Hydrology/29a_H&H_Elements_SI_Units.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-1.127"
+   },
+   {
+    "inp": "Orifices/bottom_vs_side_orifice_test.inp",
+    "split": 8.0,
+    "loops": 0.0,
+    "continuity": "-0.378"
+   },
+   {
+    "inp": "SWMM5_NCIMM/usgs_runoff.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.024"
+   },
+   {
     "inp": "NCIMM_ROUTING/Detentionpond.inp",
     "split": 1.0,
     "loops": 0.0,
@@ -1513,10 +2252,22 @@
     "continuity": "-2.283"
    },
    {
+    "inp": "XPSWMM/TRANSALL.inp",
+    "split": 17.0,
+    "loops": 0.0,
+    "continuity": "-0.272"
+   },
+   {
     "inp": "SWMM5_NCIMM/30_H_Elements.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "0.147"
+   },
+   {
+    "inp": "XPSWMM/BACKT.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-2.235"
    },
    {
     "inp": "XPSWMM/brownew.inp",
@@ -1537,10 +2288,52 @@
     "continuity": "-0.302"
    },
    {
+    "inp": "SWMM5_NCIMM/2015_Simple_Yet_Interesting_Network_InfoSWMM_13.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-4.225"
+   },
+   {
+    "inp": "XPSWMM/EXIST_4.inp",
+    "split": 2.0,
+    "loops": 0.0,
+    "continuity": "-8.666"
+   },
+   {
+    "inp": "SWMM5_NCIMM/road.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "0.389"
+   },
+   {
+    "inp": "NCIMM_Training/Session_4_50_Examples/Session69_2_Weirs_4Subs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.562"
+   },
+   {
+    "inp": "Simon_EPA/Session69_2_Weirs_4Subs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.562"
+   },
+   {
+    "inp": "Training/Exercise9_2_Weirs_4Subs.inp",
+    "split": 1.0,
+    "loops": 0.0,
+    "continuity": "-0.562"
+   },
+   {
     "inp": "XPSWMM/SW1.inp",
     "split": 1.0,
     "loops": 0.0,
     "continuity": "-0.396"
+   },
+   {
+    "inp": "XPSWMM/BROWNEW1.inp",
+    "split": 26.0,
+    "loops": 0.0,
+    "continuity": "-2.212"
    },
    {
     "inp": "NCIMM_ROUTING/river.inp",
@@ -1585,6 +2378,12 @@
     "continuity": "-0.464"
    },
    {
+    "inp": "XPSWMM/OWASSO.inp",
+    "split": 2.0,
+    "loops": 1.0,
+    "continuity": "-0.074"
+   },
+   {
     "inp": "Hydrology/OAK.inp",
     "split": 10.0,
     "loops": 0.0,
@@ -1609,6 +2408,12 @@
     "continuity": "-3.238"
    },
    {
+    "inp": "XPSWMM/ANGELOS.inp",
+    "split": 8.0,
+    "loops": 0.0,
+    "continuity": "-0.159"
+   },
+   {
     "inp": "Hydrology/FINAL FIX OKE SIMULASI EKSISTING KALIBRASI MODEL.inp",
     "split": 6.0,
     "loops": 0.0,
@@ -1619,6 +2424,18 @@
     "split": 6.0,
     "loops": 0.0,
     "continuity": "-0.163"
+   },
+   {
+    "inp": "SWMM5_NCIMM/force_main_example.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.535"
+   },
+   {
+    "inp": "EPA/force_main_example.inp",
+    "split": 3.0,
+    "loops": 0.0,
+    "continuity": "-0.535"
    },
    {
     "inp": "EPA/empty_user4_extran_SW5.inp",
@@ -1637,9 +2454,34 @@
     "split": 1.0,
     "loops": 0.0,
     "continuity": "0.000"
+   },
+   {
+    "inp": "SWMM5_NCIMM/Dynamic wave_2_overflows.INP",
+    "split": 1.0,
+    "loops": 1.0,
+    "continuity": null
    }
   ],
-  "different_list": []
+  "different_list": [],
+  "v12": {
+   "rerun": 1799,
+   "census": 1460,
+   "refused_by": {
+    "131": 192,
+    "133": 731,
+    "139": 443,
+    "115": 971
+   },
+   "ran_no_reverse": 371,
+   "ran_reverse": 1150,
+   "reverse_stops": {
+    "107": 2,
+    "139": 7,
+    "141": 221,
+    "133": 91,
+    "timeout": 1
+   }
+  }
  },
  "max_allocation_imbalance_cfs": 1.82e-12,
  "total": {

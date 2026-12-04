@@ -107,8 +107,9 @@ and adverse conduits, user2 needs the extension to run at all, and then reports 
 continuity error of **+15.4%**: water lost. The loss is not the extension's. Remove the six
 junction forks (keeping the first conduit at each) and regrade the two adverse conduits, and
 stock 5.2.4 routes the network under KINWAVE with **+19.45%**. The per-node balances put the loss
-at user2's storage units (largest: `TW01350` 40.9%, `TW06010` 28.7%), which have a plan area of
-43.56 ft² (0.001 acre) up to 9.9 ft and then widen.
+at user2's storage units (largest: `TW01350` 40.9%, `TW06010` 28.7%). 25 of its 28 storage units
+have a plan area of 43.56 ft² (0.001 acre) over their lowest few feet (up to 20.2 ft) before they
+widen; `TW06010` widens at 9.9 ft.
 
 [`tests/findings/f4_small_storage.inp`](../tests/findings/f4_small_storage.inp) reduces it to
 one such storage unit draining by one 4 ft pipe to an outfall, with an inflow held for two hours.

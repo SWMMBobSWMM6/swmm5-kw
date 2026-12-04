@@ -99,6 +99,18 @@ if W:
                          ran=[dict(inp=r['inp'], split=r['m11']['stats']['split'] if r['m11'].get('stats') else None, loops=r['m11']['stats']['back'] if r['m11'].get('stats') else None,
                                    continuity=r['m11'].get('continuity')) for r in ran],
                          different_list=[r['inp'] for r in W if classify(r, WM) == 'different'])
+    # v1.2: the refused models were rerun with mode 111 too (HEAD + loops + adverse conduits reversed)
+    RV = [r for r in W if 'm111' in r]
+    if RV:
+        def runs(sm): return bool(sm) and sm.get('rc') == 0 and not sm.get('errors')
+        cenR = [r for r in RV if r['census']]
+        stopR = collections.Counter(e for r in cenR if not runs(r['m111']) for e in (r['m111'].get('errors') or [r['m111'].get('rc')]))
+        out['whatif']['v12'] = dict(rerun=len(RV), census=len(cenR),
+            refused_by={str(k): sum(1 for r in cenR if k in r['stock_errors']) for k in (131, 133, 139, 115)},
+            ran_no_reverse=sum(1 for r in cenR if all(runs(r.get('m' + m)) for m in WM)),
+            ran_reverse=sum(1 for r in cenR if runs(r['m111'])),
+            reverse_stops={str(k): v for k, v in stopR.items()})
+        print('whatif v1.2', out['whatif']['v12'])
     out['max_allocation_imbalance_cfs'] = maximb
     print('whatif', {k: v for k, v in out['whatif'].items() if k not in ('ran', 'different_list')})
 out['max_allocation_imbalance_cfs'] = maximb

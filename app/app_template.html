@@ -272,7 +272,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
         <p class="faint" id="runNote" style="margin-top:8px">Each run gets a fresh engine instance. Nothing leaves this page.</p>
       </div>
       <div class="box panel" id="whatBox">
-        <p><b>What you are looking at.</b> Stock SWMM routes kinematic wave and steady flow in one upstream-to-downstream pass, so it refuses a junction with two outlets (ERROR 133) and a network where water can come back around (ERROR 131). swmm5-kw is the same EPA 5.2.4 engine with those two refusals replaced by an allocation rule and a per-step iteration.</p>
+        <p><b>What you are looking at.</b> Stock SWMM routes kinematic wave and steady flow in one upstream-to-downstream pass, so it refuses a junction with two outlets (ERROR 133), a network where water can come back around (ERROR 131) and a weir, orifice or outlet leaving a manhole (ERROR 139). swmm5-kw is the same EPA 5.2.4 engine with those refusals replaced by an allocation rule and a per-step iteration. An adverse conduit (ERROR 115) stays refused unless you tick "Reverse adverse conduits".</p>
         <p>When there is nothing to split or loop, swmm5-kw writes the same bytes as stock. The Run tab shows that live: the two <code>.out</code> fingerprints match.</p>
       </div>
     </div>
@@ -391,10 +391,22 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
           <li>A version stamp such as <code>5.2.4-kw</code> in the report header.</li>
           <li>HEAD or AREA as the default rule (the first ask was AREA).</li>
           <li>Whether apps start with the extension on (this page) while the engine defaults to off.</li>
+          <li>Whether CAPACITY and AREA should use the common level at a junction with a weir, orifice or outlet (today) or refuse it.</li>
+          <li>Whether reversing adverse conduits should be per conduit, or a keyword, instead of all or nothing.</li>
         </ul>
       </div>
     </div>
     <div class="stack">
+      <div class="card" id="changes12">
+        <h2>What changed in 1.2</h2>
+        <p>On 4 December 2026 OWA's <code>user2.inp</code> and <code>user5.inp</code>, switched to KINWAVE, were still refused, with ERROR 133 at a junction that had a weir among its outlets, ERROR 139 for weirs leaving junctions, and ERROR 115 for conduits drawn uphill.</p>
+        <ol style="margin:0;padding-left:18px">
+          <li><b>Weirs, orifices and outlets</b> may now leave a junction, alone or beside conduits. The junction is allocated by one water level in every split rule, each regulator by SWMM5's own equation with free discharge. A pump among the outlets still gives ERROR 133.</li>
+          <li><b>Adverse conduits</b> stay refused by default. A new switch (<code>swmm_setKwReverse</code>, <code>KWREVERSE=1</code>, the checkbox on the Run tab) reverses them before routing, as dynamic wave does; their flow is reported negative in the drawn direction.</li>
+          <li><b>Checks.</b> Every network v1.1 routed gives the same bytes. A new gate recomputes the weir and outlet splits in Python (255 reporting periods, largest difference 2.1e-6 cfs); OWA's user1 to user5 are compared with stock 5.2.4 (19 checks). Four regulator networks are in the model menu.</li>
+          <li><b>This page.</b> A run that both engines refuse is no longer called "the same as stock".</li>
+        </ol>
+      </div>
       <div class="card" id="changes11">
         <h2>What changed in 1.1</h2>
         <p>An outside review of v1.0 (31 October 2026) found a defect in the engine and five ways this page could misreport a run. Each was reproduced first, then fixed, and each now has a check that fails on v1.0:</p>
@@ -412,6 +424,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
         <h2>AI use</h2>
         <p>The extension, this page, its tests and the Doc essay were made with Claude, Anthropic's AI model, under the direction of Robert (Bob) Dickinson: the engine in a session on 28 and 29 September 2026, the repository, this page and the essay on 29 October 2026, engine v1.1 and this page's fixes on 31 October 2026 after an outside review (Claude Opus 5.5). Bob asked for KW and steady flow that run loops and bifurcations, chose to keep the work in its own repository, and supplies the model corpus it was tested on. Responsibility for publishing the work is his.</p>
         <p><b>What Claude did:</b> designed and wrote the allocator (<code>kwmod.c</code>) and the changes to <code>flowrout.c</code>, <code>toposort.c</code>, <code>node.c</code> and <code>swmm5.c</code>; wrote the test networks, the drivers and the gates; built both WebAssembly engines and the JavaScript that runs them; rebuilt everything from EPA's tag in a fresh workspace for this repository; ran the corpus gate; wrote this page, its figures and the essay. On 31 October 2026 it reproduced each finding of an outside review, fixed the two allocation defects in the engine (v1.1, on Bob's decision) and the five ways this page could misreport a run (stale results after a model change, a stopped run shown as a result, missing values exported as infinities, reversed flows shown as zero, and a hydrograph drawn one report step early), and added gates for them.</p>
+        <p><b>4 December 2026 (v1.2):</b> after OWA's user2 and user5 were refused under KINWAVE, Claude extended the split to weirs, orifices and outlets, added the reversal of adverse conduits that Bob chose, wrote the regulator gate and the user1 to user5 test he asked for, reran the what-if pass on the 1,799 corpus models stock refuses, traced user2's lost water to stock 5.2.4 (finding 4), and added the Doc's summaries, questions, related apps and complexity box.</p>
         <p><b>How it was checked:</b> mechanically. Byte comparison of <code>.out</code> and <code>.rpt</code> files against stock 5.2.4 built from the official tag, on the shipped networks and on Bob's corpus; the wasm engines against native builds; the patch against a fresh checkout. <b>Not yet checked by a person:</b> the C changes have not been reviewed line by line by Bob, and the split rules have been compared with dynamic wave on five small test networks only.</p>
       </div>
       <div class="card">
