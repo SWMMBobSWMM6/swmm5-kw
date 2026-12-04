@@ -1,5 +1,6 @@
 // The two WebAssembly engines against native builds of the same source and the same libm (musl),
-// every mode, byte for byte; then the null effect inside wasm.
+// every mode (split/loop 0/0, 1/1, 2/1, 3/1, and 1/1 with adverse conduits reversed), byte for
+// byte; then the null effect inside wasm.
 //   node tools/wasm_check.js <build-dir> model1.inp ...
 // <build-dir> must hold kwswmm-musl and stockseq-musl (tools/build.sh with apt musl-tools).
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
@@ -19,11 +20,12 @@ function native(exe, f, env) {
   let same = 0, n = 0, nul = 0, nn = 0, ss = 0, sn = 0;
   for (const f of models) {
     const inp = fs.readFileSync(f, 'utf8'), outs = {};
-    for (const [s, l] of [[0, 0], [1, 1], [2, 1], [3, 1]]) {
-      const r = await KW.run(inp, { split: s, loop: l }); outs[s + '' + l] = Buffer.from(r.out);
+    for (const [s, l, v] of [[0, 0, 0], [1, 1, 0], [2, 1, 0], [3, 1, 0], [1, 1, 1]]) {
+      const r = await KW.run(inp, { split: s, loop: l, reverse: v }), key = s + '' + l + (v ? 'r' : '');
+      outs[key] = Buffer.from(r.out);
       n++;
-      if (Buffer.compare(outs[s + '' + l], native('kwswmm-musl', f, { KWSPLIT: String(s), KWLOOP: String(l) })) === 0) same++;
-      else console.log('KW WASM != MUSL', path.basename(f), s, l);
+      if (Buffer.compare(outs[key], native('kwswmm-musl', f, { KWSPLIT: String(s), KWLOOP: String(l), KWREVERSE: String(v) })) === 0) same++;
+      else console.log('KW WASM != MUSL', path.basename(f), s, l, v);
     }
     const st = Buffer.from((await ST.run(inp, {})).out); sn++;
     if (Buffer.compare(st, native('stockseq-musl', f, {})) === 0) ss++; else console.log('STOCK WASM != MUSL', path.basename(f));

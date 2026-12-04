@@ -2,14 +2,14 @@
 
 **EPA SWMM 5.2.4 whose kinematic wave and steady flow split junctions and run directed loops, and change nothing else.**
 
-Stock SWMM routes KINWAVE and STEADY in one upstream-to-downstream pass, so it needs a tree: a junction with two outlets stops the run with ERROR 133, a directed loop with ERROR 131. swmm5-kw lifts both. A split junction shares its outflow among its outlets by one of three rules; a loop is iterated within each routing step until the flow coming back around settles. Dynamic wave is untouched. Both features are **off by default**, and with them off the engine is stock 5.2.4 byte for byte, refusals included.
+Stock SWMM routes KINWAVE and STEADY in one upstream-to-downstream pass, so it needs a tree: a junction with two outlets stops the run with ERROR 133, a directed loop with ERROR 131, and a weir, orifice or outlet leaving a junction with ERROR 139. swmm5-kw lifts all three. A split junction shares its outflow among its outlets by one of three rules, a junction with a weir, orifice or outlet by one water level and SWMM5's own regulator equations, and a loop is iterated within each routing step until the flow coming back around settles. An adverse conduit stays refused (ERROR 115) unless you ask for it to be reversed the way dynamic wave reverses it. Dynamic wave is untouched. Every feature is **off by default**, and with them off the engine is stock 5.2.4 byte for byte, refusals included.
 
 | | |
 |---|---|
 | Base | EPA SWMM 5.2.4, [USEPA/Stormwater-Management-Model](https://github.com/USEPA/Stormwater-Management-Model/tree/v5.2.4) tag `v5.2.4` (commit 7952ca8), imported unchanged as this repository's first commit, `4cbd1eb` |
 | Change | the second commit, `5c6c060`: one new file (`src/solver/kwmod.c`) and edits to six, 622 lines added (587 not blank), 4 removed. `git diff 4cbd1eb 5c6c060` is the whole extension; [`patch/swmm524-kw.patch`](patch/swmm524-kw.patch) is the same change as a file |
-| Version | **v1.1** (31 October 2026): fixes two allocation defects in v1, listed under [Defects fixed in v1.1](#defects-fixed-in-v11). [`patch/kw-v1-to-v1.1.patch`](patch/kw-v1-to-v1.1.patch) is that change alone; `patch/swmm524-kw.patch` is now v1.1 against pristine 5.2.4. On the 13 test networks v1 and v1.1 write identical bytes. |
-| API | `swmm_setKwOptions(split, loop)` before `swmm_start`; `swmm_getKwStats(double v[10])` after `swmm_end` |
+| Version | **v1.2** (4 December 2026): weirs, orifices and outlets may leave a junction, and adverse conduits can be reversed on request; see [What changed in v1.2](#what-changed-in-v12). v1.1 (31 October 2026) fixed two allocation defects in v1, listed under [Defects fixed in v1.1](#defects-fixed-in-v11). [`patch/kw-v1-to-v1.1.patch`](patch/kw-v1-to-v1.1.patch) and [`patch/kw-v1.1-to-v1.2.patch`](patch/kw-v1.1-to-v1.2.patch) are those changes alone; `patch/swmm524-kw.patch` is now v1.2 against pristine 5.2.4. On the 15 test networks v1.1 and v1.2 write identical bytes in every setting (90 runs). |
+| API | `swmm_setKwOptions(split, loop)` and, from v1.2, `swmm_setKwReverse(reverse)` before `swmm_start`; `swmm_getKwStats(double v[10])` after `swmm_end`. The command-line driver reads `KWSPLIT`, `KWLOOP` and `KWREVERSE` |
 | Gates | see [Results](#results) |
 | WebAssembly | [`wasm/swmm524kw.wasm`](wasm/) (the extension) and `wasm/swmm524.wasm` (stock), wasm32-wasi reactors, rebuilt byte for byte by `tools/build.sh`; [`wasm/kwengine.js`](wasm/kwengine.js) runs either in a browser or Node |
 | App | [`dist/swmm5-kw.html`](dist/swmm5-kw.html): one file, stock EPA and swmm5-kw side by side with a dynamic-wave reference, the gates runnable in the browser, and a Doc tab (the essay is also [`dist/swmm5-kw-doc.docx`](dist/swmm5-kw-doc.docx)). Built by `app/build.py` |
@@ -20,13 +20,17 @@ Real systems have forks: relief sewers, twin barrels, a storm drain that parts a
 
 ## What it does
 
-**Split junctions.** A junction whose outlets are all ordinary conduits (no pump, regulator or DUMMY link) gets its outflow allocated once per sweep, all outlets together:
+**Split junctions.** A junction whose outlets are all ordinary conduits (no pump or DUMMY link) gets its outflow allocated once per sweep, all outlets together:
 
 * **HEAD** (split mode 1): the one water level *y* at which `Σ min(cap_k, barrels·β·S(A(y − offset_k)))` equals the inflow, found by bisection. Each outlet is capped at its full-flow capacity; excess stays at the node, as kinematic wave already does for one full pipe.
 * **CAPACITY** (2): in proportion to full-flow capacity.
 * **AREA** (3): in proportion to last step's flow area.
 
 Storage units and dividers keep their stock rules.
+
+**Weirs, orifices and outlets leaving a junction (v1.2).** A junction whose outlets include weirs, orifices or outlet links, alone or beside conduits, is allocated by one water level *y* in every split mode: each conduit takes its normal flow at *y* minus its offset, capped at capacity, and each regulator what SWMM5's own equation gives at that level with free discharge, the way kinematic wave already treats a regulator leaving a storage unit. The level may rise to the node's full depth plus its surcharge depth; beyond that the rest floods. A pump among the outlets still gives ERROR 133.
+
+**Adverse conduits (v1.2, opt-in).** With `swmm_setKwReverse(1)` (`KWREVERSE=1`), a conduit drawn uphill is reversed before routing exactly as SWMM5 reverses it for dynamic wave: its ends swap, its slope becomes positive, and its flow is reported negative in the direction it was drawn. Under kinematic wave it then carries water only from its lower end. Off by default: ERROR 115 stands.
 
 **Directed loops.** `toposort.c` breaks a cycle instead of stopping (fewest unsorted inflows, then most inflows already sorted, then smallest ID, so file order never decides) and flags the loop-closing links. Each routing step, the engine snapshots its state, guesses each loop-closing link's outflow from the previous step, sweeps, and repeats from the snapshot until the guesses settle (at most 60 sweeps, under-relaxed from sweep 20), then books any remainder to the receiving node so continuity is exact.
 
@@ -41,7 +45,7 @@ Kinematic wave cannot run a pipe backwards, cannot surcharge it, and has no back
 <!-- RESULTS -->
 Written by `tools/update_readme.py` from `results/`; the app's Verify tab and the Doc essay read the same files.
 
-**Shipped test networks** (`python3 tools/gates.py build/kw`, 2026-10-31):
+**Shipped test networks** (`python3 tools/gates.py build/kw`, 2026-12-04):
 
 | Gate | Result | |
 |---|---|---|
@@ -50,12 +54,13 @@ Written by `tools/update_readme.py` from `results/`; the app's Verify tab and th
 | Order independence: [JUNCTIONS] and [CONDUITS] shuffled, 3 seeds, HEAD + loops | 7 of 7 networks: link peaks and continuity identical | pass |
 | Outlet count and position: one junction with 63, 64, 65, 66 and 130 outlets, a 0.1 cfs-limited outlet first, 64th, 65th and last, three rules, KINWAVE and STEADY | 90 runs: largest allocation gap 1.1e-13 cfs, no flooding, outflow volume the same wherever the limited outlet sits | pass |
 | Fan-out: 64, 65, 66 and 130 outlets from one junction, one capped by a flow limit and moved through the list, three rules, KINWAVE and STEADY | 78 runs, 0 failures: largest allocation gap 1.2e-13 cfs, no flooding, outlet peaks unchanged by position (largest change 0 cfs) | pass |
+| Regulators and adverse conduits (v1.2): 6 networks with weirs, an orifice and an outlet leaving a junction, and one conduit drawn uphill; refusals, conservation, all three rules, order, the split recomputed in Python, the reversed conduit against the same chain drawn downhill in stock 5.2.4 | 72 checks, 0 failures; 255 periods split independently in Python, largest difference 2e-06 cfs; reversed chain identical to stock with the flow sign flipped | pass |
 | Conservation: largest gap between flow allocated and flow available at any split junction, any step, three rules | 6e-14 cfs over 21 runs | pass |
-| WebAssembly: swmm524kw.wasm against a native musl build, every network, every mode | 60 of 60 .out files byte-identical | pass |
-| WebAssembly: swmm524.wasm (stock) against native musl stock | 15 of 15 .out files byte-identical | pass |
+| WebAssembly: swmm524kw.wasm against a native musl build, every network (test and regulator networks), every mode including reversal | 115 of 115 .out files byte-identical | pass |
+| WebAssembly: swmm524.wasm (stock) against native musl stock | 23 of 23 .out files byte-identical | pass |
 | Reproducible build: swmm524kw.wasm rebuilt by tools/build.sh | byte-identical to wasm/swmm524kw.wasm | pass |
 | Reproducible build: swmm524.wasm rebuilt by tools/build.sh | byte-identical to wasm/swmm524.wasm | pass |
-| Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/ | src/ = pristine v5.2.4 + patch, byte for byte (7 files) | pass |
+| Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/ | src/ = pristine v5.2.4 + patch, byte for byte (9 files) | pass |
 
 **Corpus** ([SWMMBobSWMM6/1729-SWMM5-Models-2030](https://github.com/SWMMBobSWMM6/1729-SWMM5-Models-2030) at 9ee63bd, the 3,759-model set swmm5-rust was gated on; `tools/corpus_gate.py`, 8,747 engine runs):
 
@@ -86,6 +91,18 @@ The 30 largest continuity errors among the switched models, traced with `tools/c
 
 Engine v1 against v1.1 on the 234 switched networks swmm5-kw routes (`tools/version_check.py`, `results/version_check.json`): output changed under HEAD in 20 (20 of them where v1's allocation gap closed), under CAPACITY in 0 and under AREA in 0. The largest allocation gap in any rule went from 1.48e-06 cfs (v1) to 1.8e-12 cfs (v1.1); in the networks whose output changed it is now at most 2.2e-16 cfs, and every network whose output did not change has the same gap in both versions. See [Defects fixed in v1.1](#defects-fixed-in-v11).
 
+**OWA's user1 to user5 against stock 5.2.4** (`tools/owa_user_check.py`, `results/owa_user.json`, networks in `tests/owa_user/`): 19 checks, 0 failures. Under their own DYNWAVE routing swmm5-kw gives stock's `.out` and `.rpt` in five option settings; switched to KINWAVE or STEADY with the options off it is stock byte for byte, refusals included; where stock routes the switched network, swmm5-kw with split and loops on gives the same `.out`. Below, each KINWAVE run against stock 5.2.4 dynamic wave on the original file (outflow at the outfalls, peak of the summed outfall inflow; user1 and user3 are CMS files, converted):
+
+| Network | Stock 5.2.4 DYNWAVE | Stock 5.2.4 KINWAVE | swmm5-kw KINWAVE, HEAD + loops | swmm5-kw KINWAVE, HEAD + loops + reversal |
+|---|---|---|---|---|
+| `user1.inp` | 25.4 ac-ft, peak 464 cfs | 22.5 ac-ft (-11.5%), peak 376 cfs (-18.8%), continuity -2.33% | 22.5 ac-ft (-11.5%), peak 376 cfs (-18.8%), continuity -2.33% | 22.5 ac-ft (-11.5%), peak 376 cfs (-18.8%), continuity -2.33% |
+| `user2.inp` | 572.8 ac-ft, peak 1,592 cfs | ERROR 115, 133, 139 | ERROR 115 | 284.2 ac-ft (-50.4%), peak 1,569 cfs (-1.5%), continuity +15.41% |
+| `user3.inp` | 187.9 ac-ft, peak 1,607 cfs | 123.5 ac-ft (-34.2%), peak 760 cfs (-52.7%), continuity -2.65% | 123.5 ac-ft (-34.2%), peak 760 cfs (-52.7%), continuity -2.65% | 123.5 ac-ft (-34.2%), peak 760 cfs (-52.7%), continuity -2.65% |
+| `user4.inp` | 31.1 ac-ft, peak 170 cfs | ERROR 133 | 29.5 ac-ft (-5.2%), peak 143 cfs (-16.3%), continuity +0.23% | 29.5 ac-ft (-5.2%), peak 143 cfs (-16.3%), continuity +0.23% |
+| `user5.inp` | 224.0 ac-ft, peak 1,312 cfs | ERROR 115, 133, 139 | ERROR 115 | 285.6 ac-ft (+27.5%), peak 2,653 cfs (+102.3%), continuity -0.51% |
+
+Kinematic wave has no backwater, surcharge or ponding storage, so it passes more of user5's storm out by the end of the run and sheds the peaks dynamic wave attenuates; user2's loss is stock 5.2.4 at its small storage units (finding 4); user1 and user3 are stock kinematic wave throughout. STEADY and the CAPACITY and AREA rules are in the JSON.
+
 **Split against dynamic wave** (`split.inp`, 20 cfs into a 3.0 ft and a 1.5 ft outlet, at the moment the total outflow peaks; `tools/figure_runs.py`):
 
 | Routing and rule | 3.0 ft pipe | 1.5 ft pipe | Routing continuity |
@@ -99,13 +116,14 @@ Engine v1 against v1.1 on the 234 switched networks swmm5-kw routes (`tools/vers
 
 The full verification record, with what each gate proves and how to rerun it: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-## Three findings about stock 5.2.4
+## Four findings about stock 5.2.4
 
-All three appear in unmodified EPA 5.2.4 on networks with nothing to split or loop ([docs/FINDINGS.md](docs/FINDINGS.md)):
+All four appear in unmodified EPA 5.2.4 on networks with nothing to split or loop ([docs/FINDINGS.md](docs/FINDINGS.md)):
 
 1. **Kinematic wave makes water at and just above pipe capacity.** On the three-pipe chain, routing continuity is about 0.1% below the 33.35 cfs capacity, grows to **−10.18% at 37.5 cfs**, and drops back to −0.48% at 38 cfs. (Negative means more water reported leaving than entered.) On a corpus model switched to KINWAVE and made into a tree, stock reports **−10,069%**: one conduit at capacity for every step delivers 39.6 million ft³ more than it receives.
 2. **Kinematic wave results depend on the maths library.** glibc and musl builds of the same source agree for 241 minutes of the 30 cfs chain, then differ by up to about 2%. Dynamic wave and steady flow are identical under both. The wasm engines match musl.
 3. **Kinematic wave makes water in flat channels.** One flat 1,000 ft trapezoidal channel at 0.03 cfs reports a routing continuity error of −11.0% in a day (EPA's WARNING 04 case); with a 1 ft fall, −1.2%. Findings 1 and 3 account for 29 of the 30 largest continuity errors in the what-if pass above; the 30th is a deck that fails under stock dynamic wave too.
+4. **Kinematic wave loses water at a storage unit with a small plan area.** One 43.56 ft² storage unit draining by one 4 ft pipe, 50 cfs for two hours: routing continuity **+25.0%** (water lost); 300 cfs: +1.9% ([`tests/findings/f4_small_storage.inp`](tests/findings/f4_small_storage.inp)). OWA's `user2.inp` has 28 storage units of that size; made into a tree so stock 5.2.4 routes it under KINWAVE, it loses 19.45%, and swmm5-kw's +15.4% on the full network comes from the same place.
 
 ## Corrections to the September 2026 write-up
 
@@ -141,17 +159,50 @@ Both were in v1 (`5c6c060`); v1.1 fixes both, on Bob's decision of 31 October 20
 
 The same review found five ways the app could misreport a run, all fixed in `dist/swmm5-kw.html`: results stayed on screen, and the CSV export took the new model's name, after the model picker changed; a stopped run got a success verdict; a run with no periods exported `-Infinity` peaks; a link that ran backwards showed a peak of 0; and hydrographs were drawn one report step early. The page now carries each run's model and settings with its results and marks them out of date when the inputs change, lets completion decide the verdict, leaves missing values blank, shows signed peaks with maximum, minimum and a backwards-flow flag, and plots each period at its recorded time. `tools/app_check.js` replays all five in a browser. [lessons/a-result-carries-its-run.md](lessons/a-result-carries-its-run.md), [lessons/test-every-mode-past-every-limit.md](lessons/test-every-mode-past-every-limit.md).
 
+## What changed in v1.2
+
+On 4 December 2026 OWA's `user2.inp` and `user5.inp`, switched to KINWAVE, were still refused by v1.1. Every refusal came from the KW/SF layout check in `flowrout.c`, which read:
+
+```c
+          default:
+            if ( Node[j].degree > 1 )
+            {
+                if ( kwmod_canSplit(j) ) kwmod_markSplitNode(j);
+                else report_writeErrorMsg(ERR_MULTI_OUTLET, Node[j].ID);
+            }
+...
+          case CONDUIT:
+              if ( Conduit[Link[j].subIndex].slope < 0.0 &&
+                   Link[j].xsect.type != DUMMY )
+              {
+                  report_writeErrorMsg(ERR_SLOPE, Link[j].ID);
+              }
+              break;
+          case ORIFICE:
+          case WEIR:
+          case OUTLET:
+            if ( Node[Link[j].node1].type != STORAGE )
+            {
+                report_writeErrorMsg(ERR_REGULATOR, Link[j].ID);
+            }
+```
+
+with `kwmod_canSplit` turning down any junction that had a weir among its outlets (`if ( Link[L].type != CONDUIT ) return 0;`). ERROR 133 at `TW07010` (user2) and `1127` (user5) was that line; ERROR 139 for `WEIR11@TW07010-TW01250` and for `WEIR1` to `WEIR3` was stock's rule that a regulator must leave a storage unit; ERROR 115 for `TW01210`, `TW01230` and `704chan` was adverse slope.
+
+v1.2 lets a junction split among conduits, weirs, orifices and outlets using SWMM5's own regulator equations, keeps adverse slopes refused, and adds an opt-in switch that reverses adverse conduits as dynamic wave does, flow reported negative in the drawn direction. With split and loops on, user2 and user5 now stop only on ERROR 115; with reversal on, both run to the end (table under [Results](#results)). Every network v1.1 routed gives the same bytes in v1.2. Design: [docs/DESIGN.md](docs/DESIGN.md); decisions still Bob's: [docs/DECISIONS.md](docs/DECISIONS.md).
+
 ## Building
 
 ```sh
 tools/build.sh build/kw                       # kwswmm, stockseq, musl twins, both wasm (see the script for the toolchain)
 KWSPLIT=1 KWLOOP=1 build/kw/kwswmm model.inp model.rpt model.out
-python3 tools/gates.py build/kw               # every gate on models/, writes results/gates.json
+python3 tools/gates.py build/kw               # every gate on models/ and tests/, writes results/gates.json
+python3 tools/owa_user_check.py build/kw      # OWA user1 to user5 against stock 5.2.4, writes results/owa_user.json
 python3 tools/corpus_gate.py build/kw /path/to/1729-SWMM5-Models-2030 results/gate_kwsf.jsonl \
         --list results/corpus_set.txt --routing KINWAVE,STEADY,STEADYFLOW --modes 00,11,21,31
 python3 tools/corpus_gate.py build/kw /path/to/1729-SWMM5-Models-2030 results/gate_whatif.jsonl \
         --list results/corpus_set.txt --exclude results/interface_models.txt --routing DYNWAVE \
-        --force-routing KINWAVE --modes 11,21,31 --timeout 120          # the what-if pass
+        --force-routing KINWAVE --modes 11,21,31,111 --timeout 120      # the what-if pass (111: HEAD with reversal)
 python3 tools/version_check.py build/kw /path/to/1729-SWMM5-Models-2030 results/gate_whatif.jsonl results/version_check.json
 python3 tools/summarize.py && python3 tools/update_readme.py
 python3 app/build.py && node app/doc/build_docx.js          # dist/swmm5-kw.html and the .docx
@@ -160,7 +211,7 @@ node tests/app/review2.test.js                              # the five app findi
 python3 tools/fanout_check.py build/kw/kwswmm               # the fan-out gate on its own (also in gates.py)
 ```
 
-EPA's own CMake build works unchanged on this tree (`cmake -S . -B build && cmake --build build`) and gives `runswmm` and `libswmm5`; they behave as stock until a program calls `swmm_setKwOptions`. `KWSPLIT`: 1 HEAD, 2 CAPACITY, 3 AREA, unset or 0 stock. `KWLOOP`: 1 iterate, unset or 0 stock.
+EPA's own CMake build works unchanged on this tree (`cmake -S . -B build && cmake --build build`) and gives `runswmm` and `libswmm5`; they behave as stock until a program calls `swmm_setKwOptions` or `swmm_setKwReverse`. `KWSPLIT`: 1 HEAD, 2 CAPACITY, 3 AREA, unset or 0 stock. `KWLOOP`: 1 iterate, unset or 0 stock. `KWREVERSE`: 1 reverse adverse conduits, unset or 0 stock.
 
 ## Using it in another app
 
@@ -171,10 +222,10 @@ Browser, Replit or Node: `wasm/swmm524kw.wasm` + `wasm/wasi-shim.iife.js` + `was
 | Path | |
 |---|---|
 | `src/` | EPA's source tree with the extension applied (EPA's `README.md` is kept as `README-EPA.md`; `Build.md`, `CMakeLists.txt`, `bindings/`, `tests/` are EPA's, untouched) |
-| `patch/` | the extension (v1.1) as a patch against pristine v5.2.4, and the v1 to v1.1 change on its own |
+| `patch/` | the extension (v1.2) as a patch against pristine v5.2.4, and the v1 to v1.1 and v1.1 to v1.2 changes on their own |
 | `models/` | 13 test networks: splits, loops, chains, storage, and dynamic-wave twins |
-| `tools/` | build, gates, corpus gate, v1-against-v1.1 check, outlier tracing and tree tests, the many-outlet and fan-out checks, the outlet census, figure runs, the browser check, the two command-line drivers |
-| `tests/` | the two 65-outlet review networks (`tests/fanout/`, also run by the gates) and the app's browser checks (`tests/app/`) |
+| `tools/` | build, gates, corpus gate, version check, the regulator and OWA checks, outlier tracing and tree tests, the many-outlet and fan-out checks, the outlet census, figure runs, the browser check, the two command-line drivers |
+| `tests/` | the two 65-outlet review networks (`tests/fanout/`), the v1.2 regulator and backwards-conduit networks (`tests/regulators/`), OWA's user1 to user5 (`tests/owa_user/`, from the corpus at 9ee63bd), finding F4's storage model (`tests/findings/`), and the app's browser checks (`tests/app/`) |
 | `wasm/` | the two WebAssembly engines and their JavaScript driver |
 | `results/` | every gate record, the figure data, and summaries ([results/README.md](results/README.md)) |
 | `docs/` | design, integration, verification, findings, open decisions |
@@ -183,11 +234,11 @@ Browser, Replit or Node: `wasm/swmm524kw.wasm` + `wasm/wasi-shim.iife.js` + `was
 
 ## Open decisions
 
-A runtime switch (today) or an `[OPTIONS]` keyword; a version stamp such as `5.2.4-kw`; HEAD or AREA as the default rule; whether apps start with the extension on. [docs/DECISIONS.md](docs/DECISIONS.md).
+A runtime switch (today) or an `[OPTIONS]` keyword; a version stamp such as `5.2.4-kw`; HEAD or AREA as the default rule; whether apps start with the extension on; whether CAPACITY and AREA should use the common level at a regulator junction or refuse it; whether reversal should be per conduit. [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## AI use
 
-This repository was produced with Claude, Anthropic's AI model, at the request of Robert (Bob) Dickinson, who asked for kinematic wave and steady flow that run loops and node bifurcations, asked for the AREA rule first, chose to keep the work in its own repository, and supplies the model corpus. Claude designed and wrote the C changes on 29 September 2026; on 29 October 2026 (Claude Opus 5.5) it rebuilt everything from EPA's tag in a fresh workspace, wrote the gate tools and ran the corpus gate, wrote the app, the figures, the essay and these documents, and found and corrected the errors in its own September write-up listed above. On 31 October 2026 an outside review of the app found the 64-outlet defect and five ways the app could misreport a run; Claude reproduced each, fixed the engine (v1.1, on Bob's decision, together with the HEAD defect it had found itself that day) and the app, and added the gates that would have caught them. The checks are mechanical: byte comparison against stock 5.2.4 built from the official tag, on the test networks and the corpus, and of the wasm against native builds. No person has yet reviewed the C changes line by line or rerun the gates on another machine.
+This repository was produced with Claude, Anthropic's AI model, at the request of Robert (Bob) Dickinson, who asked for kinematic wave and steady flow that run loops and node bifurcations, asked for the AREA rule first, chose to keep the work in its own repository, and supplies the model corpus. Claude designed and wrote the C changes on 29 September 2026; on 29 October 2026 (Claude Opus 5.5) it rebuilt everything from EPA's tag in a fresh workspace, wrote the gate tools and ran the corpus gate, wrote the app, the figures, the essay and these documents, and found and corrected the errors in its own September write-up listed above. On 31 October 2026 an outside review of the app found the 64-outlet defect and five ways the app could misreport a run; Claude reproduced each, fixed the engine (v1.1, on Bob's decision, together with the HEAD defect it had found itself that day) and the app, and added the gates that would have caught them. On 4 December 2026 (Claude Opus 5.5), after OWA's user2 and user5 were refused under KINWAVE, Claude extended the split to weirs, orifices and outlets and added the opt-in reversal of adverse conduits that Bob chose (v1.2), wrote the regulator and OWA user1 to user5 checks, reran the what-if pass on every corpus model stock refuses, and traced user2's continuity loss to stock 5.2.4 (finding 4). The checks are mechanical: byte comparison against stock 5.2.4 built from the official tag, on the test networks and the corpus, and of the wasm against native builds. No person has yet reviewed the C changes line by line or rerun the gates on another machine.
 
 ## License and credit
 

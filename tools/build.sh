@@ -47,7 +47,7 @@ if command -v clang-18 >/dev/null && [ -d /usr/lib/wasm32-wasi ]; then
       -D_WASI_EMULATED_PROCESS_CLOCKS -D_WASI_EMULATED_SIGNAL -include "$R/tools/wasi_shims.h" \
       -I"$1" -I"$1/include" "$1"/*.c -o "$2" $EXP -lwasi-emulated-process-clocks -lwasi-emulated-signal
   }
-  wasm "$S" "$OUT/swmm524kw.wasm" "swmm_setKwOptions swmm_getKwStats"
+  wasm "$S" "$OUT/swmm524kw.wasm" "swmm_setKwOptions swmm_setKwReverse swmm_getKwStats"
   wasm "$P" "$OUT/swmm524.wasm" ""
   for w in swmm524kw.wasm swmm524.wasm; do
     if cmp -s "$OUT/$w" "$R/wasm/$w"; then echo "wasm: $w byte-identical to wasm/$w"

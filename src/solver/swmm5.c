@@ -1733,6 +1733,15 @@ int DLLEXPORT swmm_setKwOptions(int splitMode, int loopMode)
     return 0;
 }
 
+int DLLEXPORT swmm_setKwReverse(int reverseMode)
+//  reverseMode: 0 stock (ERROR 115 for an adverse conduit under KW/SF),
+//               1 reverse adverse conduits as dynamic wave does (v1.2)
+//  Call before swmm_start.
+{
+    KwReverseMode = reverseMode ? 1 : 0;
+    return 0;
+}
+
 int DLLEXPORT swmm_getKwStats(double* v)
 //  Fills v[0..9]; see kwmod_getStats. Valid after swmm_end.
 {

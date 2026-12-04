@@ -211,7 +211,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
         <h1>swmm5-kw</h1>
         <div class="sub">EPA SWMM 5.2.4 &middot; kinematic wave and steady flow that split and loop</div>
       </div>
-      <span class="pill">v1.1 &middot; 5.2.4 + kw</span>
+      <span class="pill">v1.2 &middot; 5.2.4 + kw</span>
     </div>
     <div class="cluster">
       <div class="seg" id="theme-toggle" role="group" aria-label="Colour theme">
@@ -263,6 +263,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
           <option value="0">Off: stock behaviour, ERROR 133</option>
         </select>
         <label class="check"><input type="checkbox" id="loopOn" checked><span>Iterate directed loops each step (off: stock behaviour, ERROR 131)</span></label>
+        <label class="check"><input type="checkbox" id="revOn"><span>Reverse adverse conduits, as dynamic wave does (off: stock behaviour, ERROR 115). A reversed conduit carries water only from its lower end, and its flow is reported negative in the direction it was drawn.</span></label>
         <label class="check"><input type="checkbox" id="dwOn" checked><span>Also run stock EPA with <b>DYNWAVE</b> as the reference</span></label>
         <div class="row" style="margin-top:12px">
           <button class="btn" id="runBtn" type="button" disabled>Loading engines…</button>

@@ -80,6 +80,14 @@ m = re.search(r'fan-out gate: (\d+) runs, (\d+) failures, largest allocation gap
 gates.append(['Fan-out: 64, 65, 66 and 130 outlets from one junction, one capped by a flow limit and moved through the list, three rules, KINWAVE and STEADY',
               f'{m.group(1)} runs, {m.group(2)} failures: largest allocation gap {float(m.group(3)):.2g} cfs, no flooding, outlet peaks unchanged by position (largest change {float(m.group(4)):.2g} cfs)', m.group(2) == '0'])
 
+# 3d. v1.2: junctions with weir, orifice or outlet links, and adverse conduits reversed (tools/regulator_check.py)
+p = sh([sys.executable, os.path.join(TOOLS, 'regulator_check.py'), B])
+m = re.search(r'regulator gate: (\d+) checks, (\d+) failures; (\d+) periods split independently, largest difference (\S+) cfs', p.stdout)
+REG = sorted(glob.glob(os.path.join(R, 'tests', 'regulators', '*.inp')))
+gates.append(['Regulators and adverse conduits (v1.2): 6 networks with weirs, an orifice and an outlet leaving a junction, and one conduit drawn uphill; refusals, conservation, all three rules, order, the split recomputed in Python, the reversed conduit against the same chain drawn downhill in stock 5.2.4',
+              f'{m.group(1)} checks, {m.group(2)} failures; {m.group(3)} periods split independently in Python, largest difference {float(m.group(4)):.1g} cfs; reversed chain identical to stock with the flow sign flipped' if m else 'FAILED: see gates.log',
+              bool(m) and m.group(2) == '0'])
+
 # 4. conservation
 mx = 0.0
 for f in split_loop:
@@ -90,9 +98,9 @@ gates.append(['Conservation: largest gap between flow allocated and flow availab
               f'{mx:.2g} cfs over {len(split_loop) * 3} runs', mx < 1e-9])
 
 # 5. WebAssembly against native musl
-p = sh(['node', os.path.join(TOOLS, 'wasm_check.js'), B] + models)
+p = sh(['node', os.path.join(TOOLS, 'wasm_check.js'), B] + models + REG)
 a = re.search(r'swmm524kw.wasm vs native musl: (\d+)/(\d+)', p.stdout); b = re.search(r'swmm524.wasm \(stock\) vs native musl: (\d+)/(\d+)', p.stdout)
-gates.append(['WebAssembly: swmm524kw.wasm against a native musl build, every network, every mode',
+gates.append(['WebAssembly: swmm524kw.wasm against a native musl build, every network (test and regulator networks), every mode including reversal',
               f'{a.group(1)} of {a.group(2)} .out files byte-identical', a.group(1) == a.group(2)])
 gates.append(['WebAssembly: swmm524.wasm (stock) against native musl stock',
               f'{b.group(1)} of {b.group(2)} .out files byte-identical', b.group(1) == b.group(2)])

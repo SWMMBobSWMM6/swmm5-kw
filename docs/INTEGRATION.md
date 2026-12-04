@@ -4,16 +4,17 @@
 
 | File | What it is |
 |---|---|
-| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.1, wasm32-wasi **reactor**, 853,429 bytes, sha256 `8d57faa0c4c9a7135430f13a0bc504b7c99a68430990ede87d62f57fce9373eb` (v1 was 853,130 bytes, `e62aa569…`; apps embedding v1 should take this file) |
+| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.2, wasm32-wasi **reactor**, 857,943 bytes, sha256 `da1db78ee5a0d863df4182feb9b1ad1310c4b5e7be31965dd870be8a46cb937f` (v1.1 was 853,429 bytes, `8d57faa0…`; v1 853,130 bytes, `e62aa569…`; apps embedding either should take this file) |
 | `wasm/swmm524.wasm` | stock EPA SWMM 5.2.4, same toolchain and flags, 840,503 bytes, sha256 `9714657c0306f5673e287dbd1f71f371f8f3285fa8ad5542f0285db33f7f455f` |
 | `wasm/wasi-shim.iife.js` | @bjorn3/browser_wasi_shim 0.4.2 bundled to a 22 KB IIFE; sets `globalThis.WasiShim` |
-| `wasm/kwengine.js` | `new KWEngine(module).run(inpText, {split, loop, totalDays}, onProgress, shouldStop)` → `{rc, stopped, rpt, out, stats, ms}`; runs either wasm |
+| `wasm/kwengine.js` | `new KWEngine(module).run(inpText, {split, loop, reverse, totalDays}, onProgress, shouldStop)` → `{rc, stopped, rpt, out, stats, ms}`; runs either wasm (`reverse` needs v1.2) |
 | `src/solver/` | the C source, EPA's tree with the extension applied |
 | `patch/swmm524-kw.patch` | the same change as a patch against pristine v5.2.4 |
 
 Exports of the extended module: `swmm_open/start/step/end/report/close`, `swmm_getMassBalErr`,
-`swmm_getVersion`, `swmm_getWarnings`, `swmm_getError`, `swmm_setKwOptions`, `swmm_getKwStats`,
-`malloc`, `free`, `memory`. The stock module has the same list without the two `Kw` functions.
+`swmm_getVersion`, `swmm_getWarnings`, `swmm_getError`, `swmm_setKwOptions`, `swmm_setKwReverse`
+(v1.2), `swmm_getKwStats`, `malloc`, `free`, `memory`. The stock module has the same list without
+the three `Kw` functions. A host written for v1.1 runs v1.2 unchanged; reversal stays off.
 Imports are WASI only (clock, `fd_*`, `path_open`, `path_unlink_file`, `path_remove_directory`,
 `proc_exit`).
 

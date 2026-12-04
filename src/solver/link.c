@@ -1192,6 +1192,15 @@ void conduit_reverse(int j, int k)
 
 //=============================================================================
 
+void link_reverseConduit(int j)
+//  KW/SF extension (kwmod.c): reverses an adverse conduit the same way
+//  conduit_validate() does for dynamic wave.
+{
+    if ( Link[j].type == CONDUIT ) conduit_reverse(j, Link[j].subIndex);
+}
+
+//=============================================================================
+
 double conduit_getLength(int j)
 //
 //  Input:   j = link index

@@ -20,7 +20,9 @@ T = tempfile.mkdtemp()
 subprocess.run(f'git -C "{R}" archive {REV} src | tar -x -C "{T}"', shell=True, check=True)
 S = os.path.join(T, 'src', 'solver'); OLD = os.path.join(T, 'kwold')
 os.makedirs(os.path.join(T, 'tools')); open(os.path.join(T, 'tools', 'kwmain.c'), 'w').write(open(os.path.join(R, 'tools', 'kwmain.c')).read())  # the driver came after v1; its API did not change
+HAS_REV = 'swmm_setKwReverse' in open(os.path.join(S, 'swmm5.c'), encoding='latin-1').read()   # v1.2 and later
 subprocess.run(['gcc', '-O2', '-D_FORTIFY_SOURCE=0', '-U_FORTIFY_SOURCE', '-w', '-I' + S, '-I' + os.path.join(S, 'include')]
+               + ([] if HAS_REV else ['-DKW_NO_REVERSE'])
                + [os.path.join(S, f) for f in sorted(os.listdir(S)) if f.endswith('.c')]
                + [os.path.join(T, 'tools', 'kwmain.c'), '-lm', '-o', OLD], check=True)
 NEW = os.path.join(B, 'kwswmm')

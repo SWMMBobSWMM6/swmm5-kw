@@ -25,9 +25,15 @@ MODEL_INFO = {
     'diamond_dynwave.inp': ('fork and merge, DYNWAVE', 'diamond.inp under dynamic wave.'),
     'braid_dynwave.inp': ('two forks, DYNWAVE', 'braid.inp under dynamic wave.'),
     'loopactive_dynwave.inp': ('relief loop, DYNWAVE', 'loopactive.inp under dynamic wave: the relief pipe runs backwards.'),
+    'weir_overflow.inp': ('pipe + overflow weir (v1.2)', 'A junction with a 2 ft wide channel and an overflow weir 2 ft up (STEADY). Stock: ERROR 133 and 139. The weir takes what the full channel cannot.'),
+    'weirs_compound.inp': ('three weirs (v1.2)', 'Three weirs at crests 0, 1 and 2 ft leave one junction, like user5 node 1127 (STEADY). Stock: ERROR 133 and 139.'),
+    'outlet_rating.inp': ('pipe + rated outlet (v1.2)', 'A channel beside an outlet link with a functional depth rating (STEADY). Stock: ERROR 133 and 139.'),
+    'adverse_backwards.inp': ('conduit drawn uphill (v1.2)', 'C2 is drawn from J3 up to J2. Stock KINWAVE: ERROR 115 and 133. Tick "Reverse adverse conduits": it runs as the chain it really is, C2 reported negative.'),
 }
+SUBDIR = {n: 'tests/regulators' for n in ('weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp')}
 ORDER = ['split.inp', 'diamond.inp', 'braid.inp', 'loopactive.inp', 'loop.inp', 'chain30.inp', 'chain34.inp', 'chain40.inp', 'storage.inp',
-         'split_dynwave.inp', 'diamond_dynwave.inp', 'braid_dynwave.inp', 'loopactive_dynwave.inp']
+         'split_dynwave.inp', 'diamond_dynwave.inp', 'braid_dynwave.inp', 'loopactive_dynwave.inp',
+         'weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp']
 
 
 def main():
@@ -40,7 +46,7 @@ def main():
     json.dump(essay.to_json(B), open(os.path.join(out, 'essay.json'), 'w'), indent=1)
     for k, f in figures.FIGS.items(): open(os.path.join(out, f'fig_{k}.svg'), 'w').write(f(figures.DOCX, D))
 
-    models = [dict(name=n, label=MODEL_INFO[n][0], desc=MODEL_INFO[n][1], text=open(os.path.join(R, 'models', n)).read()) for n in ORDER]
+    models = [dict(name=n, label=MODEL_INFO[n][0], desc=MODEL_INFO[n][1], text=open(os.path.join(R, SUBDIR.get(n, 'models'), n)).read()) for n in ORDER]
     corpus = None
     if S.get('passes'):
         rows = [[p['label'], f"{p['models']:,}", f"{p['identical']:,}", str(p['census_ran']), str(p['crash_same']), str(p['different']), str(p['inconclusive'])] for p in S['passes']]

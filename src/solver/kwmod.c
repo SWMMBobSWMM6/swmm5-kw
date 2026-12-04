@@ -6,9 +6,16 @@
 //         its outflow is allocated among them once per sweep
 //     (2) directed loops: links that close a cycle are routed with a
 //         per-time-step fixed-point iteration (see flowrout.c)
+//     (3) regulators leaving a junction (v1.2): a junction whose outlets
+//         include weirs, orifices or outlets is allocated by one common water
+//         level, each regulator taking what SWMM5's own equation gives at
+//         that level (instead of ERROR 139, and ERROR 133 when it forks)
+//     (4) adverse conduits (v1.2, opt-in): reversed the way link.c already
+//         reverses them for dynamic wave (instead of ERROR 115)
 //
-//   Both features are OFF by default (KwSplitMode = KwLoopMode = 0), in which
-//   case the engine behaves exactly like stock 5.2.4 (ERROR 133 / ERROR 131).
+//   All features are OFF by default (KwSplitMode = KwLoopMode = KwReverseMode
+//   = 0), in which case the engine behaves exactly like stock 5.2.4 (ERROR 133,
+//   131, 139 and 115).
 //
 //   Split modes:
 //     0 STOCK     ERROR 133 at any junction with more than one outlet
@@ -19,6 +26,8 @@
 //                 step (falls back to CAPACITY when every area is zero)
 //   Every mode caps each branch at cap_k; inflow beyond sum(cap_k) stays at
 //   the node, exactly as the KW/SF conduit solvers already clip it.
+//   A junction with a regulator outlet uses the common level in every mode:
+//   a weir or orifice has neither a full-flow capacity nor a KW flow area.
 //-----------------------------------------------------------------------------
 #define _CRT_SECURE_NO_DEPRECATE
 #include <stdlib.h>
@@ -28,6 +37,9 @@
 
 int     KwSplitMode = 0;          // 0 stock, 1 head, 2 capacity, 3 area
 int     KwLoopMode  = 0;          // 0 stock (ERROR 131), 1 iterate
+int     KwReverseMode = 0;        // 0 stock (ERROR 115), 1 reverse adverse conduits
+int     KwReversedCount = 0;
+int     KwRegNodeCount = 0;
 char*   KwBackEdge  = NULL;       // per link: closes a directed cycle
 int     KwBackEdgeCount = 0;
 int     KwSplitNodeCount = 0;
@@ -39,6 +51,9 @@ static int*    OutList    = NULL;
 static long*   AllocStamp = NULL; // per node: sweep stamp of cached allocation
 static double* AllocQ     = NULL; // per link: allocated inflow (cfs)
 static char*   Done       = NULL; // per CSR slot: outlet capped in water-filling
+static char*   RegNode    = NULL; // per node: allocated junction with a regulator outlet
+static char*   Reversed   = NULL; // per link: adverse conduit reversed (lives from
+                                  // kwmod_reverseAdverse to kwmod_close)
 
 // --- run statistics (exposed through swmm_getKwStats)
 static double StatAllocs, StatMaxImbalance, StatLoopSteps, StatSweeps,
@@ -64,15 +79,22 @@ static double branchQ(int L, double y, double cap)
     return MIN(q, cap);
 }
 
+static void freeRun(void)
+{
+    FREE(SplitNode); FREE(OutStart); FREE(OutList);
+    FREE(AllocStamp); FREE(AllocQ); FREE(KwBackEdge); FREE(Done); FREE(RegNode);
+}
+
 int kwmod_init(void)
 //  Called from toposort_sortLinks (KW/SF only) after the adjacency is known.
 {
     int i, j, n;
-    kwmod_close();
+    freeRun();
     StatAllocs = StatMaxImbalance = StatLoopSteps = StatSweeps = 0.0;
     StatMaxSweeps = StatNonConv = StatMaxResidual = StatHeadIters = 0.0;
     KwBackEdgeCount = 0;
     KwSplitNodeCount = 0;
+    KwRegNodeCount = 0;
     KwStamp = 0;
     n = Nobjects[NODE];
     SplitNode  = (char*)  calloc(n + 1, sizeof(char));
@@ -82,7 +104,9 @@ int kwmod_init(void)
     AllocQ     = (double*)calloc(Nobjects[LINK] + 1, sizeof(double));
     KwBackEdge = (char*)  calloc(Nobjects[LINK] + 1, sizeof(char));
     Done       = (char*)  calloc(Nobjects[LINK] + 1, sizeof(char));
-    if ( !SplitNode || !OutStart || !AllocStamp || !OutList || !AllocQ || !KwBackEdge || !Done )
+    RegNode    = (char*)  calloc(n + 1, sizeof(char));
+    if ( !SplitNode || !OutStart || !AllocStamp || !OutList || !AllocQ || !KwBackEdge || !Done ||
+         !RegNode )
         return 0;
     for ( j = 0; j < Nobjects[LINK]; j++ ) OutStart[Link[j].node1 + 1]++;
     for ( i = 0; i < n; i++ ) OutStart[i + 1] += OutStart[i];
@@ -103,12 +127,57 @@ int kwmod_init(void)
 
 void kwmod_close(void)
 {
-    FREE(SplitNode); FREE(OutStart); FREE(OutList);
-    FREE(AllocStamp); FREE(AllocQ); FREE(KwBackEdge); FREE(Done);
+    freeRun();
+    FREE(Reversed);
+}
+
+void kwmod_reverseAdverse(void)
+//  Called from routing_open (KW/SF only) before the links are sorted. With
+//  KwReverseMode on, every non-dummy conduit with an adverse slope is reversed
+//  exactly as conduit_validate() reverses it for dynamic wave: end nodes,
+//  offsets and loss coefficients swap, the slope turns positive, and
+//  Link.direction = -1 so reported flows keep the direction the conduit was
+//  drawn in (negative when water runs from its drawn downstream end).
+{
+    int j;
+    FREE(Reversed);
+    KwReversedCount = 0;
+    if ( !KwReverseMode ) return;
+    Reversed = (char*)calloc(Nobjects[LINK] + 1, sizeof(char));
+    if ( !Reversed ) { report_writeErrorMsg(ERR_MEMORY, ""); return; }
+    for ( j = 0; j < Nobjects[LINK]; j++ )
+    {
+        if ( Link[j].type != CONDUIT || Link[j].xsect.type == DUMMY ) continue;
+        if ( Conduit[Link[j].subIndex].slope >= 0.0 ) continue;
+        link_reverseConduit(j);
+        Reversed[j] = 1;
+        KwReversedCount++;
+    }
+}
+
+int kwmod_isReversed(int link)
+{
+    return Reversed ? Reversed[link] : 0;
+}
+
+static int isRegulator(int L)
+{
+    return Link[L].type == ORIFICE || Link[L].type == WEIR || Link[L].type == OUTLET;
+}
+
+int kwmod_hasRegulatorOutlet(int node)
+//  TRUE if a weir, orifice or outlet link leaves this node.
+{
+    int m;
+    if ( !OutStart ) return 0;
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+        if ( isRegulator(OutList[m]) ) return 1;
+    return 0;
 }
 
 int kwmod_canSplit(int node)
-//  A junction can split if split mode is on and every outlet is a real conduit.
+//  A junction can be allocated if split mode is on and every outlet is a real
+//  conduit, a weir, an orifice or an outlet (no pump, no DUMMY conduit).
 {
     int m, L;
     if ( KwSplitMode == 0 || !SplitNode ) return 0;
@@ -117,6 +186,7 @@ int kwmod_canSplit(int node)
     for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
     {
         L = OutList[m];
+        if ( isRegulator(L) ) continue;
         if ( Link[L].type != CONDUIT ) return 0;
         if ( Link[L].xsect.type == DUMMY ) return 0;
     }
@@ -125,12 +195,125 @@ int kwmod_canSplit(int node)
 
 void kwmod_markSplitNode(int node)
 {
-    if ( SplitNode && !SplitNode[node] ) { SplitNode[node] = 1; KwSplitNodeCount++; }
+    if ( SplitNode && !SplitNode[node] )
+    {
+        SplitNode[node] = 1; KwSplitNodeCount++;
+        if ( kwmod_hasRegulatorOutlet(node) ) { RegNode[node] = 1; KwRegNodeCount++; }
+    }
 }
 
 int kwmod_isSplitNode(int node)
 {
     return SplitNode ? SplitNode[node] : 0;
+}
+
+int kwmod_isRegNode(int node)
+{
+    return RegNode ? RegNode[node] : 0;
+}
+
+static double outletQ(int L, double y)
+//  Flow outlet L takes when the junction's water stands y ft above its invert.
+//  A conduit: normal flow at depth y - offset, capped at its capacity (as in
+//  HEAD). A weir, orifice or outlet: SWMM5's own equation for it (weir_getInflow,
+//  orifice_getInflow, outlet_getInflow through link_getInflow), which under
+//  KW/SF takes the downstream head as the upstream invert (free discharge),
+//  exactly as it does for a regulator leaving a storage unit. The node's depth
+//  is set to y only for the call and then restored.
+{
+    int    n1;
+    double save, q;
+    if ( Link[L].type == CONDUIT ) return branchQ(L, y, branchCap(L));
+    n1 = Link[L].node1;
+    save = Node[n1].newDepth;
+    Node[n1].newDepth = y;
+    q = link_getInflow(L);
+    Node[n1].newDepth = save;
+    return MAX(q, 0.0);
+}
+
+static void allocateLevel(int node)
+//  Junctions with a weir, orifice or outlet among their outlets, in every
+//  split mode: find the one water level y at which the outlets together carry
+//  the node's outflow, sum_k Q_k(y) = Q, by bisection on y. The level cannot
+//  rise above the node's full depth plus its surcharge depth; at that level
+//  each outlet takes what it can and the rest stays at the node (flooding), as
+//  for a conduit junction whose outlets are all full.
+{
+    int    m, L, iter;
+    double qT = Node[node].inflow + Node[node].overflow;
+    double yLim, y0, y1, y, sum, qMax, q;
+    double sumFree = 0.0, sumCapped = 0.0;
+
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ ) AllocQ[OutList[m]] = 0.0;
+    StatAllocs += 1.0;
+    if ( qT <= 0.0 ) return;
+
+    yLim = Node[node].fullDepth + Node[node].surDepth;
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+    {
+        L = OutList[m];
+        if ( Link[L].type == CONDUIT )
+            yLim = MAX(yLim, Link[L].offset1 + Link[L].xsect.yFull);
+    }
+    qMax = 0.0;
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ ) qMax += outletQ(OutList[m], yLim);
+    if ( qMax <= 0.0 ) return;
+
+    // --- more arrives than the outlets can pass at the highest level
+    if ( qT >= qMax )
+    {
+        for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+        {
+            L = OutList[m];
+            AllocQ[L] = outletQ(L, yLim);
+        }
+        return;
+    }
+
+    // --- bisection on the level: sum(y0) < qT <= sum(y1) throughout
+    y0 = 0.0; y1 = yLim;
+    for ( iter = 0; iter < 100; iter++ )
+    {
+        y = 0.5 * (y0 + y1);
+        sum = 0.0;
+        for ( m = OutStart[node]; m < OutStart[node + 1]; m++ ) sum += outletQ(OutList[m], y);
+        if ( sum >= qT ) y1 = y; else y0 = y;
+        if ( y1 - y0 <= 1.0e-10 * MAX(yLim, 1.0) ) break;
+    }
+    StatHeadIters += (double)(iter + 1);
+
+    // --- take the outlets' flows at y1 (together at least qT) and close the
+    //     small surplus on those below a cap; a conduit at its cap keeps
+    //     exactly its cap, as in HEAD, so the KW solver still sees it full
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+    {
+        L = OutList[m];
+        q = outletQ(L, y1);
+        AllocQ[L] = q;
+        if ( Link[L].type == CONDUIT && q >= branchCap(L) ) sumCapped += q;
+        else sumFree += q;
+    }
+    if ( sumFree > 0.0 && qT > sumCapped )
+    {
+        for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+        {
+            L = OutList[m];
+            if ( Link[L].type == CONDUIT && AllocQ[L] >= branchCap(L) ) continue;
+            AllocQ[L] *= (qT - sumCapped) / sumFree;
+        }
+    }
+    else if ( sumFree + sumCapped > 0.0 )
+    {
+        for ( m = OutStart[node]; m < OutStart[node + 1]; m++ )
+            AllocQ[OutList[m]] *= qT / (sumFree + sumCapped);
+    }
+
+    // --- conservation check (always on)
+    sum = 0.0;
+    for ( m = OutStart[node]; m < OutStart[node + 1]; m++ ) sum += AllocQ[OutList[m]];
+    q = fabs(sum - qT);
+    if ( q > StatMaxImbalance ) StatMaxImbalance = q;
 }
 
 static void allocate(int node)
@@ -294,7 +477,8 @@ double kwmod_getOutflow(int node, int link)
 {
     if ( AllocStamp[node] != KwStamp )
     {
-        allocate(node);
+        if ( RegNode[node] ) allocateLevel(node);
+        else allocate(node);
         AllocStamp[node] = KwStamp;
     }
     return AllocQ[link];

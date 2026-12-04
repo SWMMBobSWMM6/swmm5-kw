@@ -102,22 +102,41 @@ void flowrout_init(int routingModel)
     else
     {
         validateTreeLayout();
-        if ( !ErrorCode && (KwSplitNodeCount > 0 || KwBackEdgeCount > 0) )
+        if ( !ErrorCode && (KwSplitNodeCount > 0 || KwBackEdgeCount > 0 ||
+                            KwReversedCount > 0) )
         {
             char line[200];
+            int  j, nMulti = 0;
             static const char* modes[] = {"STOCK", "HEAD", "CAPACITY", "AREA"};
+            for ( j = 0; j < Nobjects[NODE]; j++ )
+                if ( kwmod_isSplitNode(j) && Node[j].degree > 1 ) nMulti++;
             report_writeLine("");
             report_writeLine("*******************************************");
-            report_writeLine("KW/SF extension v1.1 (modified engine, kwmod.c)");
+            report_writeLine("KW/SF extension v1.2 (modified engine, kwmod.c)");
             report_writeLine("*******************************************");
             snprintf(line, sizeof(line), "Multi-outlet junctions ... %d  (allocation %s)",
-                     KwSplitNodeCount, modes[KwSplitMode & 3]);
+                     nMulti, modes[KwSplitMode & 3]);
             report_writeLine(line);
             kwListIDs(1);
+            if ( KwRegNodeCount > 0 )
+            {
+                snprintf(line, sizeof(line), "Junctions with weir, orifice or outlet links ... %d  "
+                         "(common level, SWMM5 regulator equations, every split mode)", KwRegNodeCount);
+                report_writeLine(line);
+                kwListIDs(3);
+            }
             snprintf(line, sizeof(line), "Loop-closing links ....... %d  (%s)",
                      KwBackEdgeCount, KwBackEdgeCount ? "iterated each step" : "none");
             report_writeLine(line);
             kwListIDs(2);
+            if ( KwReversedCount > 0 )
+            {
+                snprintf(line, sizeof(line), "Adverse conduits reversed ... %d  "
+                         "(as dynamic wave reverses them; flows reported in the drawn direction)",
+                         KwReversedCount);
+                report_writeLine(line);
+                kwListIDs(4);
+            }
         }
     }
 
@@ -156,25 +175,29 @@ void  flowrout_close(int routingModel)
 //=============================================================================
 
 static void kwListIDs(int what)
-//  Writes the IDs of split junctions (what = 1) or loop-closing links (2).
+//  Writes the IDs of multi-outlet split junctions (what = 1), loop-closing
+//  links (2), junctions with regulator outlets (3) or reversed conduits (4).
 {
     char line[120];
     int  j, n = 0, len = 0;
     line[0] = 0;
-    if ( what == 1 )
+    if ( what == 1 || what == 3 )
     {
         for ( j = 0; j < Nobjects[NODE]; j++ )
         {
             if ( !kwmod_isSplitNode(j) ) continue;
+            if ( what == 1 && Node[j].degree <= 1 ) continue;
+            if ( what == 3 && !kwmod_isRegNode(j) ) continue;
             if ( len + (int)strlen(Node[j].ID) + 3 > 100 ) { report_writeLine(line); len = 0; line[0] = 0; }
             len += snprintf(line + len, sizeof(line) - len, "  %s", Node[j].ID); n++;
         }
     }
-    else if ( KwBackEdge )
+    else
     {
         for ( j = 0; j < Nobjects[LINK]; j++ )
         {
-            if ( !KwBackEdge[j] ) continue;
+            if ( what == 2 && !(KwBackEdge && KwBackEdge[j]) ) continue;
+            if ( what == 4 && !kwmod_isReversed(j) ) continue;
             if ( len + (int)strlen(Link[j].ID) + 3 > 100 ) { report_writeLine(line); len = 0; line[0] = 0; }
             len += snprintf(line + len, sizeof(line) - len, "  %s", Link[j].ID); n++;
         }
@@ -308,12 +331,16 @@ void validateTreeLayout()
           case STORAGE: break;
 
           // --- all other nodes allowed only one outlet link, unless the
-          //     bifurcation extension can allocate among conduit outlets
+          //     bifurcation extension can allocate among conduit, weir,
+          //     orifice and outlet links (a junction with a single weir,
+          //     orifice or outlet is allocated the same way)
           default:
-            if ( Node[j].degree > 1 )
+            if ( Node[j].degree > 1 ||
+                 (Node[j].degree == 1 && kwmod_hasRegulatorOutlet(j)) )
             {
                 if ( kwmod_canSplit(j) ) kwmod_markSplitNode(j);
-                else report_writeErrorMsg(ERR_MULTI_OUTLET, Node[j].ID);
+                else if ( Node[j].degree > 1 )
+                    report_writeErrorMsg(ERR_MULTI_OUTLET, Node[j].ID);
             }
         }
     }
@@ -332,11 +359,13 @@ void validateTreeLayout()
               }
               break;
 
-          // --- regulator links must be outlets of storage nodes
+          // --- regulator links must be outlets of storage nodes, unless
+          //     the extension allocates the junction they leave
           case ORIFICE:
           case WEIR:
           case OUTLET:
-            if ( Node[Link[j].node1].type != STORAGE )
+            if ( Node[Link[j].node1].type != STORAGE &&
+                 !kwmod_isSplitNode(Link[j].node1) )
             {
                 report_writeErrorMsg(ERR_REGULATOR, Link[j].ID);
             }
@@ -597,6 +626,7 @@ double getLinkInflow(int j, double dt)
     if ( Link[j].type == CONDUIT ||
          Link[j].type == PUMP ||
          Node[n1].type == STORAGE ) q = link_getInflow(j);
+    else if ( kwmod_isSplitNode(n1) ) q = kwmod_getOutflow(n1, j);  // KW/SF extension
     else q = 0.0;
     return node_getMaxOutflow(n1, q, dt);
 }

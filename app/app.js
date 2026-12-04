@@ -143,11 +143,13 @@ function readRpt(t) {
   const k = t.indexOf('KW/SF extension');
   if (k >= 0) {
     const lines = t.slice(k).split('\n'); let mode = '', rule = '';
-    const kw = { split: [], loops: [] };
+    const kw = { split: [], loops: [], reg: [], rev: [] };
     for (const L of lines.slice(2, 400)) {
       let m;
       if ((m = /Multi-outlet junctions \.+ (\d+)\s+\(allocation (\w+)\)/.exec(L))) { mode = 'split'; rule = m[2]; continue; }
+      if (/Junctions with weir, orifice or outlet links \.+ (\d+)/.test(L)) { mode = 'reg'; continue; }
       if (/Loop-closing links \.+ (\d+)/.test(L)) { mode = 'loops'; continue; }
+      if (/Adverse conduits reversed \.+ (\d+)/.test(L)) { mode = 'rev'; continue; }
       if (/^\s*$/.test(L) || /\*{5}/.test(L)) break;
       if (mode) kw[mode].push(...L.trim().split(/\s+/));
     }
@@ -222,15 +224,15 @@ async function runAll() {
   if (BUSY || !CUR) return;
   BUSY = true; STOP = false; $('#runBtn').disabled = true; $('#stopBtn').disabled = false; $('#gateBtn').disabled = true;
   const rmode = $('#routingSel').value, inp = rmode === 'file' ? CUR.text : setRouting(CUR.text, rmode);
-  const routing = routingOf(inp), split = +$('#splitSel').value, loop = $('#loopOn').checked ? 1 : 0;
+  const routing = routingOf(inp), split = +$('#splitSel').value, loop = $('#loopOn').checked ? 1 : 0, reverse = $('#revOn').checked ? 1 : 0;
   const total = durationDays(inp), withDW = $('#dwOn').checked && routing !== 'DYNWAVE';
-  const st = { stock: { what: 'FLOW_ROUTING ' + routing }, kw: { what: `FLOW_ROUTING ${routing} · split ${RULES[split]} · loops ${loop ? 'iterated' : 'off'}` }, dw: { what: withDW ? ENG.dw.what : (routing === 'DYNWAVE' ? 'not needed: the file already routes DYNWAVE' : 'switched off') } };
+  const st = { stock: { what: 'FLOW_ROUTING ' + routing }, kw: { what: `FLOW_ROUTING ${routing} · split ${RULES[split]} · loops ${loop ? 'iterated' : 'off'}${reverse ? ' · adverse conduits reversed' : ''}` }, dw: { what: withDW ? ENG.dw.what : (routing === 'DYNWAVE' ? 'not needed: the file already routes DYNWAVE' : 'switched off') } };
   engCards(st); ['staleBar', 'verdict', 'kwCard', 'chartCard', 'splitCard', 'linksCard', 'rptCard'].forEach(id => $('#' + id).classList.add('hidden'));
   try {
-    const out = { inp, routing, split, loop, topo: topology(inp), expected: expectedPeriods(inp),
-                  meta: { name: CUR.name, text: CUR.text, rmode, routing, split, loop, dwOn: $('#dwOn').checked, at: new Date() } };
+    const out = { inp, routing, split, loop, reverse, topo: topology(inp), expected: expectedPeriods(inp),
+                  meta: { name: CUR.name, text: CUR.text, rmode, routing, split, loop, reverse, dwOn: $('#dwOn').checked, at: new Date() } };
     out.stock = await runOne('stock', MOD.stock, inp, {}, total, st);
-    if (!STOP) out.kw = await runOne('kw', MOD.kw, inp, { split, loop, totalDays: total }, total, st);
+    if (!STOP) out.kw = await runOne('kw', MOD.kw, inp, { split, loop, reverse, totalDays: total }, total, st);
     if (!STOP && withDW) out.dw = await runOne('dw', MOD.stock, setRouting(inp, 'DYNWAVE'), { totalDays: total }, total, st);
     out.stopped = STOP || ['stock', 'kw', 'dw'].some(k => out[k] && out[k].stopped);
     RUN = out; render(st);
@@ -243,11 +245,11 @@ async function runAll() {
 $('#runBtn').addEventListener('click', runAll);
 $('#stopBtn').addEventListener('click', () => { STOP = true; });
 /* results belong to the run that made them: when the inputs change, say so */
-function inputsNow() { return { text: CUR ? CUR.text : null, rmode: $('#routingSel').value, split: +$('#splitSel').value, loop: $('#loopOn').checked ? 1 : 0, dwOn: $('#dwOn').checked }; }
-function runLabel(m) { return `${m.name} (${m.routing}, split ${RULES[m.split]}, loops ${m.loop ? 'iterated' : 'off'}), run at ${m.at.toLocaleTimeString()}`; }
+function inputsNow() { return { text: CUR ? CUR.text : null, rmode: $('#routingSel').value, split: +$('#splitSel').value, loop: $('#loopOn').checked ? 1 : 0, reverse: $('#revOn').checked ? 1 : 0, dwOn: $('#dwOn').checked }; }
+function runLabel(m) { return `${m.name} (${m.routing}, split ${RULES[m.split]}, loops ${m.loop ? 'iterated' : 'off'}${m.reverse ? ', adverse conduits reversed' : ''}), run at ${m.at.toLocaleTimeString()}`; }
 function markStale() {
   const bar = $('#staleBar'); if (!RUN || !RUN.meta) { bar.classList.add('hidden'); return; }
-  const m = RUN.meta, n = inputsNow(), stale = n.text !== m.text || n.rmode !== m.rmode || n.split !== m.split || n.loop !== m.loop || n.dwOn !== m.dwOn;
+  const m = RUN.meta, n = inputsNow(), stale = n.text !== m.text || n.rmode !== m.rmode || n.split !== m.split || n.loop !== m.loop || n.reverse !== m.reverse || n.dwOn !== m.dwOn;
   bar.classList.toggle('hidden', !stale);
   if (stale) bar.innerHTML = `<p><b>These results are out of date.</b> Everything below is for ${esc(runLabel(m))}. The inputs have changed since${CUR && CUR.name !== m.name ? ` (the picker now says ${esc(CUR.name)})` : ''}. Press <b>Run the three</b> to bring the results up to date; until then, Export CSV still exports ${esc(m.name)}.</p>`;
   $('#exportBtn').title = 'Export the link peaks of ' + m.name;
@@ -278,16 +280,16 @@ function render(st) {
   // verdict
   const v = $('#verdict'), s = R.stock, k = R.kw; v.classList.remove('hidden');
   const sCodes = s ? s.R.errs.map(e => e.code) : [], kCodes = k ? k.R.errs.map(e => e.code) : [];
-  const refused = sCodes.some(c => c === 131 || c === 133);
+  const refused = sCodes.some(c => [131, 133, 139].includes(c) || (c === 115 && R.reverse));
   if (!k) { v.className = 'box hi'; v.innerHTML = '<p><b>Stopped.</b> Run again to see the comparison.</p>'; }
-  else if (s && s.sha && k.sha && s.sha === k.sha && !k.R.kw) {
+  else if (s && s.sha && k.sha && s.sha === k.sha && !k.R.kw && !kCodes.length) {
     v.className = 'box ok'; v.innerHTML = `<p><b>Byte for byte the same as stock.</b> This network has nothing to split or loop, so swmm5-kw wrote exactly the <code>.out</code> stock EPA 5.2.4 wrote (SHA-256 <code>${s.sha.slice(0, 16)}…</code>). That is the extension's first promise: where it has no work, it does nothing.</p>`;
   } else if (refused && !kCodes.length) {
-    const why = s.R.errs.filter(e => e.code === 131 || e.code === 133).map(e => `ERROR ${e.code}: ${esc(e.text)}`).join('<br>');
+    const why = s.R.errs.filter(e => [131, 133, 139, 115].includes(e.code)).map(e => `ERROR ${e.code}: ${esc(e.text)}`).join('<br>');
     v.className = 'box ok'; v.innerHTML = `<p><b>Stock EPA refuses this network; swmm5-kw routes it.</b></p><p class="mono" style="font-size:12px">${why}</p><p>swmm5-kw ran it with routing continuity ${k.R.routing ?? '–'} %${R.dw && R.dw.R.routing != null ? `; the dynamic-wave reference gives ${R.dw.R.routing} %` : ''}.</p>`;
   } else if (kCodes.length) {
     const e = k.R.errs.map(e => `ERROR ${e.code}: ${esc(e.text)}`).join('<br>');
-    const hint = kCodes.includes(133) && R.split === 0 ? ' The split rule is off, so ERROR 133 stands as in stock.' : kCodes.includes(131) && !R.loop ? ' Loop iteration is off, so ERROR 131 stands as in stock.' : kCodes.includes(133) ? ' A junction can split only when every outlet is an ordinary conduit (no pump, regulator or DUMMY link), and storage units and dividers keep their stock rules.' : '';
+    const hint = kCodes.includes(133) && R.split === 0 ? ' The split rule is off, so ERROR 133 stands as in stock.' : kCodes.includes(139) && R.split === 0 ? ' The split rule is off, so ERROR 139 stands as in stock.' : kCodes.includes(131) && !R.loop ? ' Loop iteration is off, so ERROR 131 stands as in stock.' : kCodes.includes(115) && !R.reverse ? ' An adverse conduit stays refused, as in stock, unless "Reverse adverse conduits" is ticked.' : kCodes.includes(133) ? ' A junction can split only when every outlet is a conduit (not DUMMY), a weir, an orifice or an outlet link: no pump. Storage units and dividers keep their stock rules.' : '';
     v.className = 'box warn'; v.innerHTML = `<p><b>swmm5-kw stopped with an input error.</b>${hint}</p><p class="mono" style="font-size:12px">${e}</p>`;
   } else if (s && s.sha && k.sha && s.sha !== k.sha && !k.R.kw) {
     v.className = 'box warn'; v.innerHTML = '<p><b>The outputs differ, and swmm5-kw reports no split or loop.</b> That should not happen. Please keep this model: it is a counterexample to the null-effect gate.</p>';
@@ -310,7 +312,11 @@ function render(st) {
       tile(stats && stats[0] && R.split === 1 ? fmt(stats[9], 1) : '–', 'mean HEAD bisection iterations'),
     ].join('');
     const ids = a => a.length ? `<div class="idlist">${a.slice(0, 200).map(x => `<code>${esc(x)}</code>`).join('')}${a.length > 200 ? `<span class="faint">and ${a.length - 200} more</span>` : ''}</div>` : '<span class="faint">none</span>';
-    $('#kwLists').innerHTML = kw ? `<h3>Split junctions (rule ${esc(kw.rule)})</h3>${ids(kw.split)}<h3>Loop-closing links</h3>${ids(kw.loops)}${k.R.loopLine ? `<p class="faint" style="margin-top:8px">${esc(k.R.loopLine)}</p>` : ''}` : '';
+    $('#kwLists').innerHTML = kw ? `<h3>Split junctions (rule ${esc(kw.rule)})</h3>${ids(kw.split)}` +
+      (kw.reg.length ? `<h3>Junctions with a weir, orifice or outlet (one common level, SWMM5's regulator equations, every rule)</h3>${ids(kw.reg)}` : '') +
+      `<h3>Loop-closing links</h3>${ids(kw.loops)}` +
+      (kw.rev.length ? `<h3>Adverse conduits reversed (flow reported negative in the drawn direction)</h3>${ids(kw.rev)}` : '') +
+      `${k.R.loopLine ? `<p class="faint" style="margin-top:8px">${esc(k.R.loopLine)}</p>` : ''}` : '';
   }
   splitTable(); linksTable(); fillLinkSel(); drawChart(); reports(); markStale();
 }
@@ -432,10 +438,10 @@ async function runGates() {
       const st = await new KWEngine(MOD.stock).run(m.text, {}); const sSha = await sha256(st.out), sR = readRpt(st.rpt);
       const off = await new KWEngine(MOD.kw).run(m.text, { split: 0, loop: 0 }); const oSha = await sha256(off.out);
       const offSame = sSha === oSha && st.rpt.replace(/^.*(Analysis begun|Analysis ended|Total elapsed).*$/gm, '') === off.rpt.replace(/^.*(Analysis begun|Analysis ended|Total elapsed).*$/gm, '');
-      const refused = sR.errs.some(e => e.code === 131 || e.code === 133);
+      const refused = sR.errs.some(e => [131, 133, 139, 115].includes(e.code)), rev = sR.errs.some(e => e.code === 115) ? 1 : 0;
       const res = []; let imb = 0, ok = offSame;
       for (const sp of [1, 2, 3]) {
-        const r = await new KWEngine(MOD.kw).run(m.text, { split: sp, loop: 1 }); const R = readRpt(r.rpt), sha = await sha256(r.out);
+        const r = await new KWEngine(MOD.kw).run(m.text, { split: sp, loop: 1, reverse: rev }); const R = readRpt(r.rpt), sha = await sha256(r.out);
         imb = Math.max(imb, r.stats ? r.stats[3] : 0);
         if (refused) { const good = !R.errs.length && R.routing != null; res.push(good ? 'runs' : 'ERROR'); ok = ok && good; }
         else { const same = sha === sSha; res.push(same ? 'same bytes' : 'DIFFERS'); ok = ok && same; }

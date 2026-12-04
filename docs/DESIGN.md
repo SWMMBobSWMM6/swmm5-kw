@@ -2,7 +2,10 @@
 
 Base: EPA SWMM 5.2.4, tag `v5.2.4`, commit 7952ca8 (this repository's first commit, `4cbd1eb`).
 The extension is the diff from `4cbd1eb` to `5c6c060`, also kept as
-[`patch/swmm524-kw.patch`](../patch/swmm524-kw.patch): seven files, 622 lines added (587 not blank), 4 removed.
+[`patch/swmm524-kw.patch`](../patch/swmm524-kw.patch), which is now v1.2 against pristine 5.2.4: nine files,
+880 lines added, 7 removed. v1 was seven files, 622 lines added and 4 removed;
+[`patch/kw-v1-to-v1.1.patch`](../patch/kw-v1-to-v1.1.patch) and
+[`patch/kw-v1.1-to-v1.2.patch`](../patch/kw-v1.1-to-v1.2.patch) are the two later changes on their own.
 
 ## Why stock SWMM needs a tree
 
@@ -22,11 +25,13 @@ extension never touches it.
 
 | File | What changed | Where to look |
 |---|---|---|
-| `kwmod.c` (new) | globals `KwSplitMode`, `KwLoopMode`, `KwBackEdge[]`, `KwBackEdgeCount`, `KwSplitNodeCount`, `KwStamp`; CSR outlet lists; allocator; run statistics | `allocate()`, `kwmod_getOutflow()` |
-| `flowrout.c` | `validateTreeLayout` marks split junctions instead of raising ERROR 133; `flowrout_execute` bumps `KwStamp` and branches to `kwLoopExecute` when loops exist; report block in `flowrout_init`; loop summary line in `flowrout_close`; `kwListIDs` | end of file |
+| `kwmod.c` (new) | globals `KwSplitMode`, `KwLoopMode`, `KwReverseMode`, `KwBackEdge[]`, `KwBackEdgeCount`, `KwSplitNodeCount`, `KwRegNodeCount`, `KwReversedCount`, `KwStamp`; CSR outlet lists; allocators; adverse-conduit reversal; run statistics | `allocate()`, `allocateLevel()`, `kwmod_getOutflow()`, `kwmod_reverseAdverse()` |
+| `flowrout.c` | `validateTreeLayout` marks split junctions instead of raising ERROR 133, and lets a weir, orifice or outlet leave a marked junction instead of raising ERROR 139; `getLinkInflow` hands such a regulator its allocated share; `flowrout_execute` bumps `KwStamp` and branches to `kwLoopExecute` when loops exist; report block in `flowrout_init`; loop summary line in `flowrout_close`; `kwListIDs` | end of file |
+| `routing.c` (v1.2) | `routing_open` calls `kwmod_reverseAdverse()` before the links are sorted, KW/SF only | one line |
+| `link.c` (v1.2) | `link_reverseConduit(j)`, a public wrapper around the static `conduit_reverse` that dynamic wave already uses | after `conduit_reverse` |
 | `toposort.c` | `toposort_sortLinks` calls `kwmod_init`; `topoSort` breaks cycles and flags loop-closing links when `KwLoopMode` is on | `topoSort()` |
 | `node.c` | `node_getOutflow`, default branch: `if ( kwmod_isSplitNode(j) ) return kwmod_getOutflow(j, k);` | one line |
-| `swmm5.c`, `include/swmm5.h` | `swmm_setKwOptions`, `swmm_getKwStats` | end of `swmm5.c` |
+| `swmm5.c`, `include/swmm5.h` | `swmm_setKwOptions`, `swmm_setKwReverse` (v1.2), `swmm_getKwStats` | end of `swmm5.c` |
 | `funcs.h` | declarations for everything in `kwmod.c` | before "Flow/Quality Routing Methods" |
 
 `kwmod_init` runs from `toposort_sortLinks` on the KW/SF path only, so dynamic wave never
@@ -37,8 +42,10 @@ allocates or touches any of it. `kwmod_close` runs from `flowrout_close`. EPA's 
 
 ```c
 int swmm_setKwOptions(int splitMode, int loopMode);  // before swmm_start
-    // splitMode: 0 stock (ERROR 133), 1 HEAD, 2 CAPACITY, 3 AREA
+    // splitMode: 0 stock (ERROR 133, 139), 1 HEAD, 2 CAPACITY, 3 AREA
     // loopMode:  0 stock (ERROR 131), 1 iterate
+int swmm_setKwReverse(int reverseMode);              // v1.2, before swmm_start
+    // reverseMode: 0 stock (ERROR 115), 1 reverse adverse conduits as dynamic wave does
 int swmm_getKwStats(double v[10]);                    // after swmm_end
     // v[0] split junctions      v[1] loop-closing links   v[2] allocations
     // v[3] max allocation imbalance (cfs)                 v[4] steps iterated
@@ -54,9 +61,10 @@ built that variant with the extension.
 
 `kwmod_canSplit(node)`: split mode on, node is not STORAGE, DIVIDER or OUTFALL, and every
 outlet (links with `node1 == node`, counted as SWMM's directed adjacency counts them) is a
-CONDUIT whose cross-section is not DUMMY. Otherwise ERROR 133 is raised exactly as stock.
-Relaxing 133 does not relax 131, 115 (adverse slope), 135, 139 (regulator not leaving storage)
-or 141.
+CONDUIT whose cross-section is not DUMMY, or (from v1.2) a WEIR, ORIFICE or OUTLET. A pump
+among the outlets still raises ERROR 133 exactly as stock. A junction is considered when it has
+two or more outlets, or one outlet that is a weir, orifice or outlet (stock's ERROR 139 case).
+Relaxing 133 does not relax 131, 115 (adverse slope; see reversal below), 135 or 141.
 
 ## Allocation (`allocate(node)`)
 
@@ -81,6 +89,44 @@ or 141.
 
 HEAD is an allocation rule at normal depth, not a water surface: it carries no backwater and
 no surcharge.
+
+## Junctions with weirs, orifices and outlets (`allocateLevel(node)`, v1.2)
+
+A junction with a regulator among its outlets is allocated by one common water level in every
+split mode, because a weir or an orifice has neither a full-flow capacity nor a kinematic-wave
+flow area for CAPACITY or AREA to use.
+
+- Each outlet's flow at level y (ft above the junction invert): a conduit at normal flow, capped
+  at its capacity, exactly as in HEAD; a weir, orifice or outlet from SWMM5's own equation for it.
+  `outletQ` sets the node's `newDepth` to y, calls `link_getInflow` (which reaches
+  `weir_getInflow`, `orifice_getInflow` or `outlet_getInflow`), and restores the depth. Under
+  KW/SF those functions take the downstream head as the upstream invert, so the discharge is
+  free, which is how the stock engine already treats a regulator leaving a storage unit. All
+  weir types, end contractions, surcharge, flap gates, closed or partly open settings from
+  control rules, and outlet rating curves come with them.
+- The level cannot rise above the node's full depth plus its surcharge depth. At that level each
+  outlet takes what it can and the rest stays at the node, as for a conduit junction whose
+  outlets are all full. SWMM already raises a junction's full depth to the crown of every link
+  leaving it, so a conduit can always reach its cap.
+- Bisection on y in [0, ceiling] until the bracket is 1e-10 of the ceiling; the outlets' flows at
+  the upper end (together at least the inflow) are scaled down on the outlets below a cap, so the
+  allocation equals the inflow exactly. A conduit at its cap keeps exactly its cap.
+- `getLinkInflow` hands a regulator leaving such a junction its allocated share
+  (`kwmod_getOutflow`); stock gives it zero and refuses the layout with ERROR 139.
+- A conduit-only junction still goes through `allocate()` unchanged, so every network v1.1 routed
+  gives the same bytes in v1.2.
+
+## Adverse conduits (`kwmod_reverseAdverse()`, v1.2, opt-in)
+
+Stock 5.2.4 refuses a conduit whose outlet end is higher than its inlet under KW/SF
+(ERROR 115). Dynamic wave never refuses it: `conduit_validate` reverses it first. With
+`swmm_setKwReverse(1)` (driver: `KWREVERSE=1`) the extension does the same for KW/SF, before the
+links are sorted: `link_reverseConduit` swaps the end nodes, offsets and loss coefficients, makes
+the slope positive and sets `Link.direction = -1`. SWMM's output multiplies a link's flow by its
+direction, so a reversed conduit's flow is reported negative in the direction it was drawn, as
+dynamic wave reports it. The reversal can add outlets to a node (a split) or close a loop; it does
+not change what the conduit can do, which under kinematic wave is carry water only from its new
+upstream end. Off by default; ERROR 115 stands as in stock.
 
 ## Loops
 
@@ -109,17 +155,21 @@ The snapshot is what makes kinematic wave sound here: a KW conduit carries the s
 
 ## Report additions
 
-Only when the run has split junctions or loop links, so every other run's report is
-byte-identical to stock:
+Only when the run has split junctions, loop links or reversed conduits, so every other run's
+report is byte-identical to stock (v1.2 shown; the two v1.2 lines appear only when they apply):
 
 ```
   *******************************************
-  KW/SF extension (modified engine, kwmod.c)
+  KW/SF extension v1.2 (modified engine, kwmod.c)
   *******************************************
-  Multi-outlet junctions ... 1  (allocation HEAD)
-    J3
+  Multi-outlet junctions ... 63  (allocation HEAD)
+    0.10_UP  102  10SB1 ...
+  Junctions with weir, orifice or outlet links ... 1  (common level, SWMM5 regulator equations, every split mode)
+    1127
   Loop-closing links ....... 1  (iterated each step)
-    R1
+    704chan
+  Adverse conduits reversed ... 1  (as dynamic wave reverses them; flows reported in the drawn direction)
+    704chan
 
   Loop iteration: 4320 steps, mean 2.28 sweeps, max 60, 73 steps at the 60-sweep cap, max residual 0.3628 CFS
 ```
@@ -237,3 +287,58 @@ try { if (started) { ex.swmm_end(); ...
 
 That left a truncated `.out` on ERROR 133 and 131 runs (390 bytes against 414).
 `wasm/kwengine.js` now mirrors `swmm_run`: end and report whenever open succeeded.
+
+## v1.2: weirs, orifices and outlets leaving a junction, and adverse conduits (4 December 2026)
+
+Asked for by Bob after OWA's `user2.inp` and `user5.inp` were refused under KINWAVE. Every
+refusal came from the KW/SF layout check in `flowrout.c`. In v1.1 it read:
+
+```c
+          default:
+            if ( Node[j].degree > 1 )
+            {
+                if ( kwmod_canSplit(j) ) kwmod_markSplitNode(j);
+                else report_writeErrorMsg(ERR_MULTI_OUTLET, Node[j].ID);
+            }
+...
+          case CONDUIT:
+              if ( Conduit[Link[j].subIndex].slope < 0.0 &&
+                   Link[j].xsect.type != DUMMY )
+              {
+                  report_writeErrorMsg(ERR_SLOPE, Link[j].ID);
+              }
+              break;
+          case ORIFICE:
+          case WEIR:
+          case OUTLET:
+            if ( Node[Link[j].node1].type != STORAGE )
+            {
+                report_writeErrorMsg(ERR_REGULATOR, Link[j].ID);
+            }
+```
+
+and `kwmod_canSplit` turned down any junction with a regulator outlet:
+
+```c
+        if ( Link[L].type != CONDUIT ) return 0;
+```
+
+while `getLinkInflow` gave a regulator leaving a junction nothing:
+
+```c
+    if ( Link[j].type == CONDUIT ||
+         Link[j].type == PUMP ||
+         Node[n1].type == STORAGE ) q = link_getInflow(j);
+    else q = 0.0;
+```
+
+* **ERROR 133** at `TW07010` (user2) and `1127` (user5): `kwmod_canSplit` said no because an
+  outlet was a weir.
+* **ERROR 139** for `WEIR11@TW07010-TW01250` (user2) and `WEIR1`, `WEIR2`, `WEIR3` (user5):
+  stock's rule that a weir, orifice or outlet must leave a storage unit.
+* **ERROR 115** for `TW01210` and `TW01230` (user2) and `704chan` (user5): adverse slope.
+
+v1.2 lets a junction split among conduits, weirs, orifices and outlets (above), lets a regulator
+leave an allocated junction, and, only when asked, reverses adverse conduits the way dynamic wave
+does. With split and loops on and reversal off, both models stop only on ERROR 115; with reversal
+on, both run to the end. The gates are in [VERIFICATION.md](VERIFICATION.md).

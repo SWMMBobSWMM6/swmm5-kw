@@ -1,5 +1,5 @@
 {
- "date": "2026-10-31",
+ "date": "2026-12-04",
  "build": "/home/claude/swmm5-kw/build/kw",
  "gates": [
   [
@@ -28,18 +28,23 @@
    true
   ],
   [
+   "Regulators and adverse conduits (v1.2): 6 networks with weirs, an orifice and an outlet leaving a junction, and one conduit drawn uphill; refusals, conservation, all three rules, order, the split recomputed in Python, the reversed conduit against the same chain drawn downhill in stock 5.2.4",
+   "72 checks, 0 failures; 255 periods split independently in Python, largest difference 2e-06 cfs; reversed chain identical to stock with the flow sign flipped",
+   true
+  ],
+  [
    "Conservation: largest gap between flow allocated and flow available at any split junction, any step, three rules",
    "6e-14 cfs over 21 runs",
    true
   ],
   [
-   "WebAssembly: swmm524kw.wasm against a native musl build, every network, every mode",
-   "60 of 60 .out files byte-identical",
+   "WebAssembly: swmm524kw.wasm against a native musl build, every network (test and regulator networks), every mode including reversal",
+   "115 of 115 .out files byte-identical",
    true
   ],
   [
    "WebAssembly: swmm524.wasm (stock) against native musl stock",
-   "15 of 15 .out files byte-identical",
+   "23 of 23 .out files byte-identical",
    true
   ],
   [
@@ -54,20 +59,20 @@
   ],
   [
    "Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/",
-   "src/ = pristine v5.2.4 + patch, byte for byte (7 files)",
+   "src/ = pristine v5.2.4 + patch, byte for byte (9 files)",
    true
   ]
  ],
  "engines": [
   [
    "kwswmm",
-   541272,
-   "49f96d361f50a2d097f59b4acd5a0dc8e3d0f8ebb425103b22c3591661ce3b6f"
+   545912,
+   "c78a783cfafe93c594ca39e94d01421dc6ff1f40deb250cea93e2c916285fec6"
   ],
   [
    "kwswmm-musl",
-   534480,
-   "4664710ce133e188317b865aaf6dd7c407f0a841f27b3bd43581a7fbfd9780c4"
+   539120,
+   "7a28df60264cae457ed1c23012bffb8d834573e5d6578df51ef5159fbf5496b7"
   ],
   [
    "stockseq",
@@ -86,8 +91,8 @@
   ],
   [
    "swmm524kw.wasm",
-   853429,
-   "8d57faa0c4c9a7135430f13a0bc504b7c99a68430990ede87d62f57fce9373eb"
+   857943,
+   "da1db78ee5a0d863df4182feb9b1ad1310c4b5e7be31965dd870be8a46cb937f"
   ]
  ]
 }

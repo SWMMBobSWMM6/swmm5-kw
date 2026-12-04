@@ -53,6 +53,20 @@ if os.path.exists(VCp):
           f"({V['HEAD']['changed_and_old_gap_closed']} of them where v1's allocation gap closed), under CAPACITY in {V['CAPACITY']['changed']} and under AREA in {V['AREA']['changed']}. "
           f"The largest allocation gap in any rule went from {gap_old:.2e} cfs (v1) to {gap_new:.1e} cfs (v1.1); "
           f"in the networks whose output changed it is now at most {max((x['m1']['imb_new'] or 0) for x in json.load(open(VCp))['rows'] if not x['m1']['out_same']):.1e} cfs, and every network whose output did not change has the same gap in both versions. See [Defects fixed in v1.1](#defects-fixed-in-v11)."]
+OW = os.path.join(R, 'results', 'owa_user.json')
+if os.path.exists(OW):
+    J = json.load(open(OW)); nets = J['networks']
+    def cell(e):
+        if e.get('errors'): return 'ERROR ' + ', '.join(map(str, e['errors']))
+        return f"{e['outflow']:,.1f} ac-ft ({e['vs_dw']['outflow_pct']:+.1f}%), peak {e['peak']:,.0f} cfs ({e['vs_dw']['peak_pct']:+.1f}%), continuity {e['cont']:+.2f}%"
+    L += ['', f"**OWA's user1 to user5 against stock 5.2.4** (`tools/owa_user_check.py`, `results/owa_user.json`, networks in `tests/owa_user/`): {len(J['checks'])} checks, {len(J['failures'])} failures. "
+          "Under their own DYNWAVE routing swmm5-kw gives stock's `.out` and `.rpt` in five option settings; switched to KINWAVE or STEADY with the options off it is stock byte for byte, refusals included; where stock routes the switched network, swmm5-kw with split and loops on gives the same `.out`. "
+          "Below, each KINWAVE run against stock 5.2.4 dynamic wave on the original file (outflow at the outfalls, peak of the summed outfall inflow; user1 and user3 are CMS files, converted):", '',
+          '| Network | Stock 5.2.4 DYNWAVE | Stock 5.2.4 KINWAVE | swmm5-kw KINWAVE, HEAD + loops | swmm5-kw KINWAVE, HEAD + loops + reversal |', '|---|---|---|---|---|']
+    for n, rec in nets.items():
+        d = rec['DYNWAVE_stock']
+        L.append(f"| `{n}` | {d['outflow']:,.1f} ac-ft, peak {d['peak']:,.0f} cfs | {cell(rec['KINWAVE | stock 5.2.4'])} | {cell(rec['KINWAVE | HEAD + loops'])} | {cell(rec['KINWAVE | HEAD + loops + reversal'])} |")
+    L += ['', 'Kinematic wave has no backwater, surcharge or ponding storage, so it passes more of user5\'s storm out by the end of the run and sheds the peaks dynamic wave attenuates; user2\'s loss is stock 5.2.4 at its small storage units (finding 4); user1 and user3 are stock kinematic wave throughout. STEADY and the CAPACITY and AREA rules are in the JSON.']
 sh = {r['name']: r for r in F['split_shares']}
 L += ['', '**Split against dynamic wave** (`split.inp`, 20 cfs into a 3.0 ft and a 1.5 ft outlet, at the moment the total outflow peaks; `tools/figure_runs.py`):', '',
       '| Routing and rule | 3.0 ft pipe | 1.5 ft pipe | Routing continuity |', '|---|---|---|---|']

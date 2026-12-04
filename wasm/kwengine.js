@@ -1,7 +1,8 @@
 /* swmm5-kw: driver for EPA SWMM 5.2.4 compiled to wasm32-wasi (reactor), with or without the
    KW/SF extension. Needs @bjorn3/browser_wasi_shim (wasm/wasi-shim.iife.js sets globalThis.WasiShim).
      const e = new KWEngine(await WebAssembly.compile(bytes));
-     const r = await e.run(inpText, { split: 1, loop: 1, totalDays }, frac => {}, () => false);
+     const r = await e.run(inpText, { split: 1, loop: 1, reverse: 0, totalDays }, frac => {}, () => false);
+     // reverse: 1 reverses adverse conduits as dynamic wave does (engine v1.2 and later)
      // r = { rc, stopped, rpt (latin1 text), out (Uint8Array), stats (swmm_getKwStats v[0..9] or null), ms }
    One fresh instance per run; files live in an in-memory preopened directory. A module built
    without the extension (wasm/swmm524.wasm) runs stock 5.2.4 and returns stats null. */
@@ -20,6 +21,7 @@ KWEngine.prototype.run = function(inpText, opts, onProgress, shouldStop){
     function str(s){ var b = enc.encode(s + '\0'), p = ex.malloc(b.length); new Uint8Array(ex.memory.buffer, p, b.length).set(b); return p; }
     function read(name){ var f = dir.get(name); return f ? f.data : new Uint8Array(0); }
     if (ex.swmm_setKwOptions) ex.swmm_setKwOptions(opts.split | 0, opts.loop | 0);
+    if (ex.swmm_setKwReverse) ex.swmm_setKwReverse(opts.reverse | 0);
     var pIn = str('m.inp'), pRpt = str('m.rpt'), pOut = str('m.out'), pEl = ex.malloc(16), pSt = ex.malloc(96);
     var rc = ex.swmm_open(pIn, pRpt, pOut), started = false, stopped = false, opened = (rc === 0);
     function finish(){

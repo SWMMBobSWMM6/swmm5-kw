@@ -114,6 +114,34 @@ both times. That is why the count of models stock stops on in that pass went fro
 engine had nothing to do with it. The gate runs in the corpus checkout, so files that models save
 stay there between passes.
 
+## v1.2: regulators, reversal, and OWA user1 to user5
+
+Three new checks, all run by `tools/gates.py` or beside it:
+
+- **v1.1 against v1.2 on the shipped networks.** The 15 networks in `models/` and `tests/fanout/`
+  in six settings (off, HEAD, CAPACITY, AREA with loops, HEAD with reversal, reversal alone): 90
+  runs, `.out` byte-identical between the two engines. A network with no regulator junction and
+  no adverse conduit never reaches the new code.
+- **The regulator gate** (`tools/regulator_check.py`, networks in `tests/regulators/`): six
+  networks with weirs, an orifice and an outlet leaving a junction, alone and beside a channel,
+  and one conduit drawn uphill. 72 checks: stock 5.2.4 and swmm5-kw with the options off give the
+  same ERROR 133/139/115; with them on the network runs; the largest allocation gap is at most
+  7.1e-15 cfs; CAPACITY and AREA give HEAD's bytes at a regulator junction; three shuffles with
+  the regulator sections moved ahead of `[CONDUITS]` change no peak; and under STEADY routing, where
+  every link's reported flow is its allocation, the split was recomputed independently in Python
+  from the equations (rectangular channel at normal flow, transverse weir, functional outlet) for
+  255 reporting periods: largest difference 2.1e-6 cfs, which is the `.out` file's single
+  precision. The conduit drawn uphill, reversed, gives every value in the `.out` of the same chain
+  drawn downhill in stock 5.2.4, with that conduit's flow negated; stock dynamic wave reports it
+  negative too. The orifice network is checked for refusals, conservation, rule and order only,
+  not against an independent orifice equation.
+- **OWA user1 to user5** (`tools/owa_user_check.py`, networks in `tests/owa_user/`): 19 checks,
+  listed in `results/owa_user.json`. The README's results block has the comparison with stock
+  dynamic wave.
+
+The WebAssembly gate now runs the regulator networks too, in five settings including reversal:
+115 of 115 `.out` files byte-identical to the native musl build.
+
 ## Comparison with dynamic wave
 
 `tools/figure_runs.py` runs the split and loop networks under swmm5-kw and under stock dynamic

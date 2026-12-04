@@ -6,7 +6,8 @@
 
 Every model runs through BUILD_DIR/stockseq (unmodified EPA 5.2.4) and through
 BUILD_DIR/kwswmm once per mode setting ("00" = extension off, "11" = HEAD split +
-loop iteration, "21" = CAPACITY, "31" = AREA). Both drivers use the same call
+loop iteration, "21" = CAPACITY, "31" = AREA; a third digit 1, as in "111", also reverses
+adverse conduits, engine v1.2). Both drivers use the same call
 sequence (open, start, step, end, report, close), so byte comparison is fair.
 
 For each mode the record says whether the .out is identical byte for byte and the
@@ -16,8 +17,9 @@ For each mode the record says whether the .out is identical byte for byte and th
   on changes nothing   mode 11 identical to stock on every model stock finishes
                        without ERROR 131 or 133
 
-Models that stock stops with ERROR 131 (loop) or ERROR 133 (multi-outlet junction)
-are the census: the record keeps what the extended run did (return code, routing
+Models that stock stops with ERROR 131 (loop), ERROR 133 (multi-outlet junction) or
+ERROR 139 (weir, orifice or outlet leaving a junction; lifted from v1.2), or ERROR 115
+(adverse conduit) when a mode reverses, are the census: the record keeps what the extended run did (return code, routing
 continuity, split junctions, loop links, sweeps).
 
 Resumable: models already in RESULTS are skipped. Same caps as swmm5-rust's gate:
@@ -149,13 +151,14 @@ def one_run(inp):
         rc, dt, r0, o0, _ = run(STOCK, inp, d)
         rec.update(rc_stock=rc, t_stock=round(dt, 4), out_bytes=o0[1], out_sha=o0[0][:16],
                    rpt_bytes=r0[1], stock_errors=errors(r0[2]))
-        census = bool(set(rec['stock_errors']) & {131, 133}) or rc in (131, 133)   # rc: SWMM's error code
+        lift = {131, 133, 139} | ({115} if any(len(m) > 2 and m[2] == '1' for m in MODES) else set())
+        census = bool(set(rec['stock_errors']) & lift) or rc in lift   # rc: SWMM's error code
         rec['census'] = census
         if rc == 'timeout':                       # EPA itself did not finish: nothing to compare
             rec['inconclusive'] = 'stock run hit the time cap'
             return rec
         for m in MODES:
-            env = dict(os.environ, KWSPLIT=m[0], KWLOOP=m[1])
+            env = dict(os.environ, KWSPLIT=m[0], KWLOOP=m[1], KWREVERSE=m[2] if len(m) > 2 else '0')
             rc, dt, r, o, st = run(KW, inp, d, env)
             sm = dict(rc=rc, t=round(dt, 4), out_same=(o[0] == o0[0] and o[1] == o0[1]),
                       rpt_same=(r[0] == r0[0]))

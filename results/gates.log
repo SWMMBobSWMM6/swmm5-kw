@@ -1,247 +1,247 @@
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=2 back=0 allocs=8640 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=26.66
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid_dynwave.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid_dynwave.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain30.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain30.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain34.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain34.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain40.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/chain40.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=28.62
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond_dynwave.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond_dynwave.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=1 allocs=9868 maxImb=8.88e-16 loopSteps=4320 meanSweeps=2.284 maxSweeps=60 nonConv=73 maxRes=0.363 headIt=22.11
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=1 allocs=6708 maxImb=3.55e-15 loopSteps=4320 meanSweeps=1.553 maxSweeps=60 nonConv=5 maxRes=0.00189 headIt=31.11
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive_dynwave.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive_dynwave.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=27.82
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split_dynwave.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split_dynwave.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/storage.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/storage.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=0 allocs=4320 maxImb=4.09e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpv4uz2p9a/a.rpt /tmp/tmpv4uz2p9a/a.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpmrx1btgy/a.rpt /tmp/tmpmrx1btgy/a.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
 $ bash /home/claude/swmm5-kw/tools/null_gate.sh /home/claude/swmm5-kw/build/kw /home/claude/swmm5-kw/models/braid_dynwave.inp /home/claude/swmm5-kw/models/chain30.inp /home/claude/swmm5-kw/models/chain34.inp /home/claude/swmm5-kw/models/chain40.inp /home/claude/swmm5-kw/models/diamond_dynwave.inp /home/claude/swmm5-kw/models/loopactive_dynwave.inp /home/claude/swmm5-kw/models/split_dynwave.inp /home/claude/swmm5-kw/models/storage.inp
 null gate: 32 runs, 0 differences
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=2 back=0 allocs=8640 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=26.66
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=2 back=0 allocs=8640 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=21.27
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=28.62
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=22.10
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=1 allocs=9868 maxImb=8.88e-16 loopSteps=4320 meanSweeps=2.284 maxSweeps=60 nonConv=73 maxRes=0.363 headIt=22.11
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=1 allocs=4565 maxImb=8.88e-16 loopSteps=4320 meanSweeps=1.057 maxSweeps=60 nonConv=3 maxRes=0.0612 headIt=4.50
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=1 allocs=6708 maxImb=3.55e-15 loopSteps=4320 meanSweeps=1.553 maxSweeps=60 nonConv=5 maxRes=0.00189 headIt=31.11
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=131 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=1 allocs=5282 maxImb=7.11e-15 loopSteps=4320 meanSweeps=1.223 maxSweeps=4 nonConv=0 maxRes=1.03e-05 headIt=23.84
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=27.82
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=21.24
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=31.03
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=4.09e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=31.03
 
-$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/stockseq /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=133 split=0 back=0 allocs=0 maxImb=0 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/r.inp /tmp/tmpv4uz2p9a/r.rpt /tmp/tmpv4uz2p9a/r.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/r.inp /tmp/tmpmrx1btgy/r.rpt /tmp/tmpmrx1btgy/r.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
 braid.inp KINWAVE: stock [133], off [133], on runs
@@ -267,454 +267,454 @@ $ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/order_check.py /home/claude
 /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp renumberings identical to original: 3 of 3
 /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp renumberings identical to original: 3 of 3
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.97e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.97e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.97e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.1e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.46e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=9.95e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=9.95e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=9.95e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing STEADY
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing STEADY
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=9.95e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 63 63 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.33e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.16
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 64 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 65 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.97e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=20.22
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 66 66 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.1e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=19.84
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.46e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=7.82e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 1 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 64 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.03e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 65 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.03e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpv4uz2p9a/mo.inp --routing KINWAVE
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/many_outlets.py 130 130 /tmp/tmpmrx1btgy/mo.inp --routing KINWAVE
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpv4uz2p9a/mo.inp /tmp/tmpv4uz2p9a/mo.rpt /tmp/tmpv4uz2p9a/mo.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /tmp/tmpmrx1btgy/mo.inp /tmp/tmpmrx1btgy/mo.rpt /tmp/tmpmrx1btgy/mo.out
 rc=0 split=1 back=0 allocs=720 maxImb=1.07e-13 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
 outlet-count gate:
@@ -746,73 +746,148 @@ n=130 KINWAVE split=3: capped outlet at positions (1, 64, 65, 129, 130): ok
 n=130 KINWAVE split=1: capped outlet at positions (1, 64, 65, 129, 130): ok
 fan-out gate: 78 runs, 0 failures, largest allocation gap 1.17e-13 cfs, largest change in any outlet peak with the capped outlet moved 0 cfs
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /usr/local/bin/python3 /home/claude/swmm5-kw/tools/regulator_check.py /home/claude/swmm5-kw/build/kw
+PASS orifice_side.inp STEADY: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS orifice_side.inp STEADY: largest allocation gap 3.6e-15 cfs, routing continuity 0.0%
+PASS orifice_side.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS orifice_side.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS orifice_side.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS orifice_side.inp KINWAVE: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS orifice_side.inp KINWAVE: largest allocation gap 3.6e-15 cfs, routing continuity -0.004%
+PASS orifice_side.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS orifice_side.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS orifice_side.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS outlet_rating.inp STEADY: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS outlet_rating.inp STEADY: largest allocation gap 3.6e-15 cfs, routing continuity 0.0%
+PASS outlet_rating.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS outlet_rating.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS outlet_rating.inp: 51 periods split independently in Python, 0 mismatches
+PASS outlet_rating.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS outlet_rating.inp KINWAVE: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS outlet_rating.inp KINWAVE: largest allocation gap 3.6e-15 cfs, routing continuity -0.004%
+PASS outlet_rating.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS outlet_rating.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS outlet_rating.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_only.inp STEADY: stock ERROR [139], options off [139], on runs (no error)
+PASS weir_only.inp STEADY: largest allocation gap 0.0e+00 cfs, routing continuity 0.0%
+PASS weir_only.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS weir_only.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS weir_only.inp: 51 periods split independently in Python, 0 mismatches
+PASS weir_only.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_only.inp KINWAVE: stock ERROR [139], options off [139], on runs (no error)
+PASS weir_only.inp KINWAVE: largest allocation gap 0.0e+00 cfs, routing continuity -0.004%
+PASS weir_only.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS weir_only.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS weir_only.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_overflow.inp STEADY: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weir_overflow.inp STEADY: largest allocation gap 0.0e+00 cfs, routing continuity 0.0%
+PASS weir_overflow.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS weir_overflow.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS weir_overflow.inp: 51 periods split independently in Python, 0 mismatches
+PASS weir_overflow.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_overflow.inp KINWAVE: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weir_overflow.inp KINWAVE: largest allocation gap 0.0e+00 cfs, routing continuity -0.007%
+PASS weir_overflow.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS weir_overflow.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS weir_overflow.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_side.inp STEADY: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weir_side.inp STEADY: largest allocation gap 3.6e-15 cfs, routing continuity 0.0%
+PASS weir_side.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS weir_side.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS weir_side.inp: 51 periods split independently in Python, 0 mismatches
+PASS weir_side.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weir_side.inp KINWAVE: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weir_side.inp KINWAVE: largest allocation gap 3.6e-15 cfs, routing continuity -0.005%
+PASS weir_side.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS weir_side.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS weir_side.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weirs_compound.inp STEADY: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weirs_compound.inp STEADY: largest allocation gap 7.1e-15 cfs, routing continuity 0.0%
+PASS weirs_compound.inp STEADY: split mode 2 gives the same .out as HEAD
+PASS weirs_compound.inp STEADY: split mode 3 gives the same .out as HEAD
+PASS weirs_compound.inp: 51 periods split independently in Python, 0 mismatches
+PASS weirs_compound.inp STEADY: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS weirs_compound.inp KINWAVE: stock ERROR [133, 139], options off [133, 139], on runs (no error)
+PASS weirs_compound.inp KINWAVE: largest allocation gap 7.1e-15 cfs, routing continuity -0.004%
+PASS weirs_compound.inp KINWAVE: split mode 2 gives the same .out as HEAD
+PASS weirs_compound.inp KINWAVE: split mode 3 gives the same .out as HEAD
+PASS weirs_compound.inp KINWAVE: three shuffles with the regulators listed first, link peaks and continuity unchanged
+PASS adverse_backwards.inp KINWAVE: stock [115, 133], options off [115, 133], split and loops on [115], reversal on runs (no error)
+PASS adverse_backwards.inp KINWAVE: report lists C2 as reversed
+PASS adverse_backwards.inp KINWAVE reversed against adverse_fixed.inp in stock 5.2.4: 0 values differ; C2 flow negative (drawn direction) in 102 periods
+PASS adverse_backwards.inp STEADY: stock [115, 133], options off [115, 133], split and loops on [115], reversal on runs (no error)
+PASS adverse_backwards.inp STEADY: report lists C2 as reversed
+PASS adverse_backwards.inp STEADY reversed against adverse_fixed.inp in stock 5.2.4: 0 values differ; C2 flow negative (drawn direction) in 96 periods
+PASS adverse_backwards.inp DYNWAVE in stock 5.2.4 reports C2 negative too (min -17.816 cfs): same sign convention
+regulator gate: 72 checks, 0 failures; 255 periods split independently, largest difference 2.07e-06 cfs
+
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=2 back=0 allocs=8640 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=26.66
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=2 back=0 allocs=8640 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/braid.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=2 back=0 allocs=8640 maxImb=1.78e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=28.62
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/diamond.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=9868 maxImb=8.88e-16 loopSteps=4320 meanSweeps=2.284 maxSweeps=60 nonConv=73 maxRes=0.363 headIt=22.11
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=18435 maxImb=1.78e-15 loopSteps=4320 meanSweeps=4.267 maxSweeps=60 nonConv=158 maxRes=0.281 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loop.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=14113 maxImb=1.78e-15 loopSteps=4320 meanSweeps=3.267 maxSweeps=60 nonConv=71 maxRes=0.34 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=6708 maxImb=3.55e-15 loopSteps=4320 meanSweeps=1.553 maxSweeps=60 nonConv=5 maxRes=0.00189 headIt=31.11
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=10769 maxImb=7.11e-15 loopSteps=4320 meanSweeps=2.493 maxSweeps=60 nonConv=26 maxRes=0.00337 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/loopactive.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=1 allocs=11306 maxImb=7.11e-15 loopSteps=4320 meanSweeps=2.617 maxSweeps=60 nonConv=20 maxRes=0.278 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=27.82
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/models/split.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.55e-15 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=4.09e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=4.26e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=6.04e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=3.91e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=29.06
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=4.62e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpv4uz2p9a/c.rpt /tmp/tmpv4uz2p9a/c.out
+$ /home/claude/swmm5-kw/build/kw/kwswmm /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /tmp/tmpmrx1btgy/c.rpt /tmp/tmpmrx1btgy/c.out
 rc=0 split=1 back=0 allocs=4320 maxImb=5.68e-14 loopSteps=0 meanSweeps=0.000 maxSweeps=0 nonConv=0 maxRes=0 headIt=0.00
 
-$ node /home/claude/swmm5-kw/tools/wasm_check.js /home/claude/swmm5-kw/build/kw /home/claude/swmm5-kw/models/braid.inp /home/claude/swmm5-kw/models/braid_dynwave.inp /home/claude/swmm5-kw/models/chain30.inp /home/claude/swmm5-kw/models/chain34.inp /home/claude/swmm5-kw/models/chain40.inp /home/claude/swmm5-kw/models/diamond.inp /home/claude/swmm5-kw/models/diamond_dynwave.inp /home/claude/swmm5-kw/models/loop.inp /home/claude/swmm5-kw/models/loopactive.inp /home/claude/swmm5-kw/models/loopactive_dynwave.inp /home/claude/swmm5-kw/models/split.inp /home/claude/swmm5-kw/models/split_dynwave.inp /home/claude/swmm5-kw/models/storage.inp /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp
-swmm524kw.wasm vs native musl: 60/60 byte-identical
-swmm524.wasm (stock) vs native musl: 15/15 byte-identical
-modes off vs on identical in 8/15 models (expect exactly the models with nothing to split or loop)
+$ node /home/claude/swmm5-kw/tools/wasm_check.js /home/claude/swmm5-kw/build/kw /home/claude/swmm5-kw/models/braid.inp /home/claude/swmm5-kw/models/braid_dynwave.inp /home/claude/swmm5-kw/models/chain30.inp /home/claude/swmm5-kw/models/chain34.inp /home/claude/swmm5-kw/models/chain40.inp /home/claude/swmm5-kw/models/diamond.inp /home/claude/swmm5-kw/models/diamond_dynwave.inp /home/claude/swmm5-kw/models/loop.inp /home/claude/swmm5-kw/models/loopactive.inp /home/claude/swmm5-kw/models/loopactive_dynwave.inp /home/claude/swmm5-kw/models/split.inp /home/claude/swmm5-kw/models/split_dynwave.inp /home/claude/swmm5-kw/models/storage.inp /home/claude/swmm5-kw/tests/fanout/fanout65_limited_1.inp /home/claude/swmm5-kw/tests/fanout/fanout65_limited_65.inp /home/claude/swmm5-kw/tests/regulators/adverse_backwards.inp /home/claude/swmm5-kw/tests/regulators/adverse_fixed.inp /home/claude/swmm5-kw/tests/regulators/orifice_side.inp /home/claude/swmm5-kw/tests/regulators/outlet_rating.inp /home/claude/swmm5-kw/tests/regulators/weir_only.inp /home/claude/swmm5-kw/tests/regulators/weir_overflow.inp /home/claude/swmm5-kw/tests/regulators/weir_side.inp /home/claude/swmm5-kw/tests/regulators/weirs_compound.inp
+swmm524kw.wasm vs native musl: 115/115 byte-identical
+swmm524.wasm (stock) vs native musl: 23/23 byte-identical
+modes off vs on identical in 10/23 models (expect exactly the models with nothing to split or loop)
 
 $ bash /home/claude/swmm5-kw/tools/check_patch.sh
-src/ = pristine v5.2.4 + patch, byte for byte (7 files)
+src/ = pristine v5.2.4 + patch, byte for byte (9 files)

@@ -18,3 +18,25 @@
    fix for capped outlets past the 64th, as engine v1.1. Apps that embed `swmm524kw.wasm` need the
    new file (sha256 `8d57faa0…`); Kleinian SWMM v1.4.0 already has it ([DESIGN.md](DESIGN.md),
    "Defects fixed in v1.1").
+6. ~~**Weirs, orifices and outlets leaving a junction; adverse conduits (v1.2).**~~ Decided
+   4 December 2026: a junction may split among conduits, weirs, orifices and outlets, using SWMM5's
+   own regulator equations ("do the same as in swmm5"); adverse slopes stay refused by default;
+   and, on Bob's choice, an opt-in switch reverses adverse conduits as dynamic wave does
+   ("flip the upstream and downstream so the flow stays positive"), reporting their flow
+   negative in the drawn direction. Apps that embed `swmm524kw.wasm` need the v1.2 file
+   (sha256 `da1db78e…`).
+7. **A regulator junction ignores the split rule.** In v1.2 a junction with a weir, orifice or
+   outlet among its outlets is allocated by the common level (HEAD's idea, with each regulator's
+   own equation) in every split mode, because a weir has no full-flow capacity or flow area for
+   CAPACITY or AREA to use. The report says so. Bob may prefer that CAPACITY and AREA refuse
+   such a junction instead.
+8. **How high the level may rise.** v1.2 lets a regulator junction's level reach the node's full
+   depth plus its surcharge depth, then leaves the rest at the node (flooding). A weir crest set
+   above that never flows, as under dynamic wave, where the node would flood first.
+9. **Reversal is all or nothing.** `swmm_setKwReverse(1)` reverses every adverse conduit. Under
+   kinematic wave a reversed conduit carries water only from its new upstream end, so it suits a
+   conduit digitised backwards (the test `adverse_backwards.inp`) and not a reach whose bed rises
+   locally while the water still runs downstream (user2's river reaches `TW01210` and `TW01230`
+   then carry water upstream; user5's channel `704chan` closes a loop with `704pipe`). A
+   per-conduit list, or a keyword, would let a modeller choose. An `.inp` keyword (decision 1)
+   would carry it too.
