@@ -69,6 +69,11 @@ def main():
     engines = [[f, f"{os.path.getsize(os.path.join(R, 'wasm', f)):,}", sha[f][2] if f in sha else ''] for f in ('swmm524kw.wasm', 'swmm524.wasm')]
     results = dict(gates=[[g[0], g[1]] for g in G['gates']], corpus=corpus, engines=engines)
 
+    def app_js():   # the Results tab (results.js) goes in just before the boot code, in the same scope
+        a, r = open(os.path.join(HERE, 'app.js')).read(), open(os.path.join(HERE, 'results.js')).read()
+        mark = '/* ---------------------------------------------------------------- boot */'
+        assert a.count(mark) == 1
+        return a.replace(mark, r + '\n' + mark)
     t = open(os.path.join(HERE, 'app_template.html')).read()
     rep = {
         '@@BUILD@@': f"{datetime.date.today().isoformat()} wasm {sha.get('swmm524kw.wasm', ['', '', ''])[2][:12]}",
@@ -78,7 +83,7 @@ def main():
         '@@RESULTS@@': json.dumps(results).replace('</', '<\\/'),
         '@@SHIM@@': open(os.path.join(R, 'wasm', 'wasi-shim.iife.js')).read(),
         '@@KWENGINE@@': open(os.path.join(R, 'wasm', 'kwengine.js')).read(),
-        '@@APP@@': open(os.path.join(HERE, 'app.js')).read(),
+        '@@APP@@': app_js(),
         '@@ESSAY@@': essay_html,
     }
     for k, v in rep.items():

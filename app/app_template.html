@@ -172,6 +172,20 @@ footer.prov b{color:var(--ink)}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);max-width:560px;width:100%;padding:20px;box-shadow:0 12px 40px var(--shadow);max-height:90vh;overflow:auto}
 .sheet h2{font:700 20px/1.2 var(--font-display);font-stretch:88%;margin:0 0 8px;color:var(--head)}
 .sheet ol{padding-left:20px;margin:10px 0 16px} .sheet li{margin:4px 0}
+/* Results */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.gcard{border:1px solid var(--line);border-radius:10px;background:var(--field);padding:8px 10px;cursor:pointer;min-width:0;text-align:left;color:inherit;font:inherit}
+.gcard:hover,.gcard:focus-visible{border-color:var(--accent)}
+.gcard .gid{font:600 12px/1.3 var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gcard .gsub{font-size:11px;color:var(--ink-faint);margin-top:2px}
+.gcard svg{display:block;width:100%;height:auto;margin-top:4px}
+.chartbox .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11.5px;box-shadow:0 6px 18px var(--shadow);display:none;white-space:nowrap;z-index:2}
+.rptview{background:var(--code-bg);color:var(--code-ink);border-radius:10px;max-height:620px;overflow:auto;font:11.5px/1.45 var(--font-mono)}
+.rptview pre{margin:0;padding:0 14px;white-space:pre}
+.rptview pre:first-child{padding-top:12px}.rptview pre:last-child{padding-bottom:12px}
+.rptview .add{background:rgba(45,212,191,.16)}.rptview .del{background:rgba(251,191,36,.16)}.rptview .hunk{color:var(--ink-faint);padding-top:8px}
+:root[data-theme="light"] .rptview .add{background:rgba(15,118,110,.25)}:root[data-theme="light"] .rptview .del{background:rgba(161,92,0,.25)}
+.objsel option{font-family:var(--font-mono)}
 /* Doc */
 .doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:900px){.doc{grid-template-columns:minmax(0,1fr)} nav.toc{position:static !important}}
@@ -225,6 +239,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
   <nav class="tabs" aria-label="Sections">
     <div class="wrap" role="tablist" id="tablist">
       <button role="tab" data-view="run" aria-selected="true">Run</button>
+      <button role="tab" data-view="results" aria-selected="false">Results</button>
       <button role="tab" data-view="verify" aria-selected="false">Verify</button>
       <button role="tab" data-view="about" aria-selected="false">About</button>
       <button role="tab" data-view="doc" aria-selected="false">Doc</button>
@@ -317,9 +332,88 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
       <div class="card hidden" id="rptCard">
         <p class="kicker">Reports</p>
         <h2>The status reports, as the engines wrote them</h2>
+        <p class="faint" style="margin:-4px 0 8px">The <b>Results</b> tab has all three reports whole, by section, the lines where swmm5-kw differs from stock, the <code>.out</code> files, and a graph for every node and link.</p>
         <div class="seg" id="rptSeg" role="group" aria-label="Which report" style="margin-bottom:8px"></div>
         <pre class="code" id="rptPre"></pre>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS -->
+<section class="view" id="view-results" hidden>
+  <div class="box panel" id="resEmpty"><p><b>Nothing to show yet.</b> Run a network on the Run tab. This tab then holds every file the three engines wrote, a graph for every node, link and subcatchment, and swmm5-kw compared with stock EPA 5.2.4 and the dynamic-wave reference, object by object.</p></div>
+  <div id="resBody" class="stack hidden">
+    <div class="box hi hidden" id="resStale" role="status"></div>
+    <div class="card">
+      <p class="kicker">Files</p>
+      <h2 id="filesTitle">What each engine wrote</h2>
+      <div class="tablewrap"><table class="t" id="fileTable"></table></div>
+      <p class="faint" style="margin-top:6px">Each run is a fresh engine instance given the same <code>.inp</code>; the reference run differs only in <code>FLOW_ROUTING DYNWAVE</code>. The fingerprint is the SHA-256 of the <code>.out</code> file.</p>
+    </div>
+    <div class="bench">
+      <div class="stack">
+        <div class="card">
+          <p class="kicker">Pick what to graph</p>
+          <h2>Any object, any variable</h2>
+          <div class="seg" id="kindSeg" role="group" aria-label="Kind of object">
+            <button type="button" data-k="node">Nodes</button><button type="button" data-k="link" class="on">Links</button><button type="button" data-k="sub">Subcatchments</button><button type="button" data-k="sys">System</button>
+          </div>
+          <label class="f" for="varSel">Variable</label>
+          <select id="varSel"></select>
+          <label class="f" for="sortSel">Order the list by</label>
+          <select id="sortSel">
+            <option value="ks">largest difference, swmm5-kw against stock, same routing</option>
+            <option value="kd">largest difference, swmm5-kw against stock dynamic wave</option>
+            <option value="peak">largest peak, swmm5-kw</option>
+            <option value="id">ID</option>
+            <option value="file">order in the file</option>
+          </select>
+          <label class="f" for="objFind">Find an ID</label>
+          <input type="text" id="objFind" placeholder="type part of an ID" autocomplete="off" spellcheck="false">
+          <select id="objSel" size="12" style="margin-top:8px" aria-label="Objects"></select>
+          <p class="faint" id="objNote" style="margin-top:6px"></p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <p class="kicker" id="gKicker">Through time</p>
+          <h2 id="gTitle">Pick an object</h2>
+          <div class="chartbox"><svg id="resChart" viewBox="0 0 760 320" role="img" aria-label="Time series of the chosen object in each run"></svg><div class="tip" id="resTip"></div></div>
+          <div class="legend" id="resLegend"></div>
+          <h3 style="margin-top:14px">Difference through time</h3>
+          <div class="chartbox"><svg id="resDiff" viewBox="0 0 760 200" role="img" aria-label="swmm5-kw minus stock and minus dynamic wave"></svg></div>
+          <div class="legend" id="resDiffLegend"></div>
+          <div class="tablewrap" style="margin-top:12px"><table class="t" id="gStats"></table></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div><p class="kicker">Small multiples</p><h2 id="galTitle" style="margin:0">Every object, graphed</h2></div>
+        <div class="row"><button class="btn ghost" id="galPrev" type="button">Previous</button><span class="faint" id="galPage"></span><button class="btn ghost" id="galNext" type="button">Next</button></div>
+      </div>
+      <p class="faint" style="margin:0 0 10px">Same order as the list. Amber dotted: stock EPA 5.2.4 with the same routing. Teal solid: swmm5-kw. Violet dashed: stock EPA 5.2.4 with dynamic wave. Click a graph to open it above.</p>
+      <div id="gallery" class="gallery"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div><p class="kicker">Object by object</p><h2 id="cmpTitle" style="margin:0">swmm5-kw against stock and dynamic wave</h2></div>
+        <div class="row"><label class="check" style="margin:0"><input type="checkbox" id="cmpDiffOnly"><span>Only objects that differ from stock</span></label><button class="btn ghost" id="cmpCsv" type="button">Save CSV</button></div>
+      </div>
+      <div class="tiles" id="cmpTiles" style="margin-bottom:12px"></div>
+      <div class="tablewrap" style="max-height:520px"><table class="t" id="cmpTable"></table></div>
+      <p class="faint" style="margin-top:6px">Peak = the value of largest magnitude, with its sign, and the hour it was reported. Largest gap = the largest difference at any one reporting period. Same bytes = every value of this variable in swmm5-kw's <code>.out</code> equals stock's, bit for bit.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Reports</p>
+      <h2>The .rpt files, whole</h2>
+      <div class="row" style="margin-bottom:8px">
+        <div class="seg" id="rptSeg2" role="group" aria-label="Which report"></div>
+        <select id="rptJump" style="max-width:300px" aria-label="Jump to a section"></select>
+      </div>
+      <p class="faint" id="rptNote2" style="margin:0 0 8px"></p>
+      <div id="rptView" class="rptview"></div>
     </div>
   </div>
 </section>
@@ -456,6 +550,7 @@ var t=v==='light'?'light':v==='auto'?((window.matchMedia&&matchMedia('(prefers-c
     <p class="muted" style="margin:0 0 6px">Stock SWMM's kinematic wave and steady flow need a tree: one way out of every junction, no way back. swmm5-kw lets the water fork and come round again, and leaves everything else byte for byte as EPA wrote it.</p>
     <ol>
       <li><b>Run</b> a test network or your own <code>.inp</code> through stock EPA, swmm5-kw and a dynamic-wave reference, and compare the splits.</li>
+      <li><b>Results</b> holds every file the engines wrote, a graph for every node, link and subcatchment, and swmm5-kw compared with stock object by object.</li>
       <li><b>Verify</b> runs the engine's gates in this browser and shows the native and corpus results.</li>
       <li><b>Doc</b> explains how it works, with the numbers; <b>About</b> says who made it and how.</li>
     </ol>

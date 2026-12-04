@@ -4,42 +4,42 @@
  "date": "2026-12-04",
  "own": {
   "label": "code this repository adds",
-  "files": 36,
-  "total": 61.2,
+  "files": 37,
+  "total": 62,
   "groups": {
-   "size": 49.7,
-   "structure": 70.4,
-   "tests": 11.3,
+   "size": 50.2,
+   "structure": 70.7,
+   "tests": 16.7,
    "swmm": 82.7
   },
   "rows": [
    {
     "key": "bulk",
     "name": "Bulk",
-    "value": 58979,
+    "value": 62274,
     "anchor": 6607205,
-    "score": 48.9
+    "score": 49.5
    },
    {
     "key": "branches",
     "name": "Decisions",
-    "value": 1420,
+    "value": 1504,
     "anchor": 123080,
-    "score": 51.6
+    "score": 52.3
    },
    {
     "key": "routines",
     "name": "Routines",
-    "value": 414,
+    "value": 436,
     "anchor": 38818,
-    "score": 50.8
+    "score": 51.4
    },
    {
     "key": "checks",
     "name": "Test markers",
-    "value": 5,
+    "value": 10,
     "anchor": 27339,
-    "score": 11.3
+    "score": 16.7
    },
    {
     "key": "stack",
@@ -73,42 +73,42 @@
  },
  "shipped": {
   "label": "the engine as shipped (EPA 5.2.4 solver + extension) and the repository's own code",
-  "files": 113,
-  "total": 71.8,
+  "files": 114,
+  "total": 72.4,
   "groups": {
-   "size": 64.8,
+   "size": 64.9,
    "structure": 79,
-   "tests": 11.3,
+   "tests": 16.7,
    "swmm": 100
   },
   "rows": [
    {
     "key": "bulk",
     "name": "Bulk",
-    "value": 286017,
+    "value": 289312,
     "anchor": 6607205,
-    "score": 65.9
+    "score": 66.1
    },
    {
     "key": "branches",
     "name": "Decisions",
-    "value": 7512,
+    "value": 7596,
     "anchor": 123080,
-    "score": 69.7
+    "score": 69.8
    },
    {
     "key": "routines",
     "name": "Routines",
-    "value": 1289,
+    "value": 1311,
     "anchor": 38818,
-    "score": 63.1
+    "score": 63.2
    },
    {
     "key": "checks",
     "name": "Test markers",
-    "value": 5,
+    "value": 10,
     "anchor": 27339,
-    "score": 11.3
+    "score": 16.7
    },
    {
     "key": "stack",

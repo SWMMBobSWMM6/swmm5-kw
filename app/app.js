@@ -24,7 +24,7 @@ function applyTheme(pref) {
   document.documentElement.setAttribute('data-theme', t);
   $$('#theme-toggle button').forEach(b => b.classList.toggle('on', b.dataset.t === THEME_PREF));
   try { localStorage.setItem('swmm5kw_theme', THEME_PREF); } catch (e) {}
-  if (RUN) drawChart();
+  if (RUN) { drawChart(); if (typeof renderResults === 'function' && RES.rows) { fileTable(); drawResChart(); gallery(); } }
 }
 $$('#theme-toggle button').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.t)));
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (THEME_PREF === 'auto') applyTheme('auto'); }); } catch (e) {}
@@ -117,6 +117,9 @@ function readOut(u8) {
   for (let i = 0; i < nSub; i++) subs.push(rd());
   for (let i = 0; i < nNode; i++) nodes.push(rd());
   for (let i = 0; i < nLink; i++) links.push(rd());
+  const polls = [], pollUnits = [];
+  for (let i = 0; i < nPoll; i++) polls.push(rd());
+  for (let i = 0; i < nPoll; i++) { pollUnits.push(I(o)); o += 4; }
   o = propPos;
   const ns = I(o); o += 4 + 4 * ns + 4 * ns * nSub;
   const nn = I(o); o += 4 + 4 * nn + 4 * nn * nNode;
@@ -125,7 +128,7 @@ function readOut(u8) {
   const start = dv.getFloat64(o, true); o += 8; const step = I(o);
   const rec = 8 + 4 * (nSub * nSV + nNode * nNV + nLink * nLV + nYV);
   const linkIx = new Map(links.map((id, i) => [id.toUpperCase(), i]));
-  return { dv, nSub, nNode, nLink, nPoll, flowUnits, subs, nodes, links, linkIx, nP, outPos, rec, nSV, nNV, nLV, nYV, start, step };
+  return { dv, nSub, nNode, nLink, nPoll, flowUnits, subs, nodes, links, polls, pollUnits, linkIx, nP, outPos, rec, nSV, nNV, nLV, nYV, start, step };
 }
 function stampHours(O) {   // each reporting period carries its own date stamp; hours after the header's start date
   if (!O.hours) { O.hours = new Float64Array(O.nP); for (let p = 0; p < O.nP; p++) O.hours[p] = (O.dv.getFloat64(O.outPos + p * O.rec, true) - O.start) * 24; }
@@ -251,10 +254,11 @@ function markStale() {
   const bar = $('#staleBar'); if (!RUN || !RUN.meta) { bar.classList.add('hidden'); return; }
   const m = RUN.meta, n = inputsNow(), stale = n.text !== m.text || n.rmode !== m.rmode || n.split !== m.split || n.loop !== m.loop || n.reverse !== m.reverse || n.dwOn !== m.dwOn;
   bar.classList.toggle('hidden', !stale);
+  const rb = $('#resStale'); if (rb) { rb.classList.toggle('hidden', !stale); if (stale) rb.innerHTML = `<p><b>These results are out of date.</b> Everything on this tab is for ${esc(runLabel(m))}. Run again on the Run tab to bring it up to date.</p>`; }
   if (stale) bar.innerHTML = `<p><b>These results are out of date.</b> Everything below is for ${esc(runLabel(m))}. The inputs have changed since${CUR && CUR.name !== m.name ? ` (the picker now says ${esc(CUR.name)})` : ''}. Press <b>Run the three</b> to bring the results up to date; until then, Export CSV still exports ${esc(m.name)}.</p>`;
   $('#exportBtn').title = 'Export the link peaks of ' + m.name;
 }
-['routingSel', 'splitSel', 'loopOn', 'dwOn'].forEach(id => $('#' + id).addEventListener('change', markStale));
+['routingSel', 'splitSel', 'loopOn', 'revOn', 'dwOn'].forEach(id => $('#' + id).addEventListener('change', markStale));
 
 /* ---------------------------------------------------------------- render */
 function render(st) {
@@ -275,7 +279,7 @@ function render(st) {
     const notRun = ['stock', 'kw'].filter(k => !R[k]).map(k => k === 'kw' ? 'swmm5-kw did not start' : 'stock did not start');
     v.innerHTML = `<p><b>Stopped before the runs finished.</b> ${esc([...part, ...notRun].join('; '))}. A stopped run is not a result, so nothing is compared here. Run again and let it finish.</p>`;
     ['kwCard', 'chartCard', 'splitCard', 'linksCard'].forEach(id => $('#' + id).classList.add('hidden'));
-    LINKROWS = []; reports(); markStale(); return;
+    LINKROWS = []; reports(); renderResults(); markStale(); return;
   }
   // verdict
   const v = $('#verdict'), s = R.stock, k = R.kw; v.classList.remove('hidden');
@@ -318,7 +322,7 @@ function render(st) {
       (kw.rev.length ? `<h3>Adverse conduits reversed (flow reported negative in the drawn direction)</h3>${ids(kw.rev)}` : '') +
       `${k.R.loopLine ? `<p class="faint" style="margin-top:8px">${esc(k.R.loopLine)}</p>` : ''}` : '';
   }
-  splitTable(); linksTable(); fillLinkSel(); drawChart(); reports(); markStale();
+  splitTable(); linksTable(); fillLinkSel(); drawChart(); reports(); renderResults(); markStale();
 }
 
 function seriesOf(run, id) { if (!run || !run.O || !run.O.nP) return null; const i = run.O.linkIx.get(id.toUpperCase()); return i == null ? null : linkSeries(run.O, i, 0); }
@@ -412,7 +416,7 @@ function reports() {
 $('#exportBtn').addEventListener('click', () => {
   if (!RUN || RUN.stopped || !LINKROWS.length) { toast(RUN && RUN.stopped ? 'That run was stopped: nothing to export.' : 'Run a model first.'); return; }
   const m = RUN.meta, v = x => (x == null || (typeof x === 'number' && !isFinite(x))) ? '' : x;
-  const lines = [`# model ${m.name}; routing ${m.routing}; split ${RULES[m.split]}; loops ${m.loop ? 'iterated' : 'off'}; run ${m.at.toISOString()}; engine swmm5-kw v1.1 (swmm524kw.wasm); flow ${RUN.kw && RUN.kw.O ? UNITS[RUN.kw.O.flowUnits] : ''}`,
+  const lines = [`# model ${m.name}; routing ${m.routing}; split ${RULES[m.split]}; loops ${m.loop ? 'iterated' : 'off'}; run ${m.at.toISOString()}; engine swmm5-kw v1.2 (swmm524kw.wasm); flow ${RUN.kw && RUN.kw.O ? UNITS[RUN.kw.O.flowUnits] : ''}`,
     '# peak = the flow of largest magnitude, signed; negative means the link ran backwards. Blank = that run wrote no results.',
     'link,peak_swmm5kw,max_swmm5kw,min_swmm5kw,peak_dynwave,max_dynwave,min_dynwave,peak_stock,max_stock,min_stock,pct_diff_kw_vs_dw,runs_backwards_in'];
   for (const r of LINKROWS) lines.push([r.id, ...[r.k, r.d, r.s].flatMap(f => f ? [f.peak, f.max, f.min] : [null, null, null]), r.diff == null ? null : r.diff.toFixed(3), r.back.join(' ')].map(v).join(','));
@@ -496,7 +500,7 @@ $('#gifBtn').addEventListener('click', async () => {
   catch (e) { toast('The capture library could not load.'); return; }
   REC = { frames: [], stop: false }; $('#gifBtn').textContent = 'Recording… click to stop';
   if (!RUN && !BUSY) { showView('run'); await runAll(); }
-  const steps = [['run', 'Run: stock refuses, swmm5-kw splits, dynamic wave checks'], ['verify', 'Verify: the gates, natively and in this browser'], ['doc', 'Doc: how a junction shares its water']];
+  const steps = [['run', 'Run: stock refuses, swmm5-kw splits, dynamic wave checks'], ['results', 'Results: every node and link, swmm5-kw against stock'], ['verify', 'Verify: the gates, natively and in this browser'], ['doc', 'Doc: how a junction shares its water']];
   const bg = getComputedStyle(document.body).backgroundColor, capbar = cssv('--capbar'), capink = cssv('--capink');
   for (const [v, cap] of steps) {
     if (REC.stop) break; showView(v); scrollTo(0, 0); await new Promise(r => setTimeout(r, 400));
