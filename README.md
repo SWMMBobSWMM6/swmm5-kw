@@ -237,7 +237,7 @@ Browser, Replit or Node: `wasm/swmm524kw.wasm` + `wasm/wasi-shim.iife.js` + `was
 
 ## Open decisions
 
-A runtime switch (today) or an `[OPTIONS]` keyword; a version stamp such as `5.2.4-kw`; HEAD or AREA as the default rule; whether apps start with the extension on; whether CAPACITY and AREA should use the common level at a regulator junction or refuse it; whether reversal should be per conduit. [docs/DECISIONS.md](docs/DECISIONS.md).
+Still open: a runtime switch (today) or an `[OPTIONS]` keyword; a version stamp such as `5.2.4-kw`; HEAD or AREA as the default rule; whether apps start with the extension on; how high a regulator junction's level may rise. Decided on 4 December 2026: CAPACITY and AREA keep the common level at a junction with a weir, orifice or outlet, and reversal of adverse conduits stays all or nothing, as in dynamic wave. [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## AI use
 

@@ -1,4 +1,6 @@
-# Decisions that are Bob's, still open
+# Decisions that are Bob's
+
+Open: 1 to 4 and 8. Decided: 5, 6, 7 and 9, struck through with the date and what was chosen.
 
 1. **Runtime switch or `.inp` keyword.** Today the modes live outside the file
    (`swmm_setKwOptions`, or `KWSPLIT`/`KWLOOP` for `kwswmm`), so one `.inp` can give ERROR 133
@@ -25,18 +27,20 @@
    ("flip the upstream and downstream so the flow stays positive"), reporting their flow
    negative in the drawn direction. Apps that embed `swmm524kw.wasm` need the v1.2 file
    (sha256 `da1db78e…`).
-7. **A regulator junction ignores the split rule.** In v1.2 a junction with a weir, orifice or
-   outlet among its outlets is allocated by the common level (HEAD's idea, with each regulator's
-   own equation) in every split mode, because a weir has no full-flow capacity or flow area for
-   CAPACITY or AREA to use. The report says so. Bob may prefer that CAPACITY and AREA refuse
-   such a junction instead.
+7. ~~**A regulator junction ignores the split rule.**~~ Decided 4 December 2026: keep it. A
+   junction with a weir, orifice or outlet among its outlets is allocated by the common level (HEAD's
+   idea, with each regulator's own equation) in every split mode, because a weir has no full-flow
+   capacity or flow area for CAPACITY or AREA to use. CAPACITY and AREA therefore run every network
+   HEAD runs, and the report says the common level was used ("every split mode"). The other choice,
+   refusing such a junction under CAPACITY and AREA, was not taken.
 8. **How high the level may rise.** v1.2 lets a regulator junction's level reach the node's full
    depth plus its surcharge depth, then leaves the rest at the node (flooding). A weir crest set
    above that never flows, as under dynamic wave, where the node would flood first.
-9. **Reversal is all or nothing.** `swmm_setKwReverse(1)` reverses every adverse conduit. Under
-   kinematic wave a reversed conduit carries water only from its new upstream end, so it suits a
-   conduit digitised backwards (the test `adverse_backwards.inp`) and not a reach whose bed rises
-   locally while the water still runs downstream (user2's river reaches `TW01210` and `TW01230`
-   then carry water upstream; user5's channel `704chan` closes a loop with `704pipe`). A
-   per-conduit list, or a keyword, would let a modeller choose. An `.inp` keyword (decision 1)
-   would carry it too.
+9. ~~**Reversal is all or nothing.**~~ Decided 4 December 2026: keep it all or nothing.
+   `swmm_setKwReverse(1)` reverses every adverse conduit, exactly as SWMM5 dynamic wave does, and
+   off (the default) keeps ERROR 115. Under kinematic wave a reversed conduit carries water only
+   from its new upstream end, so the switch suits a conduit digitised backwards (the test
+   `adverse_backwards.inp`) and not a reach whose bed rises locally while the water still runs
+   downstream (user2's river reaches `TW01210` and `TW01230` then carry water upstream; user5's
+   channel `704chan` closes a loop with `704pipe`). A per-conduit choice was not taken; if it is
+   ever wanted it belongs with the `.inp` keyword of decision 1.
