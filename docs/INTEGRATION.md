@@ -4,17 +4,21 @@
 
 | File | What it is |
 |---|---|
-| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.2, wasm32-wasi **reactor**, 857,943 bytes, sha256 `da1db78ee5a0d863df4182feb9b1ad1310c4b5e7be31965dd870be8a46cb937f` (v1.1 was 853,429 bytes, `8d57faa0…`; v1 853,130 bytes, `e62aa569…`; apps embedding either should take this file) |
+| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.3, wasm32-wasi **reactor**, 878,102 bytes, sha256 `58ce1e310732316c6bdc4a9f3d19cafa971f638bccfad25be080b37a37b203bb` (v1.2 was 857,943 bytes, `da1db78e…`; v1.1 853,429 bytes, `8d57faa0…`; v1 853,130 bytes, `e62aa569…`; with no v1.3 option set it writes v1.2's bytes, so apps embedding v1.2 can take this file unchanged) |
 | `wasm/swmm524.wasm` | stock EPA SWMM 5.2.4, same toolchain and flags, 840,503 bytes, sha256 `9714657c0306f5673e287dbd1f71f371f8f3285fa8ad5542f0285db33f7f455f` |
 | `wasm/wasi-shim.iife.js` | @bjorn3/browser_wasi_shim 0.4.2 bundled to a 22 KB IIFE; sets `globalThis.WasiShim` |
-| `wasm/kwengine.js` | `new KWEngine(module).run(inpText, {split, loop, reverse, totalDays}, onProgress, shouldStop)` → `{rc, stopped, rpt, out, stats, ms}`; runs either wasm (`reverse` needs v1.2) |
+| `wasm/kwengine.js` | `new KWEngine(module).run(inpText, {split, loop, reverse, features, flat, totalDays}, onProgress, shouldStop)` → `{rc, stopped, rpt, out, stats, statsEx, ms}`; runs either wasm (`reverse` needs v1.2, `features` and `flat` v1.3). A setting left undefined is not passed, so the file's `;;KW_OPTIONS` line can set it; `features` is a number or an array of names (`KWEngine.FEATURES`) |
 | `src/solver/` | the C source, EPA's tree with the extension applied |
 | `patch/swmm524-kw.patch` | the same change as a patch against pristine v5.2.4 |
 
 Exports of the extended module: `swmm_open/start/step/end/report/close`, `swmm_getMassBalErr`,
 `swmm_getVersion`, `swmm_getWarnings`, `swmm_getError`, `swmm_setKwOptions`, `swmm_setKwReverse`
-(v1.2), `swmm_getKwStats`, `malloc`, `free`, `memory`. The stock module has the same list without
-the three `Kw` functions. A host written for v1.1 runs v1.2 unchanged; reversal stays off.
+(v1.2), `swmm_getKwStats`, `swmm_setKwFeatures`, `swmm_setKwFlat`, `swmm_getKwStatsEx` (v1.3),
+`malloc`, `free`, `memory`. The stock module has the same list without the `Kw` functions. A host
+written for v1.1 or v1.2 runs v1.3 unchanged and gets the same bytes; the v1.3 options stay off.
+Set options before `swmm_open` if a file's `;;KW_OPTIONS` line should not override what the host
+leaves unset (v1.2 hosts that call `swmm_setKwOptions` after `swmm_open` still work: the setters
+apply at once).
 Imports are WASI only (clock, `fd_*`, `path_open`, `path_unlink_file`, `path_remove_directory`,
 `proc_exit`).
 
@@ -53,7 +57,10 @@ Rules that bit, or would have:
 
 Reading results: the `.out` file is the standard SWMM5 binary layout; system variable 11 is
 total outflow, 10 flooding, 9 total lateral inflow. The report's `KW/SF extension` block lists
-the split junctions and loop links; a regex over it gives the engine's own lists.
+the split junctions and loop links; a regex over it gives the engine's own lists. From v1.3 the
+block names v1.3 and adds the options in force, where the settings came from, and the FLAT and
+DUMMY lists; the closing lines for HGL_CHECK, STRICT_KW, FLAT and AREA_GATE follow the loop
+summary ([DESIGN.md](DESIGN.md), "Report additions (v1.3)").
 
 ## Node service (BatchSWMM style)
 
@@ -93,6 +100,10 @@ edits did not interact.
   or 131, which is the point), and a dynamic-wave run as the reference.
 - The engine's split-junction and loop-link lists, and loop sweeps and steps at the cap.
 - A plain statement that HEAD carries no backwater.
+- Which v1.3 options were on, and whether the settings came from the host or the file's
+  `;;KW_OPTIONS` line (the report says both). STRICT_KW's later arrival in long conduits.
+- That a file's `;;KW_OPTIONS` line changes what swmm5-kw does with it: show the line, or the
+  report's "Settings from the ;;KW_OPTIONS line" entry, beside the results.
 - That the results come from a modified engine. The report says so in its `KW/SF extension`
   block; don't strip it, and don't present extended results as stock EPA SWMM.
 

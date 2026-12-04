@@ -304,12 +304,37 @@ int topoSort(int sortedLinks[])
         //     then the smallest ID, so the choice never depends on how the
         //     input file happens to number nodes or links
         int best = -1, fed, bestFed = -1;
+        double off, tt, bestOff = 0.0, bestTt = 0.0;
         for ( i = 0; i < Nobjects[NODE]; i++ )
         {
             if ( pushed[i] || InDegree[i] <= 0 || Node[i].degree == 0 ) continue;
             fed = 0;
+            off = 1.0e30; tt = 1.0e30;
             for ( j = 0; j < Nobjects[LINK]; j++ )
-                if ( Link[j].node2 == i && pushed[Link[j].node1] ) fed++;
+            {
+                if ( Link[j].node2 != i ) continue;
+                if ( pushed[Link[j].node1] ) { fed++; continue; }
+                // --- WEIGHTED_CUTS: the links this choice would cut, scored by
+                //     their inlet offsets and full-flow travel times (lowest of each)
+                off = MIN(off, Link[j].offset1);
+                if ( Link[j].type == CONDUIT && Link[j].qFull > 0.0 )
+                    tt = MIN(tt, link_getLength(j) * Link[j].xsect.aFull / Link[j].qFull);
+                else tt = MIN(tt, 0.0);
+            }
+            if ( KwFeatures & KWF_CUTS )
+            {
+                // --- prefer cutting links that sit high (dry most of a storm)
+                //     and take long to fill, so last step's flow is a good guess;
+                //     then the stock order
+                if ( best < 0 || off > bestOff ||
+                     (off == bestOff && tt > bestTt) ||
+                     (off == bestOff && tt == bestTt && InDegree[i] < InDegree[best]) ||
+                     (off == bestOff && tt == bestTt && InDegree[i] == InDegree[best] && fed > bestFed) ||
+                     (off == bestOff && tt == bestTt && InDegree[i] == InDegree[best] && fed == bestFed &&
+                      strcmp(Node[i].ID, Node[best].ID) < 0) )
+                { best = i; bestFed = fed; bestOff = off; bestTt = tt; }
+                continue;
+            }
             if ( best < 0 || InDegree[i] < InDegree[best] ||
                  (InDegree[i] == InDegree[best] && fed > bestFed) ||
                  (InDegree[i] == InDegree[best] && fed == bestFed &&

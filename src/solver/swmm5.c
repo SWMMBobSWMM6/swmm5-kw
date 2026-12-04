@@ -1726,19 +1726,43 @@ int xfilter(int xc, char* module, double elapsedTime, long step)
 int DLLEXPORT swmm_setKwOptions(int splitMode, int loopMode)
 //  splitMode: 0 stock (ERROR 133), 1 HEAD, 2 CAPACITY, 3 AREA
 //  loopMode:  0 stock (ERROR 131), 1 iterate directed loops each step
-//  Call before swmm_start (validation happens when routing opens).
+//  Call before swmm_open. A value set here wins over a ;;KW_OPTIONS line.
 {
-    KwSplitMode = (splitMode >= 0 && splitMode <= 3) ? splitMode : 0;
-    KwLoopMode  = loopMode ? 1 : 0;
+    kwmod_callOptions(splitMode, loopMode);
     return 0;
 }
 
 int DLLEXPORT swmm_setKwReverse(int reverseMode)
 //  reverseMode: 0 stock (ERROR 115 for an adverse conduit under KW/SF),
 //               1 reverse adverse conduits as dynamic wave does (v1.2)
-//  Call before swmm_start.
+//  Call before swmm_open.
 {
-    KwReverseMode = reverseMode ? 1 : 0;
+    kwmod_callReverse(reverseMode);
+    return 0;
+}
+
+int DLLEXPORT swmm_setKwFeatures(int features)
+//  v1.3 options, a sum of: 1 INLET, 2 ENVELOPE, 4 AREA_GATE, 8 DUMMY, 16 FLAT,
+//  32 LOOP_SCOPE, 64 WEIGHTED_CUTS, 128 AITKEN, 256 STRICT_KW, 512 KW_STORAGE,
+//  1024 HGL_CHECK. 0 = none (the default). Call before swmm_open.
+{
+    kwmod_callFeatures(features);
+    return 0;
+}
+
+int DLLEXPORT swmm_setKwFlat(double length, double slope)
+//  FLAT option: adverse conduits no longer than length (model units, default
+//  10) pass through; others get slope (default 0.001). A value <= 0 leaves
+//  that setting alone. Call before swmm_open.
+{
+    kwmod_callFlat(length, slope);
+    return 0;
+}
+
+int DLLEXPORT swmm_getKwStatsEx(double* v, int n)
+//  Fills v[0..n-1], n <= 20; see kwmod_getStatsEx. Valid after swmm_end.
+{
+    kwmod_getStatsEx(v, n);
     return 0;
 }
 

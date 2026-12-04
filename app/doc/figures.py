@@ -394,6 +394,51 @@ def fig_owa(P, D):
     return _svg(W, H, s, 'OWA user1 to user5 under kinematic wave against stock dynamic wave')
 
 
+# ---------------------------------------------------------------- 15. STRICT_KW and ENVELOPE on the chain (v1.3)
+def fig_strict(P, D):
+    C = (D.get('v13') or {}).get('chain') or []
+    W, H = 760, 300; X0, X1, Y0, Y1 = 64, 600, 16, 250
+    if not C: return _svg(W, H, T(20, 40, 'no v1.3 data', P), 'missing')
+    lo, hi = -11, 1; q0, q1 = C[0]['q'], C[-1]['q']
+    fx = lambda q: X0 + (X1 - X0) * (q - q0) / (q1 - q0); fy = lambda v: Y0 + (Y1 - Y0) * (hi - v) / (hi - lo)
+    s = axes(P, X0, Y0, X1, Y1, [20, 25, 30, 35, 40, 45], [-10, -8, -6, -4, -2, 0], fx, fy, 'held inflow (cfs), three 3 ft pipes in series', 'routing continuity error (%)')
+    s += line(fx(33.35), Y0, fx(33.35), Y1, P, 'a', 1.4, '5 4') + T(fx(33.35) - 6, Y0 + 12, 'capacity 33.35 cfs', P, 11.5, 'a', 'end')
+    for key, col, w, dash in (('stock', 'epa', 2.4, None), ('ENVELOPE', 'b', 2.0, '6 4'), ('STRICT_KW', 'kw', 2.6, None)):
+        s += path('M' + 'L'.join(f'{fx(c["q"]):.1f} {fy(c[key]):.1f}' for c in C), P, col, w, dash=dash)
+    for j, (lab, col, dash) in enumerate((('stock 5.2.4', 'epa', None), ('ENVELOPE', 'b', '6 4'), ('STRICT_KW', 'kw', None))):
+        y = 60 + 24 * j; s += line(X1 + 20, y, X1 + 48, y, P, col, 2.6, dash) + T(X1 + 56, y + 4, lab, P, 12, 'ink')
+    w = min(C, key=lambda c: c['stock'])
+    s += T(fx(w['q']) + 8, fy(w['stock']) + 4, f'{w["stock"]:.2f}% at {w["q"]:g} cfs', P, 11.5, 'ink')
+    mx = max(abs(c['STRICT_KW']) for c in C)
+    s += T(X1 + 20, 150, f'STRICT_KW: largest', P, 11, 'dim') + T(X1 + 20, 165, f'|error| {mx:.3f}% over', P, 11, 'dim') + T(X1 + 20, 180, f'{len(C)} inflows', P, 11, 'dim')
+    return _svg(W, H, s, 'Kinematic wave continuity through capacity, stock and v1.3 options')
+
+
+# ---------------------------------------------------------------- 16. the first wet step (v1.3, finding F3)
+def fig_firststep(P, D):
+    FC = {(c['drop_ft'], c['q_cfs']): c for c in ((D.get('v13') or {}).get('flat_channel') or [])}
+    c = FC.get((0.0, 0.03), {}); made = c.get('strictMaxStep_ft3', 285.4)
+    W, H = 760, 290
+    s = T(20, 26, 'One 1,000 ft channel, first wet step (30 s), 0.03 cfs arriving', P, 13, 'ink', weight=600)
+    # the conduit
+    x0, x1, yt, yb = 60, 660, 70, 150
+    s += rect(x0, yt, x1 - x0, yb - yt, P, 'face', 'ink', 4, 1.4)
+    s += T(x0, yb + 18, 'inlet end', P, 11.5, 'dim') + T(x1, yb + 18, 'outlet end', P, 11.5, 'dim', 'end')
+    # inlet area set to A(qin): a wedge whose weight (1 - WT) = 0.4 counts as stored
+    s += f'<path d="M{x0} {yb} L{x0} {yb - 22} L{x1} {yb} Z" style="fill:{P["d"]};opacity:0.28"/>'
+    s += T(x0 + 12, yb - 52, 'inlet area jumps to A(q) by normal flow; 0.4 of it over 1,000 ft is booked as stored', P, 11.5, 'd')
+    s += T(x0 + 12, yb - 30, f'= {made:,.1f} ft³', P, 12, 'd', weight=600)
+    s += arrow(18, (yt + yb) / 2, x0 - 4, (yt + yb) / 2, P, 'a', 2.2) + T(14, yt - 8, f'0.03 × 30 = 0.9 ft³', P, 11.5, 'a')
+    s += T(x1 + 6, (yt + yb) / 2 + 4, 'no outflow', P, 11, 'dim')
+    # what happens next
+    yy = 200
+    s += T(60, yy, 'Stock 5.2.4: no outlet area balances the step (solveContinuity returns -3); outflow 0, the inlet area kept,', P, 12, 'ink')
+    s += T(60, yy + 18, f'so {made:,.0f} ft³ appears from nowhere: the whole of the day\'s -11.01% (2,592 ft³ in).', P, 12, 'ink')
+    s += T(60, yy + 46, 'STRICT_KW: outflow 0, and the inlet area lowered until the step balances; the channel fills as water arrives.', P, 12, 'kw', weight=600)
+    s += T(60, yy + 64, 'Routing continuity 0.000% in all nine flat-channel cases.', P, 12, 'kw')
+    return _svg(W, H, s, 'Why kinematic wave makes water in a flat channel')
+
+
 FIGS = dict(tree=fig_tree, head=fig_head, sfactor=fig_sfactor, shares=fig_shares, hydro=fig_hydro,
             loopstep=fig_loopstep, backwards=fig_backwards, chain=fig_chain, peaks=fig_peaks, corpus=fig_corpus, flat=fig_flat, fanout=fig_fanout, timeaxis=fig_timeaxis,
-            weirsplit=fig_weirsplit, owa=fig_owa)
+            weirsplit=fig_weirsplit, owa=fig_owa, strict=fig_strict, firststep=fig_firststep)

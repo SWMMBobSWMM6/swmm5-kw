@@ -29,14 +29,29 @@ MODEL_INFO = {
     'weirs_compound.inp': ('three weirs (v1.2)', 'Three weirs at crests 0, 1 and 2 ft leave one junction, like user5 node 1127 (STEADY). Stock: ERROR 133 and 139.'),
     'outlet_rating.inp': ('pipe + rated outlet (v1.2)', 'A channel beside an outlet link with a functional depth rating (STEADY). Stock: ERROR 133 and 139.'),
     'adverse_backwards.inp': ('conduit drawn uphill (v1.2)', 'C2 is drawn from J3 up to J2. Stock KINWAVE: ERROR 115 and 133. Tick "Reverse adverse conduits": it runs as the chain it really is, C2 reported negative.'),
+    'inlet_steep.inp': ('inlet control (v1.3)', 'A mild 3 ft pipe and a short steep 1.5 ft pipe leave one junction. HEAD gives the steep pipe 59% at the peak; tick INLET and it gets 28%; dynamic wave with the pipe given a culvert code, 24%.'),
+    'area_gate.inp': ('overflow pipe set high (v1.3)', 'A 3 ft overflow pipe sits 1.5 ft above a 1.5 ft pipe. AREA starts the overflow at minute 4 on a cold start; with AREA_GATE it starts at minute 11, as HEAD does (dynamic wave: 14).'),
+    'dummy_split.inp': ('DUMMY overflow (v1.3)', 'A junction with a pipe and a DUMMY link set 2 ft up. Stock KINWAVE: ERROR 133; dynamic wave: ERROR 134. Tick DUMMY: it runs.'),
+    'adverse_outfall.inp': ('uphill into the outfall (v1.3)', 'The last pipe runs 0.4 ft uphill into the outfall. Stock: ERROR 115; reversed: ERROR 141. Tick FLAT: graded at 0.001, it runs as the hand-regraded chain does.'),
+    'adverse_short.inp': ('8 ft uphill connector (v1.3)', 'An 8 ft connector rises 0.2 ft mid-chain. Reversed, it strands every drop at J2 (outfall peak 0). Tick FLAT: it passes its inflow straight through.'),
+    'loopactive_renamed.inp': ('relief loop renamed (v1.3)', 'loopactive.inp with J1 renamed K1, which moves the stock loop cut to the main pipe. Tick WEIGHTED_CUTS: the cut returns to the relief pipe and the flows match loopactive.inp exactly.'),
+    'loop_quality.inp': ('loop with TSS (v1.3)', 'loopactive.inp with 100 mg/L TSS in the inflow: quality routing continuity 0.139%, as close as flow routing (0.131%).'),
+    'split_pragma.inp': ('split with ;;KW_OPTIONS (v1.3)', 'split.inp with the comment line ;;KW_OPTIONS SPLIT=HEAD LOOP=ON. Tick "Let the file decide": swmm5-kw runs it with no settings passed; stock EPA reads the line as a comment and stops with ERROR 133.'),
 }
 SUBDIR = {n: 'tests/regulators' for n in ('weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp')}
+SUBDIR.update({n: 'tests/v13' for n in ('inlet_steep.inp', 'area_gate.inp', 'dummy_split.inp', 'adverse_outfall.inp', 'adverse_short.inp',
+                                         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp')})
+GATE_FEAT = {'dummy_split.inp': 8, 'adverse_outfall.inp': 16}   # v1.3 options a network needs to run at all (the in-page gate)
 ORDER = ['split.inp', 'diamond.inp', 'braid.inp', 'loopactive.inp', 'loop.inp', 'chain30.inp', 'chain34.inp', 'chain40.inp', 'storage.inp',
          'split_dynwave.inp', 'diamond_dynwave.inp', 'braid_dynwave.inp', 'loopactive_dynwave.inp',
-         'weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp']
+         'weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp',
+         'inlet_steep.inp', 'area_gate.inp', 'dummy_split.inp', 'adverse_outfall.inp', 'adverse_short.inp',
+         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp']
 
 
 def main():
+    global APPMD
+    APPMD = open(os.path.join(HERE, 'swmm5-kw.md')).read()
     D, S = essay.load_data()
     G = json.load(open(os.path.join(R, 'results', 'gates.json')))
     B = essay.blocks(D, S)
@@ -52,7 +67,8 @@ def main():
     json.dump(essay.to_json(B), open(os.path.join(out, 'essay.json'), 'w'), indent=1)
     for k, f in figures.FIGS.items(): open(os.path.join(out, f'fig_{k}.svg'), 'w').write(f(figures.DOCX, D))
 
-    models = [dict(name=n, label=MODEL_INFO[n][0], desc=MODEL_INFO[n][1], text=open(os.path.join(R, SUBDIR.get(n, 'models'), n)).read()) for n in ORDER]
+    models = [dict(name=n, label=MODEL_INFO[n][0], desc=MODEL_INFO[n][1], text=open(os.path.join(R, SUBDIR.get(n, 'models'), n)).read(),
+                   feat=GATE_FEAT.get(n, 0)) for n in ORDER]
     corpus = None
     if S.get('passes'):
         rows = [[p['label'], f"{p['models']:,}", f"{p['identical']:,}", str(p['census_ran']), str(p['crash_same']), str(p['different']), str(p['inconclusive'])] for p in S['passes']]
@@ -85,12 +101,17 @@ def main():
         '@@KWENGINE@@': open(os.path.join(R, 'wasm', 'kwengine.js')).read(),
         '@@APP@@': app_js(),
         '@@ESSAY@@': essay_html,
+        '@@APPMD@@': APPMD.replace('</', '<\\/'),
     }
     for k, v in rep.items():
+        if k == '@@APPMD@@': continue
         assert t.count(k) == 1, k
         t = t.replace(k, v)
+    assert t.count('@@APPMD@@') == 1
+    t = t.replace('@@APPMD@@', rep['@@APPMD@@'])
     os.makedirs(os.path.join(R, 'dist'), exist_ok=True)
     open(os.path.join(R, 'dist', 'swmm5-kw.html'), 'w').write(t)
+    open(os.path.join(R, 'dist', 'swmm5-kw.md'), 'w').write(APPMD)
     # the claude.ai artifact wraps the page in its own document skeleton: body content only
     a = t[t.index('<title>'):t.index('</head>')] + t[t.index('<body>') + len('<body>'):t.index('</body>')]
     a = a.replace('<meta charset="utf-8">\n', '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">\n', '')

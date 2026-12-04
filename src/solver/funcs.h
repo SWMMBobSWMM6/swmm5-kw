@@ -240,6 +240,45 @@ void    link_reverseConduit(int j);
 double  kwmod_getOutflow(int node, int link);
 void    kwmod_noteLoopStep(int sweeps, double residual, int converged);
 void    kwmod_getStats(double* v);
+// --- v1.3 options (bits of KwFeatures), all off by default
+#define KWF_INLET       1     // common level: inlet control caps each conduit outlet
+#define KWF_ENVELOPE    2     // section-factor envelope; conduits accept up to beta*Smax
+#define KWF_AREAGATE    4     // AREA falls back to HEAD when an outlet starts or stops
+#define KWF_DUMMY       8     // DUMMY conduits may leave a split junction
+#define KWF_FLAT       16     // short adverse conduits pass through; others regraded
+#define KWF_LOOPSCOPE  32     // loop sweeps re-route only what the guesses can reach
+#define KWF_CUTS       64     // loop cuts chosen by inlet offset and travel time
+#define KWF_AITKEN    128     // Aitken relaxation of the loop guesses
+#define KWF_STRICT    256     // KW inflow limited before the solve; mass-balanced outflow
+#define KWF_STORAGE   512     // KW conduit storage with the solver's own weights
+#define KWF_HGL      1024     // count steps with adverse head around a loop
+#define KWF_ALL      2047
+extern int    KwFeatures;
+extern double KwFlatLength;
+extern double KwFlatSlope;
+extern int    KwFromPragma;
+extern char   KwPragmaBad[64];
+extern int    KwFlatPassCount;
+extern int    KwFlatGradeCount;
+extern int    KwDummyNodeCount;
+void    kwmod_getStatsEx(double* v, int n);
+int     kwmod_hglLink(void);
+int     kwmod_hglList(int* links, int* steps, double* heads, int nMax);
+void    kwmod_callOptions(int split, int loop);
+void    kwmod_callReverse(int reverse);
+void    kwmod_callFeatures(int f);
+void    kwmod_callFlat(double length, double slope);
+void    kwmod_beginInput(void);
+void    kwmod_pragma(const char* line);
+const char* kwmod_featureWord(int bit);
+void    kwmod_flatAdverse(void);
+int     kwmod_flatMode(int link);
+void    kwmod_noteFlatFlow(int link, double q, double dt);
+void    kwmod_noteStrict(double dq);
+int     kwmod_isDummyNode(int node);
+void    kwmod_loopPrep(void);
+int     kwmod_isAffected(int link);
+void    kwmod_hglCheck(void);
 
 //-----------------------------------------------------------------------------
 //   Flow/Quality Routing Methods

@@ -37,6 +37,7 @@ ap.add_argument('--timeout', type=float, default=300)
 ap.add_argument('--jobs', type=int, default=2)
 ap.add_argument('--mem', type=float, default=3)
 ap.add_argument('--force-routing', default='', help='what-if: run a copy of each model with FLOW_ROUTING set to this')
+ap.add_argument('--features', default='', help='engine v1.3 options for the kw runs (KWFEATURES: a number or names); recorded as m<mode>f<bits>')
 a = ap.parse_args()
 B = os.path.abspath(a.build); C = os.path.abspath(a.corpus)
 STOCK = os.path.join(B, 'stockseq'); KW = os.path.join(B, 'kwswmm')
@@ -151,7 +152,7 @@ def one_run(inp):
         rc, dt, r0, o0, _ = run(STOCK, inp, d)
         rec.update(rc_stock=rc, t_stock=round(dt, 4), out_bytes=o0[1], out_sha=o0[0][:16],
                    rpt_bytes=r0[1], stock_errors=errors(r0[2]))
-        lift = {131, 133, 139} | ({115} if any(len(m) > 2 and m[2] == '1' for m in MODES) else set())
+        lift = {131, 133, 139} | ({115} if any(len(m) > 2 and m[2] == '1' for m in MODES) else set()) | ({115, 141} if a.features else set())
         census = bool(set(rec['stock_errors']) & lift) or rc in lift   # rc: SWMM's error code
         rec['census'] = census
         if rc == 'timeout':                       # EPA itself did not finish: nothing to compare
@@ -159,6 +160,7 @@ def one_run(inp):
             return rec
         for m in MODES:
             env = dict(os.environ, KWSPLIT=m[0], KWLOOP=m[1], KWREVERSE=m[2] if len(m) > 2 else '0')
+            if a.features: env['KWFEATURES'] = a.features
             rc, dt, r, o, st = run(KW, inp, d, env)
             sm = dict(rc=rc, t=round(dt, 4), out_same=(o[0] == o0[0] and o[1] == o0[1]),
                       rpt_same=(r[0] == r0[0]))
@@ -170,7 +172,7 @@ def one_run(inp):
             if m != '00' and (census or not (sm['out_same'] and sm['rpt_same'])):
                 sm['errors'] = errors(r[2]) or ([rc] if isinstance(rc, int) and rc > 0 else []); sm['continuity'] = continuity(r[2]); sm['stats'] = st
                 sm['kw_block'] = kwblock(r[2])
-            rec['m' + m] = sm
+            rec['m' + m + ('f' + a.features if a.features else '')] = sm
     return rec
 
 if a.list:
@@ -200,7 +202,7 @@ with open(a.results, 'a') as fo, ThreadPoolExecutor(a.jobs) as px:
     for fu in as_completed(futs):
         rec = fu.result(); fo.write(json.dumps(rec) + '\n'); fo.flush(); n += 1
         for m in MODES:
-            sm = rec.get('m' + m)
+            sm = rec.get('m' + m + ('f' + a.features if a.features else ''))
             if sm is None: print('INCONCLUSIVE', rec['inp'], flush=True); break
             if not (sm['out_same'] and sm['rpt_same']) and not (m != '00' and rec['census']):
                 print('DIFF', m, rec['inp'], sm.get('rpt_first_diff'), flush=True)

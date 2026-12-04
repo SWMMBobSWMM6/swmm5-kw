@@ -1,13 +1,13 @@
 # Decisions that are Bob's
 
-Open: 1 to 4 and 8. Decided: 5, 6, 7 and 9, struck through with the date and what was chosen.
+Open: 2 to 4 and 8. Decided: 1, 5, 6, 7 and 9 to 11, struck through with the date and what was chosen.
 
-1. **Runtime switch or `.inp` keyword.** Today the modes live outside the file
-   (`swmm_setKwOptions`, or `KWSPLIT`/`KWLOOP` for `kwswmm`), so one `.inp` can give ERROR 133
-   or results depending on the caller. A semantics-changing feature normally gets a visible
-   `[OPTIONS]` keyword; the August 2026 SWMM6 multi-outlet plan proposed
-   `NODE_SPLIT NONE|HEAD|AREA|CAPACITY`, default NONE. Needed before any EPA pull request or
-   regression-suite use.
+1. ~~**Runtime switch or `.inp` keyword.**~~ Decided 4 December 2026: a comment line in
+   `[OPTIONS]`, `;;KW_OPTIONS SPLIT=HEAD LOOP=ON REVERSE=OFF FEATURES=...`, read by engine v1.3 and
+   skipped as a comment by stock EPA SWMM, so one file runs in both and says how it wants to be
+   run. A value the caller sets still wins. The runtime switches stay. A real keyword such as
+   `NODE_SPLIT` (the August 2026 SWMM6 plan) was not taken: stock 5.2.4 stops on an unknown
+   `[OPTIONS]` keyword with ERROR 205, so a file with one would no longer run in stock EPA SWMM.
 2. **Version stamp.** The report header still says Build 5.2.4. `5.2.4-kw` would tell a reader
    of the report which engine wrote it, beyond the `KW/SF extension` block.
 3. **Default rule.** The original ask (13 August 2026) was an AREA split. HEAD became the default
@@ -44,3 +44,12 @@ Open: 1 to 4 and 8. Decided: 5, 6, 7 and 9, struck through with the date and wha
    downstream (user2's river reaches `TW01210` and `TW01230` then carry water upstream; user5's
    channel `704chan` closes a loop with `704pipe`). A per-conduit choice was not taken; if it is
    ever wanted it belongs with the `.inp` keyword of decision 1.
+10. ~~**The v1.3 options.**~~ Decided 4 December 2026: every one is opt-in (`swmm_setKwFeatures`,
+    `KWFEATURES`, or the `FEATURES=` word of the comment line), so that v1.2's settings give v1.2's
+    bytes in v1.3 (830 run pairs on 29 networks, `tools/v13_null.py`). None is on in the engine's
+    default, and the app starts with all of them off.
+11. ~~**A screening mode for adverse conduits.**~~ Decided 4 December 2026: add it, opt-in, as
+    FLAT: a conduit no longer than 10 ft passes its inflow straight through, a longer one ending at
+    an outfall (or any longer one, with reversal off) gets a 0.001 grade in the direction drawn.
+    The 10 ft and 0.001 are Claude's defaults, settable by `swmm_setKwFlat` or `FLAT_LENGTH=` and
+    `FLAT_SLOPE=`, and not yet confirmed by Bob.

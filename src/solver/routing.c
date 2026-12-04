@@ -110,6 +110,7 @@ int routing_open()
             report_writeErrorMsg(ERR_MEMORY, "");
             return ErrorCode;
         }
+        if ( RouteModel != DW ) kwmod_flatAdverse();      // KW/SF extension v1.3, opt-in
         if ( RouteModel != DW ) kwmod_reverseAdverse();   // KW/SF extension, opt-in
         if ( ErrorCode ) return ErrorCode;
         toposort_sortLinks(SortedLinks);

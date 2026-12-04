@@ -140,25 +140,33 @@ function linkSeries(O, li, v = 0) {
   return a;
 }
 function readRpt(t) {
-  const errs = [...t.matchAll(/ERROR (\d+):?\s*([^\n]*)/g)].map(m => ({ code: +m[1], text: m[2].trim() }));
+  const errs = [...t.matchAll(/^\s*ERROR (\d+):?\s*([^\n]*)/gm)].map(m => ({ code: +m[1], text: m[2].trim() }));   // at a line's start: a title may mention an error
   const cont = label => { const i = t.indexOf(label); if (i < 0) return null; const m = /Continuity Error \(%\) \.+\s+(\S+)/.exec(t.slice(i)); return m ? m[1] : null; };
   const out = { errs, routing: cont('Flow Routing Continuity'), runoff: cont('Runoff Quantity Continuity'), kw: null, loopLine: null };
   const k = t.indexOf('KW/SF extension');
   if (k >= 0) {
     const lines = t.slice(k).split('\n'); let mode = '', rule = '';
-    const kw = { split: [], loops: [], reg: [], rev: [] };
+    const kw = { split: [], loops: [], reg: [], rev: [], dummy: [], pass: [], grade: [], v13: [] };
     for (const L of lines.slice(2, 400)) {
       let m;
       if ((m = /Multi-outlet junctions \.+ (\d+)\s+\(allocation (\w+)\)/.exec(L))) { mode = 'split'; rule = m[2]; continue; }
       if (/Junctions with weir, orifice or outlet links \.+ (\d+)/.test(L)) { mode = 'reg'; continue; }
       if (/Loop-closing links \.+ (\d+)/.test(L)) { mode = 'loops'; continue; }
       if (/Adverse conduits reversed \.+ (\d+)/.test(L)) { mode = 'rev'; continue; }
+      if (/Junctions with a DUMMY outlet \.+ (\d+)/.test(L)) { mode = 'dummy'; continue; }
+      if (/Adverse conduits passed through \.+ (\d+)/.test(L)) { mode = 'pass'; kw.v13.push(L.trim()); continue; }
+      if (/Adverse conduits regraded \.+ (\d+)/.test(L)) { mode = 'grade'; kw.v13.push(L.trim()); continue; }
+      if (/^\s*(Options on|Settings from the ;;KW_OPTIONS|Not understood)/.test(L)) { kw.v13.push(L.trim()); mode = ''; continue; }
       if (/^\s*$/.test(L) || /\*{5}/.test(L)) break;
       if (mode) kw[mode].push(...L.trim().split(/\s+/));
     }
     kw.rule = rule; out.kw = kw;
   }
   const li = /Loop iteration: ([^\n]*)/.exec(t); if (li) out.loopLine = li[1].trim();
+  out.v13Lines = [];
+  for (const re of [/(Adverse head around loops[^\n]*(?:\n  \S[^\n]*)*)/, /(Strict kinematic wave[^\n]*)/, /(Volume through passed-through adverse conduits[^\n]*)/, /(AREA steps allocated by HEAD[^\n]*)/]) {
+    const m = re.exec(t); if (m) out.v13Lines.push(m[1].trim());
+  }
   return out;
 }
 
@@ -228,14 +236,15 @@ async function runAll() {
   BUSY = true; STOP = false; $('#runBtn').disabled = true; $('#stopBtn').disabled = false; $('#gateBtn').disabled = true;
   const rmode = $('#routingSel').value, inp = rmode === 'file' ? CUR.text : setRouting(CUR.text, rmode);
   const routing = routingOf(inp), split = +$('#splitSel').value, loop = $('#loopOn').checked ? 1 : 0, reverse = $('#revOn').checked ? 1 : 0;
+  const features = featuresNow(), pragma = $('#pragmaOn').checked ? 1 : 0;
   const total = durationDays(inp), withDW = $('#dwOn').checked && routing !== 'DYNWAVE';
-  const st = { stock: { what: 'FLOW_ROUTING ' + routing }, kw: { what: `FLOW_ROUTING ${routing} · split ${RULES[split]} · loops ${loop ? 'iterated' : 'off'}${reverse ? ' · adverse conduits reversed' : ''}` }, dw: { what: withDW ? ENG.dw.what : (routing === 'DYNWAVE' ? 'not needed: the file already routes DYNWAVE' : 'switched off') } };
+  const st = { stock: { what: 'FLOW_ROUTING ' + routing }, kw: { what: kwWhat({ routing, split, loop, reverse, features, pragma }) }, dw: { what: withDW ? ENG.dw.what : (routing === 'DYNWAVE' ? 'not needed: the file already routes DYNWAVE' : 'switched off') } };
   engCards(st); ['staleBar', 'verdict', 'kwCard', 'chartCard', 'splitCard', 'linksCard', 'rptCard'].forEach(id => $('#' + id).classList.add('hidden'));
   try {
-    const out = { inp, routing, split, loop, reverse, topo: topology(inp), expected: expectedPeriods(inp),
-                  meta: { name: CUR.name, text: CUR.text, rmode, routing, split, loop, reverse, dwOn: $('#dwOn').checked, at: new Date() } };
+    const out = { inp, routing, split, loop, reverse, features, pragma, topo: topology(inp), expected: expectedPeriods(inp),
+                  meta: { name: CUR.name, text: CUR.text, rmode, routing, split, loop, reverse, features, pragma, dwOn: $('#dwOn').checked, at: new Date() } };
     out.stock = await runOne('stock', MOD.stock, inp, {}, total, st);
-    if (!STOP) out.kw = await runOne('kw', MOD.kw, inp, { split, loop, reverse, totalDays: total }, total, st);
+    if (!STOP) out.kw = await runOne('kw', MOD.kw, inp, pragma ? { totalDays: total } : { split, loop, reverse, features, totalDays: total }, total, st);
     if (!STOP && withDW) out.dw = await runOne('dw', MOD.stock, setRouting(inp, 'DYNWAVE'), { totalDays: total }, total, st);
     out.stopped = STOP || ['stock', 'kw', 'dw'].some(k => out[k] && out[k].stopped);
     RUN = out; render(st);
@@ -248,17 +257,31 @@ async function runAll() {
 $('#runBtn').addEventListener('click', runAll);
 $('#stopBtn').addEventListener('click', () => { STOP = true; });
 /* results belong to the run that made them: when the inputs change, say so */
-function inputsNow() { return { text: CUR ? CUR.text : null, rmode: $('#routingSel').value, split: +$('#splitSel').value, loop: $('#loopOn').checked ? 1 : 0, reverse: $('#revOn').checked ? 1 : 0, dwOn: $('#dwOn').checked }; }
-function runLabel(m) { return `${m.name} (${m.routing}, split ${RULES[m.split]}, loops ${m.loop ? 'iterated' : 'off'}${m.reverse ? ', adverse conduits reversed' : ''}), run at ${m.at.toLocaleTimeString()}`; }
+function featuresNow() { let b = 0; document.querySelectorAll('.feat').forEach(c => { if (c.checked) b |= +c.dataset.bit; }); return b; }
+function featureNames(b) { return [...document.querySelectorAll('.feat')].filter(c => b & +c.dataset.bit).map(c => c.dataset.name); }
+function kwWhat(m) {
+  if (m.pragma) return `FLOW_ROUTING ${m.routing} · settings from the file's ;;KW_OPTIONS line (none passed)`;
+  const f = featureNames(m.features || 0);
+  return `FLOW_ROUTING ${m.routing} · split ${RULES[m.split]} · loops ${m.loop ? 'iterated' : 'off'}${m.reverse ? ' · adverse conduits reversed' : ''}${f.length ? ' · ' + f.join(', ') : ''}`;
+}
+function inputsNow() { return { text: CUR ? CUR.text : null, rmode: $('#routingSel').value, split: +$('#splitSel').value, loop: $('#loopOn').checked ? 1 : 0, reverse: $('#revOn').checked ? 1 : 0, features: featuresNow(), pragma: $('#pragmaOn').checked ? 1 : 0, dwOn: $('#dwOn').checked }; }
+function runLabel(m) {
+  if (m.pragma) return `${m.name} (${m.routing}, settings from the file's ;;KW_OPTIONS line), run at ${m.at.toLocaleTimeString()}`;
+  const f = featureNames(m.features || 0);
+  return `${m.name} (${m.routing}, split ${RULES[m.split]}, loops ${m.loop ? 'iterated' : 'off'}${m.reverse ? ', adverse conduits reversed' : ''}${f.length ? ', ' + f.join(', ') : ''}), run at ${m.at.toLocaleTimeString()}`;
+}
 function markStale() {
   const bar = $('#staleBar'); if (!RUN || !RUN.meta) { bar.classList.add('hidden'); return; }
-  const m = RUN.meta, n = inputsNow(), stale = n.text !== m.text || n.rmode !== m.rmode || n.split !== m.split || n.loop !== m.loop || n.reverse !== m.reverse || n.dwOn !== m.dwOn;
+  const m = RUN.meta, n = inputsNow(), stale = n.text !== m.text || n.rmode !== m.rmode || n.split !== m.split || n.loop !== m.loop || n.reverse !== m.reverse || n.features !== (m.features || 0) || n.pragma !== (m.pragma || 0) || n.dwOn !== m.dwOn;
   bar.classList.toggle('hidden', !stale);
   const rb = $('#resStale'); if (rb) { rb.classList.toggle('hidden', !stale); if (stale) rb.innerHTML = `<p><b>These results are out of date.</b> Everything on this tab is for ${esc(runLabel(m))}. Run again on the Run tab to bring it up to date.</p>`; }
   if (stale) bar.innerHTML = `<p><b>These results are out of date.</b> Everything below is for ${esc(runLabel(m))}. The inputs have changed since${CUR && CUR.name !== m.name ? ` (the picker now says ${esc(CUR.name)})` : ''}. Press <b>Run the three</b> to bring the results up to date; until then, Export CSV still exports ${esc(m.name)}.</p>`;
   $('#exportBtn').title = 'Export the link peaks of ' + m.name;
 }
-['routingSel', 'splitSel', 'loopOn', 'revOn', 'dwOn'].forEach(id => $('#' + id).addEventListener('change', markStale));
+['routingSel', 'splitSel', 'loopOn', 'revOn', 'dwOn', 'pragmaOn'].forEach(id => $('#' + id).addEventListener('change', markStale));
+function featCount() { const f = featureNames(featuresNow()); $('#featCount').textContent = $('#pragmaOn').checked ? '(from the file)' : f.length ? '(' + f.join(', ') + ')' : '(none on)'; }
+document.querySelectorAll('.feat').forEach(c => c.addEventListener('change', () => { featCount(); markStale(); }));
+$('#pragmaOn').addEventListener('change', featCount);
 
 /* ---------------------------------------------------------------- render */
 function render(st) {
@@ -320,6 +343,10 @@ function render(st) {
       (kw.reg.length ? `<h3>Junctions with a weir, orifice or outlet (one common level, SWMM5's regulator equations, every rule)</h3>${ids(kw.reg)}` : '') +
       `<h3>Loop-closing links</h3>${ids(kw.loops)}` +
       (kw.rev.length ? `<h3>Adverse conduits reversed (flow reported negative in the drawn direction)</h3>${ids(kw.rev)}` : '') +
+      (kw.dummy.length ? `<h3>Junctions with a DUMMY outlet (DUMMY option)</h3>${ids(kw.dummy)}` : '') +
+      (kw.pass.length ? `<h3>Adverse conduits passed straight through (FLAT option)</h3>${ids(kw.pass)}` : '') +
+      (kw.grade.length ? `<h3>Adverse conduits regraded in the direction drawn (FLAT option)</h3>${ids(kw.grade)}` : '') +
+      (kw.v13.length || (k.R.v13Lines || []).length ? `<h3>Engine v1.3 report lines</h3><pre class="v13lines">${esc(kw.v13.concat(k.R.v13Lines || []).join('\n'))}</pre>` : '') +
       `${k.R.loopLine ? `<p class="faint" style="margin-top:8px">${esc(k.R.loopLine)}</p>` : ''}` : '';
   }
   splitTable(); linksTable(); fillLinkSel(); drawChart(); reports(); renderResults(); markStale();
@@ -445,14 +472,14 @@ async function runGates() {
       const refused = sR.errs.some(e => [131, 133, 139, 115].includes(e.code)), rev = sR.errs.some(e => e.code === 115) ? 1 : 0;
       const res = []; let imb = 0, ok = offSame;
       for (const sp of [1, 2, 3]) {
-        const r = await new KWEngine(MOD.kw).run(m.text, { split: sp, loop: 1, reverse: rev }); const R = readRpt(r.rpt), sha = await sha256(r.out);
+        const r = await new KWEngine(MOD.kw).run(m.text, Object.assign({ split: sp, loop: 1, reverse: rev }, m.feat ? { features: m.feat } : {})); const R = readRpt(r.rpt), sha = await sha256(r.out);
         imb = Math.max(imb, r.stats ? r.stats[3] : 0);
         if (refused) { const good = !R.errs.length && R.routing != null; res.push(good ? 'runs' : 'ERROR'); ok = ok && good; }
         else { const same = sha === sSha; res.push(same ? 'same bytes' : 'DIFFERS'); ok = ok && same; }
       }
       ok = ok && imb < 1e-9; ok ? pass++ : fail++;
       const codes = sR.errs.map(e => e.code).filter((c, i, a) => a.indexOf(c) === i);
-      rows.push(`<tr><td>${esc(m.name)}</td><td>${routingOf(m.text)}</td><td>${codes.length ? `<span class="tag hi">ERROR ${codes.join(', ')}</span>` : '<span class="tag panel">ran</span>'}</td><td>${offSame ? '<span class="tag ok">identical</span>' : '<span class="tag warn">differs</span>'}</td><td>${res.map(x => `<span class="tag ${/runs|same/.test(x) ? 'ok' : 'warn'}">${x}</span>`).join(' ')}</td><td class="num">${imb.toExponential(1)}</td></tr>`);
+      rows.push(`<tr><td>${esc(m.name)}${m.feat ? ` <span class="faint">(${featureNames(m.feat).join(', ')})</span>` : ''}</td><td>${routingOf(m.text)}</td><td>${codes.length ? `<span class="tag hi">ERROR ${codes.join(', ')}</span>` : '<span class="tag panel">ran</span>'}</td><td>${offSame ? '<span class="tag ok">identical</span>' : '<span class="tag warn">differs</span>'}</td><td>${res.map(x => `<span class="tag ${/runs|same/.test(x) ? 'ok' : 'warn'}">${x}</span>`).join(' ')}</td><td class="num">${imb.toExponential(1)}</td></tr>`);
       put(); $('#gateNote').textContent = `${pass + fail} of ${MODELS.length} networks`;
     }
     // the boundary v1 got wrong: 65 outlets, the 0.1 cfs-limited one first, then 65th
@@ -546,4 +573,19 @@ $('#gifBtn').addEventListener('click', async () => {
     const v = $('#verdict'); v.className = 'box warn'; v.classList.remove('hidden');
     v.innerHTML = `<p><b>This page cannot start WebAssembly here</b> (${esc(e.message || e)}). A content-security policy without <code>wasm-unsafe-eval</code> does this. Open the file directly in a browser, or run <code>tools/build.sh</code> and the native <code>kwswmm</code>.</p>`;
   }
+})();
+
+/* ---------------------------------------------------------------- technical summary: the file beside the page, else the copy inside it */
+(function(){
+  const a = document.getElementById('mdLink'); if (!a) return;
+  a.addEventListener('click', async ev => {
+    ev.preventDefault();
+    let ok = false;
+    try { const r = await fetch('swmm5-kw.md', { method: 'GET', cache: 'no-store' }); ok = r.ok && /^---\s*\nname: swmm5-kw/.test(await r.text()); } catch (e) {}
+    if (ok) { window.open('swmm5-kw.md', '_blank', 'noopener'); return; }
+    const md = (document.getElementById('app-md') || {}).textContent || '';
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    const d = document.createElement('a'); d.href = url; d.download = 'swmm5-kw.md'; document.body.appendChild(d); d.click(); d.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  });
 })();

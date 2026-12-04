@@ -91,14 +91,16 @@ int input_countObjects()
     controls_init();
 
     // --- make pass through data file counting number of each object
+    kwmod_beginInput();                     // KW/SF extension: settings start from the caller's
     while ( fgets(line, MAXLINE, Finp.file) != NULL )
     {
         // --- skip blank lines & those beginning with a comment
+        //     (KW/SF extension: a ;;KW_OPTIONS comment in [OPTIONS] is read)
         lineCount++;
         sstrncpy(wLine, line, MAXLINE);     // make working copy of line
         tok = strtok(wLine, SEPSTR);        // get first text token on line
         if ( tok == NULL ) continue;
-        if ( *tok == ';' ) continue;
+        if ( *tok == ';' ) { if ( sect == s_OPTION ) kwmod_pragma(line); continue; }
 
         // --- check if line begins with a new section heading
         if ( *tok == '[' )

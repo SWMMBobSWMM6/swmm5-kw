@@ -103,17 +103,38 @@ void flowrout_init(int routingModel)
     {
         validateTreeLayout();
         if ( !ErrorCode && (KwSplitNodeCount > 0 || KwBackEdgeCount > 0 ||
-                            KwReversedCount > 0) )
+                            KwReversedCount > 0 || KwFeatures || KwFromPragma ||
+                            KwPragmaBad[0]) )
         {
-            char line[200];
+            char line[300];
             int  j, nMulti = 0;
             static const char* modes[] = {"STOCK", "HEAD", "CAPACITY", "AREA"};
             for ( j = 0; j < Nobjects[NODE]; j++ )
                 if ( kwmod_isSplitNode(j) && Node[j].degree > 1 ) nMulti++;
             report_writeLine("");
             report_writeLine("*******************************************");
-            report_writeLine("KW/SF extension v1.2 (modified engine, kwmod.c)");
+            report_writeLine("KW/SF extension v1.3 (modified engine, kwmod.c)");
             report_writeLine("*******************************************");
+            if ( KwFromPragma || KwPragmaBad[0] )
+            {
+                snprintf(line, sizeof(line), "Settings from the ;;KW_OPTIONS line ... %s%s%s%s%s%s",
+                    KwFromPragma & 1 ? " SPLIT" : "", KwFromPragma & 2 ? " LOOP" : "",
+                    KwFromPragma & 4 ? " REVERSE" : "", KwFromPragma & 8 ? " FEATURES" : "",
+                    KwFromPragma & 16 ? " FLAT" : "", KwFromPragma ? "  (the rest from the caller or off)" : " none");
+                report_writeLine(line);
+                if ( KwPragmaBad[0] )
+                {
+                    snprintf(line, sizeof(line), "  Not understood and ignored: %s", KwPragmaBad);
+                    report_writeLine(line);
+                }
+            }
+            if ( KwFeatures )
+            {
+                int b, len = snprintf(line, sizeof(line), "Options on ......... ");
+                for ( b = 1; b <= KWF_ALL; b <<= 1 )
+                    if ( KwFeatures & b ) len += snprintf(line + len, sizeof(line) - len, " %s", kwmod_featureWord(b));
+                report_writeLine(line);
+            }
             snprintf(line, sizeof(line), "Multi-outlet junctions ... %d  (allocation %s)",
                      nMulti, modes[KwSplitMode & 3]);
             report_writeLine(line);
@@ -136,6 +157,24 @@ void flowrout_init(int routingModel)
                          KwReversedCount);
                 report_writeLine(line);
                 kwListIDs(4);
+            }
+            if ( KwDummyNodeCount > 0 )
+            {
+                snprintf(line, sizeof(line), "Junctions with a DUMMY outlet ... %d  "
+                         "(level stops at the lowest DUMMY invert; the DUMMY takes the rest)", KwDummyNodeCount);
+                report_writeLine(line);
+                kwListIDs(7);
+            }
+            if ( KwFeatures & KWF_FLAT )
+            {
+                snprintf(line, sizeof(line), "Adverse conduits passed through ... %d  (no longer than %.4g %s)",
+                         KwFlatPassCount, KwFlatLength, UnitSystem == US ? "ft" : "m");
+                report_writeLine(line);
+                kwListIDs(5);
+                snprintf(line, sizeof(line), "Adverse conduits regraded ... %d  (to %.4g, in the direction drawn)",
+                         KwFlatGradeCount, KwFlatSlope);
+                report_writeLine(line);
+                kwListIDs(6);
             }
         }
     }
@@ -168,6 +207,46 @@ void  flowrout_close(int routingModel)
                 v[4], v[5], v[6], v[7], 60, v[8] * UCF(FLOW), FlowUnitWords[FlowUnits]);
             report_writeLine(line);
         }
+        if ( KwFeatures && !ErrorCode )
+        {
+            double v[20];
+            char line[300];
+            kwmod_getStatsEx(v, 20);
+            if ( KwFeatures & KWF_HGL )
+            {
+                int hl[5], hs[5], i, n;
+                double hh[5];
+                n = kwmod_hglList(hl, hs, hh, 5);
+                snprintf(line, sizeof(line), "Adverse head around loops ... %.0f steps, %d conduit%s"
+                         " (carrying 1%% of full flow or more; KW node depths)",
+                         v[13], n, n == 1 ? "" : "s");
+                report_writeLine(line);
+                for ( i = 0; i < n && i < 5; i++ )
+                {
+                    snprintf(line, sizeof(line), "  %-24s %6d steps, largest %.4g %s", Link[hl[i]].ID, hs[i],
+                             hh[i] * UCF(LENGTH), UnitSystem == US ? "ft" : "m");
+                    report_writeLine(line);
+                }
+            }
+            if ( KwFeatures & KWF_STRICT )
+            {
+                snprintf(line, sizeof(line), "Strict kinematic wave ... %.0f conduit steps changed; in the largest, "
+                         "stock 5.2.4 would have made or lost %.4g %s",
+                         v[15], v[16] * UCF(VOLUME), UnitSystem == US ? "ft3" : "m3");
+                report_writeLine(line);
+            }
+            if ( KwFeatures & KWF_FLAT )
+            {
+                snprintf(line, sizeof(line), "Volume through passed-through adverse conduits: %.4g %s",
+                         v[12] * UCF(VOLUME), UnitSystem == US ? "ft3" : "m3");
+                report_writeLine(line);
+            }
+            if ( (KwFeatures & KWF_AREAGATE) && KwSplitMode == 3 )
+            {
+                snprintf(line, sizeof(line), "AREA steps allocated by HEAD (an outlet started or stopped): %.0f", v[18]);
+                report_writeLine(line);
+            }
+        }
         kwmod_close();
     }
 }
@@ -176,18 +255,21 @@ void  flowrout_close(int routingModel)
 
 static void kwListIDs(int what)
 //  Writes the IDs of multi-outlet split junctions (what = 1), loop-closing
-//  links (2), junctions with regulator outlets (3) or reversed conduits (4).
+//  links (2), junctions with regulator outlets (3), reversed conduits (4),
+//  passed-through (5) or regraded (6) adverse conduits, or junctions with a
+//  DUMMY outlet (7).
 {
     char line[120];
     int  j, n = 0, len = 0;
     line[0] = 0;
-    if ( what == 1 || what == 3 )
+    if ( what == 1 || what == 3 || what == 7 )
     {
         for ( j = 0; j < Nobjects[NODE]; j++ )
         {
             if ( !kwmod_isSplitNode(j) ) continue;
             if ( what == 1 && Node[j].degree <= 1 ) continue;
             if ( what == 3 && !kwmod_isRegNode(j) ) continue;
+            if ( what == 7 && !kwmod_isDummyNode(j) ) continue;
             if ( len + (int)strlen(Node[j].ID) + 3 > 100 ) { report_writeLine(line); len = 0; line[0] = 0; }
             len += snprintf(line + len, sizeof(line) - len, "  %s", Node[j].ID); n++;
         }
@@ -198,6 +280,8 @@ static void kwListIDs(int what)
         {
             if ( what == 2 && !(KwBackEdge && KwBackEdge[j]) ) continue;
             if ( what == 4 && !kwmod_isReversed(j) ) continue;
+            if ( what == 5 && kwmod_flatMode(j) != 1 ) continue;
+            if ( what == 6 && kwmod_flatMode(j) != 2 ) continue;
             if ( len + (int)strlen(Link[j].ID) + 3 > 100 ) { report_writeLine(line); len = 0; line[0] = 0; }
             len += snprintf(line + len, sizeof(line) - len, "  %s", Link[j].ID); n++;
         }
@@ -353,7 +437,7 @@ void validateTreeLayout()
           // --- non-dummy conduits cannot have adverse slope
           case CONDUIT:
               if ( Conduit[Link[j].subIndex].slope < 0.0 &&
-                   Link[j].xsect.type != DUMMY )
+                   Link[j].xsect.type != DUMMY && kwmod_flatMode(j) != 1 )
               {
                   report_writeErrorMsg(ERR_SLOPE, Link[j].ID);
               }
@@ -794,6 +878,11 @@ void setNewLinkState(int j)
         // --- find avg. depth from entry/exit conditions
         k = Link[j].subIndex;
         a = 0.5 * (Conduit[k].a1 + Conduit[k].a2);
+
+        // --- KW_STORAGE option: the volume the kinematic-wave scheme itself
+        //     conserves weights the outlet area by 0.6 and the inlet by 0.4
+        //     (kinwave.c, WT = 0.6); stock reports the plain average
+        if ( (KwFeatures & KWF_STORAGE) && RouteModel == KW ) a = 0.6 * Conduit[k].a2 + 0.4 * Conduit[k].a1;
         Link[j].newVolume = a * link_getLength(j) * Conduit[k].barrels;
         y1 = xsect_getYofA(&Link[j].xsect, Conduit[k].a1);
         y2 = xsect_getYofA(&Link[j].xsect, Conduit[k].a2);
@@ -871,6 +960,8 @@ int steadyflow_execute(int j, double* qin, double* qout, double tStep)
         k = Link[j].subIndex;
         q = (*qin) / Conduit[k].barrels;
         if ( Link[j].xsect.type == DUMMY ) Conduit[k].a1 = 0.0;
+        else if ( kwmod_flatMode(j) == 1 )                 // KW/SF FLAT option
+        {   Conduit[k].a1 = 0.0; kwmod_noteFlatFlow(j, *qin, tStep); }
         else 
         {
             // --- adjust flow for evap and infil losses
@@ -922,34 +1013,51 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
 //  Any final residual is booked to the receiving node's inflow, so continuity
 //  is exact whether or not the iteration converged.
 //
+//  v1.3 options: LOOP_SCOPE replays, from the first sweep, every link the
+//  guesses cannot reach instead of routing it again (same operations in the
+//  same order, so the same bytes); AITKEN relaxes the guesses with Aitken's
+//  delta-squared factor from the second sweep instead of halving from the
+//  twentieth; HGL_CHECK looks for adverse head around the loops each step.
+//
 {
-    int     i, j, n1, sweep, nN = Nobjects[NODE], nL = Nobjects[LINK];
-    int     converged = 0;
-    double  qin, qout, steps = 0.0, res = 0.0, scale;
+    int     i, j, n1, k, sweep, nN = Nobjects[NODE], nL = Nobjects[LINK];
+    int     converged = 0, scope = (KwFeatures & KWF_LOOPSCOPE) != 0;
+    double  qin, qout, steps = 0.0, res = 0.0, scale, omega = 1.0;
     static double *sIn = NULL, *sOut = NULL, *sOver = NULL, *sVol = NULL,
-                  *sDep = NULL, *sNewFlow = NULL, *guess = NULL, *routed = NULL;
-    static char   *sUpd = NULL;
-    static TConduit *sCond = NULL;
+                  *sDep = NULL, *sNewFlow = NULL, *guess = NULL, *routed = NULL,
+                  *rPrev = NULL, *cQin = NULL, *cQout = NULL, *cSteps = NULL,
+                  *cStVol = NULL, *cStDep = NULL, *cStOver = NULL;
+    static char   *sUpd = NULL, *cStSet = NULL;
+    static TConduit *sCond = NULL, *cCond = NULL;
     static int sizeN = -1, sizeL = -1, sizeC = -1;
 
     if ( sizeN != nN || sizeL != nL || sizeC != Nlinks[CONDUIT] )
     {
         FREE(sIn); FREE(sOut); FREE(sOver); FREE(sVol); FREE(sDep); FREE(sUpd);
         FREE(sNewFlow); FREE(guess); FREE(routed); FREE(sCond);
+        FREE(rPrev); FREE(cQin); FREE(cQout); FREE(cSteps); FREE(cCond);
+        FREE(cStVol); FREE(cStDep); FREE(cStOver); FREE(cStSet);
         sIn = (double*)calloc(nN, sizeof(double));  sOut = (double*)calloc(nN, sizeof(double));
         sOver = (double*)calloc(nN, sizeof(double)); sVol = (double*)calloc(nN, sizeof(double));
         sDep = (double*)calloc(nN, sizeof(double));  sUpd = (char*)calloc(nN, sizeof(char));
         sNewFlow = (double*)calloc(nL, sizeof(double)); guess = (double*)calloc(nL, sizeof(double));
-        routed = (double*)calloc(nL, sizeof(double));
+        routed = (double*)calloc(nL, sizeof(double)); rPrev = (double*)calloc(nL, sizeof(double));
+        cQin = (double*)calloc(nL, sizeof(double)); cQout = (double*)calloc(nL, sizeof(double));
+        cSteps = (double*)calloc(nL, sizeof(double));
+        cStVol = (double*)calloc(nN, sizeof(double)); cStDep = (double*)calloc(nN, sizeof(double));
+        cStOver = (double*)calloc(nN, sizeof(double)); cStSet = (char*)calloc(nN, sizeof(char));
         sCond = (TConduit*)calloc(Nlinks[CONDUIT] + 1, sizeof(TConduit));
+        cCond = (TConduit*)calloc(Nlinks[CONDUIT] + 1, sizeof(TConduit));
         sizeN = nN; sizeL = nL; sizeC = Nlinks[CONDUIT];
         if ( !sIn || !sOut || !sOver || !sVol || !sDep || !sUpd || !sNewFlow ||
-             !guess || !routed || !sCond )
+             !guess || !routed || !sCond || !rPrev || !cQin || !cQout || !cSteps ||
+             !cCond || !cStVol || !cStDep || !cStOver || !cStSet )
         {
             report_writeErrorMsg(ERR_MEMORY, "");
             return 0;
         }
     }
+    if ( KwFeatures & (KWF_LOOPSCOPE | KWF_HGL) ) kwmod_loopPrep();
 
     // --- snapshot the state a sweep can change
     for ( j = 0; j < nN; j++ )
@@ -957,6 +1065,7 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
         sIn[j] = Node[j].inflow;   sOut[j] = Node[j].outflow;
         sOver[j] = Node[j].overflow; sVol[j] = Node[j].newVolume;
         sDep[j] = Node[j].newDepth; sUpd[j] = Node[j].updated;
+        cStSet[j] = 0;
     }
     for ( j = 0; j < nL; j++ )
     {
@@ -977,6 +1086,11 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
             }
             for ( j = 0; j < nL; j++ ) Link[j].newFlow = sNewFlow[j];
             if ( Nlinks[CONDUIT] > 0 ) memcpy(Conduit, sCond, Nlinks[CONDUIT] * sizeof(TConduit));
+            // --- LOOP_SCOPE: links the guesses cannot reach keep their first-sweep state
+            if ( scope )
+                for ( j = 0; j < nL; j++ )
+                    if ( Link[j].type == CONDUIT && !kwmod_isAffected(j) )
+                        Conduit[Link[j].subIndex] = cCond[Link[j].subIndex];
         }
         KwStamp++;
         for ( j = 0; j < nL; j++ )
@@ -987,17 +1101,42 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
         {
             j = links[i];
             n1 = Link[j].node1;
-            if ( Node[n1].type == STORAGE ) updateStorageState(n1, i, links, tStep);
-            qin = getLinkInflow(j, tStep);
-            if ( routingModel == SF )
-                steps += steadyflow_execute(j, &qin, &qout, tStep);
+            if ( scope && sweep > 1 && !kwmod_isAffected(j) )
+            {
+                // --- replay what this link did in the first sweep
+                if ( Node[n1].type == STORAGE && cStSet[n1] && !Node[n1].updated )
+                {
+                    Node[n1].newVolume = cStVol[n1]; Node[n1].newDepth = cStDep[n1];
+                    Node[n1].overflow = cStOver[n1]; Node[n1].updated = TRUE;
+                }
+                qin = cQin[j]; qout = cQout[j]; steps += cSteps[j];
+            }
             else
-                steps += kinwave_execute(j, &qin, &qout, tStep);
+            {
+                double st;
+                if ( Node[n1].type == STORAGE )
+                {
+                    updateStorageState(n1, i, links, tStep);
+                    if ( scope && sweep == 1 && !kwmod_isAffected(j) && !cStSet[n1] )
+                    {
+                        cStVol[n1] = Node[n1].newVolume; cStDep[n1] = Node[n1].newDepth;
+                        cStOver[n1] = Node[n1].overflow; cStSet[n1] = 1;
+                    }
+                }
+                qin = getLinkInflow(j, tStep);
+                if ( routingModel == SF )
+                    st = steadyflow_execute(j, &qin, &qout, tStep);
+                else
+                    st = kinwave_execute(j, &qin, &qout, tStep);
+                steps += st;
+                if ( scope && sweep == 1 ) { cQin[j] = qin; cQout[j] = qout; cSteps[j] = st; }
+            }
             Link[j].newFlow = qout;
             Node[ Link[j].node1 ].outflow += qin;
             if ( KwBackEdge[j] ) routed[j] = qout;
             else Node[ Link[j].node2 ].inflow += qout;
         }
+        if ( scope && sweep == 1 && Nlinks[CONDUIT] > 0 ) memcpy(cCond, Conduit, Nlinks[CONDUIT] * sizeof(TConduit));
 
         // --- compare guesses with routed back-edge flows
         res = 0.0; scale = FLOW_TOL;
@@ -1009,6 +1148,33 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
         }
         if ( res <= FLOW_TOL + 1.0e-6 * scale ) { converged = 1; break; }
         if ( sweep == KW_MAXSWEEP ) break;
+        if ( KwFeatures & KWF_AITKEN )
+        {
+            // --- Aitken delta-squared relaxation (Irons and Tuck, vector form):
+            //     omega_k = -omega_(k-1) r_(k-1).(r_k - r_(k-1)) / |r_k - r_(k-1)|^2,
+            //     kept within 0.05..1.5; the first update is plain substitution
+            double num = 0.0, den = 0.0, r, d;
+            if ( sweep > 1 )
+            {
+                for ( j = 0; j < nL; j++ )
+                {
+                    if ( !KwBackEdge[j] ) continue;
+                    r = routed[j] - guess[j]; d = r - rPrev[j];
+                    num += rPrev[j] * d; den += d * d;
+                }
+                if ( den > 0.0 ) omega = -omega * num / den;
+                if ( omega < 0.05 ) omega = 0.05;
+                if ( omega > 1.5 ) omega = 1.5;
+            }
+            for ( j = 0; j < nL; j++ )
+            {
+                if ( !KwBackEdge[j] ) continue;
+                r = routed[j] - guess[j];
+                rPrev[j] = r;
+                guess[j] = MAX(0.0, guess[j] + omega * r);
+            }
+        }
+        else
         for ( j = 0; j < nL; j++ )
         {
             if ( !KwBackEdge[j] ) continue;
@@ -1024,5 +1190,7 @@ int kwLoopExecute(int links[], int routingModel, double tStep)
     if ( nL > 0 ) steps /= nL;
     for ( j = 0; j < nN; j++ ) setNewNodeState(j, tStep);
     for ( j = 0; j < nL; j++ ) setNewLinkState(j);
+    if ( KwFeatures & KWF_HGL ) kwmod_hglCheck();
+    (void)k;
     return (int)(steps + 0.5);
 }

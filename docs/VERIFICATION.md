@@ -153,6 +153,43 @@ which stock dynamic wave does not finish in 300 s either). No native KINWAVE or 
 the corpus has a regulator leaving a junction or an adverse conduit, so the KINWAVE/STEADY,
 DYNWAVE and interface-file passes, which v1.2 cannot change, were not rerun.
 
+## v1.3: eleven options and the `;;KW_OPTIONS` line
+
+Every v1.3 behaviour is opt-in, so the first promise is that v1.3 with none of it set is v1.2.
+
+- **v1.3 against v1.2** (`tools/v13_null.py build/v12 build/kw`, v1.2 built from git at
+  `074276c`): the 29 networks in `models/`, `tests/fanout/`, `tests/regulators/`,
+  `tests/findings/` and `tests/owa_user/`, each under KINWAVE and STEADY (dynamic-wave decks also as
+  written), in seven settings of split, loop and reversal, each run once with no v1.3 setting and
+  once with `KWFEATURES=0` given: 830 run pairs, 0 differences in the `.out` bytes or the `.rpt`
+  (clock lines and the one line naming the extension's version aside). From v1.3 that line reads
+  v1.3 whenever the block appears.
+- **Five gates in `tools/gates.py`** (17 in all, every one passing): `KWFEATURES=0` given
+  changes nothing (46 run pairs); the `;;KW_OPTIONS` file runs alone with the same `.out` as
+  `KWSPLIT=1 KWLOOP=1`, `KWSPLIT=0` from the caller wins (ERROR 133), and stock EPA reads the line
+  as a comment (same `.out` and errors as the file without it); LOOP_SCOPE gives full sweeps' bytes
+  on four loop networks; STRICT_KW with KW_STORAGE keeps routing continuity within 0.003% on all 19
+  kinematic-wave test networks; and seven option runs in WebAssembly match native musl byte for
+  byte, every option used at least once.
+- **WebAssembly** (`tools/v13_wasm_check.js`): each of the eleven options on its own, STRICT_KW
+  with KW_STORAGE, AREA with AREA_GATE, all eleven together, and FLAT with non-default limits, on
+  the 10 networks in `tests/v13/` and 8 in `models/`, plus the `;;KW_OPTIONS` files with nothing
+  passed: 272 of 272 `.out` files byte-identical to the native musl build. `tools/build.sh` run
+  twice into two directories gives the same `swmm524kw.wasm` (`58ce1e31…`).
+- **What each option does** (`tools/v13_features.py`, `results/v13_features.json`, 627 engine runs):
+  the measurements in [DESIGN.md](DESIGN.md) ("The other options, measured") and
+  [FINDINGS.md](FINDINGS.md) ("What causes F1 and F3").
+- **The app** (`tools/v13_app_check.js`, Chromium): an option ticked reaches the engine and the
+  page names it; a ticked option marks an earlier result out of date; "Let the file decide" runs
+  `split_pragma.inp` with nothing passed (stock: ERROR 133). 9 of 9. The in-page gate runs all 25
+  menu networks plus the 65-outlet case: 26 of 26, 127 runs.
+
+**FLAT in the what-if pass.** <!-- V13WHATIF -->
+
+**Checked against the source, not run:** that `qualrout.c` routes quality in link index order
+with last step's link concentrations (`findLinkMassFlow`, `Link[i].oldQual`), so a loop needs no
+special treatment; measured on `tests/v13/loop_quality.inp`, quality continuity 0.139%, flow 0.131%.
+
 ## Comparison with dynamic wave
 
 `tools/figure_runs.py` runs the split and loop networks under swmm5-kw and under stock dynamic
@@ -180,9 +217,15 @@ on the 13 test networks in six mode settings (78 runs, identical), and every cor
 v1.1, the what-if pass in all three rules. `tools/build.sh` rebuilds the new `swmm524kw.wasm`
 (`8d57faa0…`) byte for byte in a second build directory.
 
+**4 December 2026** (v1.2, then v1.3): v1.2's regulators and reversal with their gates and the
+what-if rerun; later that day v1.3's options, the v1.2 equivalence check, five new gates, the
+WebAssembly and app checks, and the FLAT what-if passes.
+
 ## What a person has not checked
 
 The C changes have not been reviewed line by line by anyone but their author (Claude). The gates
 have run on one machine (Ubuntu 24.04, GCC 13.3, musl 1.2.4, Clang 18) and in Node 22 and
 headless Chromium; not on Windows, not with MSVC, and not with EPA's optional `.def` export
-build, which does not list the two new functions.
+build, which does not list the new functions. The v1.3 options were measured on small test
+networks (FLAT also on the corpus); none has been compared with dynamic wave on a real network,
+and FLAT's 10 ft and 0.001 defaults are Claude's, not yet confirmed by Bob.

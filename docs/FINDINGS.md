@@ -44,7 +44,12 @@ junction), stock reports −10,069%: conduit `DCH_HU`, at full capacity for all 
 for 850 steps (`results/tree_tests.md`). F1 accounts for 18 of the 30 largest what-if continuity errors
 (`results/whatif_outliers.json`).
 
-Likely cause, from reading `kinwave.c`: `kinwave_execute` sets a conduit's inlet area to full
+**Cause, found on 4 December 2026 (v1.3):** `kinwave_execute` solves the conduit's continuity
+equation with the whole inflow offered and only afterwards credits the conduit with full flow
+(`if ( qin > 1.0 ) qin = 1.0;`), so the outflow is computed for more water than the upstream node
+gives up. Capping the inflow before the solve (option STRICT_KW) gives 0.000% at every inflow from
+20 to 46 cfs; see [What causes F1 and F3](#what-causes-f1-and-f3-4-december-2026) below. The
+September hypothesis, kept for the record: `kinwave_execute` sets a conduit's inlet area to full
 when its inflow is at or above Qfull, and to the lower root of S(A) when the inflow is just
 below. A circular pipe's S(A) passes Qfull at 82% depth and comes back to it at full, so a pipe
 whose inflow hovers at capacity flips its inlet area by about 18% of the full area from one
@@ -92,11 +97,11 @@ KINWAVE, musl build (`results/figdata.json`, `flat_channel`):
 The flatter the channel and the smaller the flow, the more water appears from nowhere. In the
 what-if pass the same signature (conduits that never reach capacity delivering more than they
 receive, in models where EPA writes WARNING 04) accounts for 11 of the 30 largest continuity
-errors (`results/whatif_outliers.json`). On one of them, `XPSWMM/ATTEN.inp`,
+errors (`results/whatif_outliers.json`). The cause, found on 4 December 2026, is below under
+[What causes F1 and F3](#what-causes-f1-and-f3-4-december-2026). On one of them, `XPSWMM/ATTEN.inp`,
 it was shown directly: with its two forks removed, so that stock 5.2.4 will route it, stock
 kinematic wave reports a continuity error of −21.86%, and swmm5-kw with the forks in place −20.96%
-(`results/tree_tests.md`). `tools/conduit_balance.sh` builds the per-conduit accounting used to find this. The
-mechanism inside `kinwave.c` has not been traced.
+(`results/tree_tests.md`). `tools/conduit_balance.sh` builds the per-conduit accounting used to find this.
 
 All three findings belong in a SWMM regression suite as invariants that stock 5.2.4 currently fails.
 
@@ -130,3 +135,58 @@ the new depth, and on a 43.56 ft² unit the two differ every step. Raising the i
 from 10 to 1,000 and tightening the tolerance from 0.005 ft to 1e-7 ft changed user2's tree from
 +19.45% to +18.96%, so it is not a matter of too few iterations. The fix belongs in
 `flowrout.c`'s storage update, which the extension does not touch.
+
+## What causes F1 and F3 (4 December 2026)
+
+Found while building engine v1.3's STRICT_KW option, on an outside suggestion that F1 came from the
+inflow clamp and F3 from the reported storage weights. The first was right; the second was not.
+
+`kinwave_execute` solves, for one conduit and one step, normalised by full area and full flow,
+
+```
+dxdt·[WT·(aout − a2) + (1 − WT)·(ain − a1)] + WX·(qout − qin) + (1 − WX)·(q2 − q1) + q3 = 0
+```
+
+with WT = WX = 0.6 and the inlet area set from the inflow by normal flow, `ain = A(qin)`. Summed
+over a run the storage terms telescope to `WT·aout + (1 − WT)·ain` and the flow terms to the flows
+the nodes booked, so the scheme conserves water exactly, provided four things hold. In stock 5.2.4
+none does:
+
+1. **F1.** The equation is solved with the inflow offered; the conduit is credited with full flow
+   only afterwards (`if ( qin > 1.0 ) qin = 1.0;` after the solve). Water made at the rate
+   WX·(offered − full).
+2. **F3.** On a conduit's first wet step the inlet area jumps to A(qin), and (1 − WT)·A(qin) of the
+   conduit's length is more water than one step's inflow brings. `solveContinuity` finds no root
+   (`f(0) = C2 > 0`), returns −3, and the outflow is set to zero with the inlet area left where it
+   is. The difference is made. In the flat 1,000 ft channel at 0.03 cfs it is 285.4 ft³ in one step,
+   which is the whole −11.01% (285.5 ft³ of the day's 2,592). The flatter or longer the conduit,
+   the larger A(qin)·L against one step's inflow.
+3. **Everywhere, a little.** The root is found to 0.001 of full area (`EPSIL = 0.001`), and the
+   balance residual is `dxdt·WT/WX` times the area error, with `dxdt = L/Δt · Afull/Qfull`. It is
+   the 0.1% to 0.3% that stock reports on networks that are neither flat nor at capacity
+   (+0.124% on `chain30.inp`).
+4. **At the end of a run.** The reported volume is `0.5·(a1 + a2)`; the conserved one
+   `0.6·a2 + 0.4·a1`. They differ only while a conduit's two ends differ, as in a long pipe still
+   filling when the run stops.
+
+Measured with `tools/v13_features.py` (native musl build):
+
+| Case | Stock 5.2.4 | STRICT_KW | KW_STORAGE | Both |
+|---|---|---|---|---|
+| Chain, 37.5 cfs (F1) | −10.181% | 0.000% | −10.181% | 0.000% |
+| Chain, 30 cfs | +0.124% | 0.000% | +0.124% | 0.000% |
+| Flat channel, 0 ft drop, 0.03 cfs (F3) | −11.013% | 0.000% | −11.013% | 0.000% |
+| `loop.inp` (swmm5-kw, HEAD + loops) | −2.245% | 0.000% | −2.245% | 0.000% |
+| One 20,000 ft, 3.5 ft pipe, 5 cfs, stopped at 6 h | −25.499% | −0.963% | −25.047% | −0.002% |
+| The same, stopped at 24 h | −6.263% | 0.000% | −6.263% | 0.000% |
+
+The long pipe is F3 at length: stock reports −85.5% after two hours. Dynamic wave on the same pipe
+reports −14.2% at six hours.
+
+STRICT_KW closes all three of the first leaks (the cap before the solve; for −3, zero outflow and
+the inlet area lowered to what the balance allows; for −2, the outflow that balances; the root to
+1e-10); KW_STORAGE the fourth. The cost: a one-cell conduit that must fill before it passes water
+reaches its outlet later. On the 20,000 ft pipe the outflow passes half the inflow at 230 minutes
+with STRICT_KW, 145 under stock kinematic wave and 160 under dynamic wave; on a 1,000 ft pipe at 15,
+10 and 10 minutes (five-minute report steps). Stock arrives on time with water it made. Both options
+are off by default.

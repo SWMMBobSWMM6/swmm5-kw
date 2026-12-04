@@ -113,6 +113,61 @@ for w in ('swmm524kw.wasm', 'swmm524.wasm'):
 p = sh(['bash', os.path.join(TOOLS, 'check_patch.sh')])
 gates.append(['Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/', p.stdout.strip().splitlines()[-1] if p.stdout.strip() else 'not run', p.returncode == 0])
 
+# 7. engine v1.3 options (each opt-in; tools/v13_null.py, v13_features.py and v13_wasm_check.js go further)
+V13 = os.path.join(R, 'tests', 'v13')
+def kwrun(f, env, exe='kwswmm-musl'):
+    rpt, out = os.path.join(TD, 'v.rpt'), os.path.join(TD, 'v.out')
+    for x in (rpt, out):
+        if os.path.exists(x): os.remove(x)
+    sh([os.path.join(B, exe), f, rpt, out], env=env)
+    r = open(rpt, encoding='latin-1').read() if os.path.exists(rpt) else ''
+    m = re.search(r'Flow Routing Continuity.*?Continuity Error \(%\) \.+\s+(\S+)', r, re.S)
+    return r, (open(out, 'rb').read() if os.path.exists(out) else b''), (float(m.group(1)) if m else None), sorted(set(int(x) for x in re.findall(r'ERROR (\d+)', r)))
+# 7a. explicit zero options change nothing
+diffs = 0; nrun = 0
+for f in models + REG:
+    for env in ({'KWSPLIT': '1', 'KWLOOP': '1'}, {'KWSPLIT': '3', 'KWLOOP': '1', 'KWREVERSE': '1'}):
+        a = kwrun(f, env); b = kwrun(f, dict(env, KWFEATURES='0')); nrun += 1
+        if a[1] != b[1]: diffs += 1
+gates.append(['v1.3: every option off (KWFEATURES=0 given) against no v1.3 setting at all', f'{nrun} run pairs, {diffs} .out differences', diffs == 0])
+# 7b. the ;;KW_OPTIONS line: the file alone turns the extension on, the caller wins, stock EPA ignores it
+pr, pl = os.path.join(V13, 'split_pragma.inp'), os.path.join(M, 'split.inp')
+a = kwrun(pr, {}); b = kwrun(pl, {'KWSPLIT': '1', 'KWLOOP': '1'}); c = kwrun(pr, {'KWSPLIT': '0', 'KWLOOP': '0'})
+d = kwrun(pr, {}, 'stockseq-musl'); e = kwrun(pl, {}, 'stockseq-musl')
+ok = (a[3] == [] and a[1] == b[1] and c[3] == [133] and d[1] == e[1] and d[3] == e[3] == [133])
+gates.append(['v1.3: a ;;KW_OPTIONS SPLIT=HEAD LOOP=ON line in [OPTIONS]',
+              'file alone runs (same .out as KWSPLIT=1 KWLOOP=1); KWSPLIT=0 from the caller wins (ERROR 133); stock EPA reads it as a comment (same .out and errors as without it)' if ok else 'FAILED', ok])
+# 7c. LOOP_SCOPE replays the links a loop cannot reach: same bytes
+loopn = [os.path.join(M, 'loop.inp'), os.path.join(M, 'loopactive.inp'), os.path.join(V13, 'loop_tree.inp'), os.path.join(V13, 'loopactive_renamed.inp')]
+same = sum(kwrun(f, {'KWSPLIT': '1', 'KWLOOP': '1'})[1] == kwrun(f, {'KWSPLIT': '1', 'KWLOOP': '1', 'KWFEATURES': 'LOOP_SCOPE'})[1] for f in loopn)
+gates.append(['v1.3: LOOP_SCOPE on four loop networks', f'{same} of {len(loopn)} .out files byte-identical to full sweeps', same == len(loopn)])
+# 7d. STRICT_KW with KW_STORAGE closes kinematic wave's balance on every kinematic-wave test network
+worst = 0.0; nn = 0
+for f in sorted(glob.glob(os.path.join(M, '*.inp'))) + sorted(glob.glob(os.path.join(V13, '*.inp'))):
+    if routing(f) == 'DYNWAVE': continue
+    env = {'KWSPLIT': '1', 'KWLOOP': '1', 'KWREVERSE': '1' if 'adverse' in f else '0',
+           'KWFEATURES': str(768 | (16 if 'adverse' in f else 0) | (8 if 'dummy' in f else 0))}
+    r = kwrun(f, env); nn += 1
+    worst = max(worst, abs(r[2]) if r[2] is not None else 99)
+gates.append(['v1.3: STRICT_KW + KW_STORAGE, routing continuity on every kinematic-wave test network (stock 5.2.4 reaches -10.18%)',
+              f'{nn} networks, largest |error| {worst:.3f}%', worst <= 0.02])
+# 7e. v1.3 options in WebAssembly, a quick subset (tools/v13_wasm_check.js runs 272)
+p = sh(['node', '-e', '''
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');const R=process.argv[1],B=process.argv[2];
+eval(fs.readFileSync(path.join(R,'wasm/wasi-shim.iife.js'),'utf8'));require(path.join(R,'wasm/kwengine.js'));
+(async()=>{const K=new KWEngine(new WebAssembly.Module(fs.readFileSync(path.join(R,'wasm/swmm524kw.wasm'))));let s=0,n=0;
+for(const [f,o] of [['models/chain34.inp',{split:1,loop:1,reverse:0,features:768}],['tests/v13/inlet_steep.inp',{split:1,loop:1,reverse:0,features:3}],
+ ['tests/v13/adverse_short.inp',{split:1,loop:1,reverse:1,features:16}],['tests/v13/loopactive_renamed.inp',{split:1,loop:1,reverse:0,features:1248}],
+ ['tests/v13/dummy_split.inp',{split:2,loop:1,reverse:0,features:8}],['tests/v13/area_gate.inp',{split:3,loop:1,reverse:0,features:4}],['tests/v13/split_pragma.inp',{}]]){
+ const inp=fs.readFileSync(path.join(R,f),'latin1');const a=Buffer.from((await K.run(inp,o)).out);const env={};
+ if(o.split!==undefined){env.KWSPLIT=String(o.split);env.KWLOOP=String(o.loop);env.KWREVERSE=String(o.reverse);env.KWFEATURES=String(o.features);}
+ const out=path.join(require('os').tmpdir(),'g13.out');try{fs.unlinkSync(out)}catch(e){}
+ try{execFileSync(path.join(B,'kwswmm-musl'),[path.join(R,f),out.replace('.out','.rpt'),out],{env,stdio:'ignore'})}catch(e){}
+ n++;if(a.length&&Buffer.compare(a,fs.readFileSync(out))===0)s++;}console.log(s+'/'+n)})();''', R, B])
+m = re.search(r'(\d+)/(\d+)', p.stdout)
+gates.append(['v1.3: options in WebAssembly against native musl (seven networks, every option at least once)',
+              f'{m.group(1)} of {m.group(2)} .out files byte-identical' if m else 'not run', bool(m) and m.group(1) == m.group(2)])
+
 for g in gates: print(('PASS ' if g[2] else 'FAIL ') + g[0] + ': ' + g[1])
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
 json.dump(dict(date=datetime.date.today().isoformat(), build=B, gates=gates,

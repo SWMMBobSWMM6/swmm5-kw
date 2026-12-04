@@ -87,6 +87,10 @@ int kinwave_execute(int j, double* qinflow, double* qoutflow, double tStep)
     // --- no routing for dummy xsection
     if ( Link[j].xsect.type == DUMMY ) return result;
 
+    // --- KW/SF extension, FLAT option: a short adverse conduit passes its
+    //     inflow straight through, as a DUMMY link does
+    if ( kwmod_flatMode(j) == 1 ) { kwmod_noteFlatFlow(j, *qinflow, tStep); return result; }
+
     // --- assign module-level variables
     pXsect = &Link[j].xsect;
     Qfull = Link[j].qFull;
@@ -101,6 +105,23 @@ int kinwave_execute(int j, double* qinflow, double* qoutflow, double tStep)
     // --- normalize inflow
     qin = (*qinflow) / Conduit[k].barrels / Qfull;
 
+    // --- KW/SF extension v1.3: with STRICT_KW or ENVELOPE the conduit accepts
+    //     at most its full flow (ENVELOPE: beta x Smax) and the continuity
+    //     equation is solved with exactly the inflow the upstream node gives up;
+    //     stock 5.2.4 solves with the whole offered inflow and reports only the
+    //     full flow as taken, which makes water at capacity
+    if ( KwFeatures & (KWF_STRICT | KWF_ENVELOPE) )
+    {
+        double qCap = (KwFeatures & KWF_ENVELOPE) ? MAX(1.0, Beta1 * pXsect->sMax) : 1.0;
+        if ( qin > qCap )
+        {
+            // --- the water stock 5.2.4 would make this step (WX of the excess)
+            if ( KwFeatures & KWF_STRICT )
+                kwmod_noteStrict(WX * (qin - qCap) * Qfull * Conduit[k].barrels * tStep);
+            qin = qCap;
+        }
+    }
+
     // --- compute evaporation and infiltration loss rate
     q3 = link_getLossRate(j, KW, qin*Qfull, tStep) / Qfull;
 
@@ -108,8 +129,16 @@ int kinwave_execute(int j, double* qinflow, double* qoutflow, double tStep)
     a1 = Conduit[k].a1 / Afull;
     a2 = Conduit[k].a2 / Afull;
 
+    // --- ENVELOPE: inlet area on the rising limb of S(A), up to its peak
+    if ( KwFeatures & KWF_ENVELOPE )
+    {
+        if ( qin >= Beta1 * pXsect->sMax ) ain = xsect_getAmax(pXsect) / Afull;
+        else ain = xsect_getAofS(pXsect, qin/Beta1) / Afull;
+        if ( ain > 1.0 ) ain = 1.0;
+    }
+
     // --- use full area when inlet flow >= full flow
-    if ( qin >= 1.0 ) ain = 1.0;
+    else if ( qin >= 1.0 ) ain = 1.0;
 
     // --- get normalized inlet area corresponding to inlet flow
     else ain = xsect_getAofS(pXsect, qin/Beta1) / Afull;
@@ -146,11 +175,37 @@ int kinwave_execute(int j, double* qinflow, double* qoutflow, double tStep)
             report_writeErrorMsg(ERR_KINWAVE, Link[j].ID);
             return 1;
         }
-        if ( result <= 0 ) result = 1;
 
         // --- compute normalized outlet flow from outlet area
         qout = Beta1 * xsect_getSofA(pXsect, aout*Afull);
-        if ( qin > 1.0 ) qin = 1.0;
+
+        // --- STRICT_KW: when no outlet area satisfies the finite-difference
+        //     continuity equation, close it another way:
+        //     -2 (outflow would have to exceed what the bounding area carries):
+        //        take the outflow that balances it at that area;
+        //     -3 (even no outflow leaves too much water: the inlet area set from
+        //        the inflow, A(qin), holds more than has arrived, as on the first
+        //        wet step of a flat conduit): keep no outflow and lower the inlet
+        //        area to what the balance allows, never below zero
+        if ( (KwFeatures & KWF_STRICT) && result == -2 )
+        {
+            double qb = -(C1 * aout + C2);
+            if ( qb < 0.0 ) qb = 0.0;
+            kwmod_noteStrict(WX * fabs(qb - qout) * Qfull * Conduit[k].barrels * tStep);
+            qout = qb;
+        }
+        else if ( (KwFeatures & KWF_STRICT) && result == -3 && C2 > 0.0 )
+        {
+            double aNew = ain - C2 * WX / ((1.0 - WT) * dxdt);
+            if ( aNew < 0.0 ) aNew = 0.0;
+            if ( aNew < ain )
+            {
+                kwmod_noteStrict((1.0 - WT) * (ain - aNew) * link_getLength(j) * Afull * Conduit[k].barrels);
+                ain = aNew;
+            }
+        }
+        if ( result <= 0 ) result = 1;
+        if ( !(KwFeatures & KWF_ENVELOPE) && qin > 1.0 ) qin = 1.0;
     }
 
     // --- save new flows and areas
@@ -190,6 +245,11 @@ int solveContinuity(double qin, double ain, double* aout)
     double aLo, aHi, aTmp;             // lower/upper bounds on a
     double fLo, fHi;                   // lower/upper bounds on f
     double tol = EPSIL;                // absolute convergence tol.
+
+    // --- KW/SF extension, STRICT_KW: find the root to 1e-10 of the full area;
+    //     in a long conduit dxdt is large, and an area within 0.001 leaves a
+    //     balance residual of up to dxdt*WT/WX*0.001 of full flow every step
+    if ( KwFeatures & KWF_STRICT ) tol = 1.0e-10;
 
     // --- first determine bounds on 'a' so that f(a) passes through 0.
 
