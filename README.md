@@ -221,7 +221,7 @@ On 4 December 2026 Bob passed on an outside list of five upgrades (written again
 
 **The price of STRICT_KW.** A conduit routed as one cell that may not make water has to fill before it passes any: on a 20,000 ft pipe the outflow reaches half the inflow at 230 minutes, against 145 under stock kinematic wave and 160 under dynamic wave. Stock arrives on time with water it made.
 
-**FLAT in the corpus.** <!-- FLATCORPUS -->
+**FLAT in the corpus.** <!-- FLATCORPUS --> Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).<!-- /FLATCORPUS -->
 
 **What the list had wrong,** with the code as it was, is in [docs/DESIGN.md](docs/DESIGN.md#what-the-suggestion-list-had-wrong): ERROR 141 under kinematic wave is an outfall with an outlet link, not one with several inlets; a zero slope is not refused; the loop quality gap does not exist (quality routing does not use the sorted order; measured continuity 0.139% with flow at 0.131%); finding F3 is not the storage weights (KW_STORAGE leaves it at −11.013%) but a first wet step with no root; and of the 68 corpus models a fork still stops once FLAT clears their adverse conduits, 67 have a pump at the fork (14 of them made by reversal) and one a DUMMY link, which DUMMY then runs.
 

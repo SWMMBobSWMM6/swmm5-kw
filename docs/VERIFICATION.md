@@ -184,7 +184,7 @@ Every v1.3 behaviour is opt-in, so the first promise is that v1.3 with none of i
   `split_pragma.inp` with nothing passed (stock: ERROR 133). 9 of 9. The in-page gate runs all 25
   menu networks plus the 65-outlet case: 26 of 26, 127 runs.
 
-**FLAT in the what-if pass.** <!-- V13WHATIF -->
+**FLAT in the what-if pass.** <!-- V13WHATIF --> Every dynamic-wave corpus model forced to KINWAVE that v1.2 left refused for an adverse conduit, rerun with FLAT (`tools/corpus_gate.py --features 16`, HEAD with loops, 120 s cap). Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). What still stops: ERROR 141 in 20 of the first group (outfalls with an outlet link as drawn, which stock refuses too) and ERROR 133 in 4; in the second, ERROR 133 in 51 and 65 (forks with a pump among the outlets; one, `Hydraulics/EXAM2_WITH_DUMMY_LINK_SW5.inp`, a DUMMY link, which the DUMMY option runs) and ERROR 141 in 5 and 3 (stock refuses every one of these with ERROR 141 too); 3 runs hit the 120 s cap. Records: `results/gate_whatif_v13_141.jsonl`, `_115.jsonl`, `_strict.jsonl`; summary `results/v13_whatif.json` (`tools/v13_whatif_summary.py`).<!-- /V13WHATIF -->
 
 **Checked against the source, not run:** that `qualrout.c` routes quality in link index order
 with last step's link concentrations (`findLinkMassFlow`, `Link[i].oldQual`), so a loop needs no

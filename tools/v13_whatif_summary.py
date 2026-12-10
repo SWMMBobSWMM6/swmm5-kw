@@ -30,5 +30,19 @@ for tag, f, keys in (('141', 'gate_whatif_v13_141.jsonl', ['m111f16']), ('115', 
                       within_1pct=sum(1 for v in ok if abs(v) <= 1), from_1_to_5=sum(1 for v in ok if 1 < abs(v) <= 5), beyond_5=sum(1 for v in ok if abs(v) > 5),
                       largest=sorted(conts, key=lambda x: -abs(x[0]))[:6], examples={c: v[:4] for c, v in ex.items()})
     out[tag] = res
+# STRICT_KW + KW_STORAGE (with FLAT) on the models FLAT ran beyond 1% with reversal off
+S = load('gate_whatif_v13_strict.jsonl')
+if S:
+    base = {r['inp']: num((r.get('m11f16') or {}).get('continuity')) for r in load('gate_whatif_v13_115.jsonl')}
+    pairs = []
+    for r in S:
+        m = r.get('m11f784') or {}
+        if m.get('rc') == 0 and num(m.get('continuity')) is not None and base.get(r['inp']) is not None:
+            pairs.append((base[r['inp']], num(m.get('continuity')), r['inp']))
+    out['strict'] = dict(models=len(S), compared=len(pairs),
+                         within_1pct=sum(1 for a, b, _ in pairs if abs(b) <= 1), from_1_to_5=sum(1 for a, b, _ in pairs if 1 < abs(b) <= 5),
+                         beyond_5=sum(1 for a, b, _ in pairs if abs(b) > 5), better=sum(1 for a, b, _ in pairs if abs(b) < abs(a)),
+                         rc=dict(collections.Counter(str((r.get('m11f784') or {}).get('rc')) for r in S)),
+                         largest=sorted(pairs, key=lambda x: -abs(x[1]))[:6])
 json.dump(out, open(os.path.join(R, 'results', 'v13_whatif.json'), 'w'), indent=1)
 print(json.dumps(out, indent=1)[:4000])

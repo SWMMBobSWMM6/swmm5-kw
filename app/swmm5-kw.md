@@ -41,7 +41,7 @@ Engine (tools in the repository; native builds GCC 13 and musl 1.2.4, wasm Clang
 - v1.3 with no v1.3 option against a v1.2 build: 830 run pairs on 29 networks, 0 differences (`tools/v13_null.py`).
 - v1.3 options in wasm against native musl: 272 of 272 .out files byte-identical, 18 networks (`tools/v13_wasm_check.js`).
 - STRICT_KW + KW_STORAGE: routing continuity 0.000% on 17 of 19 kinematic-wave test networks, largest |error| 0.003%; chain 37.5 cfs -10.181% -> 0.000%; flat channel -11.013% -> 0.000% (`tools/v13_features.py`, `results/v13_features.json`).
-- FLAT on the corpus what-if pass: {FLATCORPUS}
+- FLAT on the corpus what-if pass: Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). (`results/v13_whatif.json`).
 - Earlier: 3,759 corpus models against stock 5.2.4, 3,737 identical, 0 different (v1.1, `results/summary.json`).
 
 Page: `tools/app_check.js`, `tests/app/review2.test.js`, `tools/v13_app_check.js` (9 checks), in-page gate: 26 networks, 127 runs, all pass.
