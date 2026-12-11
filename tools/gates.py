@@ -113,6 +113,18 @@ for w in ('swmm524kw.wasm', 'swmm524.wasm'):
 p = sh(['bash', os.path.join(TOOLS, 'check_patch.sh')])
 gates.append(['Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/', p.stdout.strip().splitlines()[-1] if p.stdout.strip() else 'not run', p.returncode == 0])
 
+# 7. v1.2.1: AREA must not strand water when every open outlet left has zero flow area
+#    (an overflow pipe closed by a control rule, then opened: its area is zero, the small pipe is full)
+ra = os.path.join(R, 'tests', 'fix121', 'area_reopened.inp'); res = {}
+for s in ('1', '2', '3'):
+    p = sh([os.path.join(B, 'kwswmm-musl'), ra, os.path.join(TD, 'q.rpt'), os.path.join(TD, 'q.out')], env={'KWSPLIT': s, 'KWLOOP': '1'})
+    r = open(os.path.join(TD, 'q.rpt'), encoding='latin-1').read()
+    m = re.search(r'Flow Routing Continuity.*?Flooding Loss \.+\s+(\S+)', r, re.S)
+    res[s] = (float(m.group(1)) if m else None, float(re.search(r'maxImb=(\S+)', p.stdout).group(1)))
+ok = res['1'][0] == res['2'][0] == res['3'][0] and max(v[1] for v in res.values()) < 1e-9
+gates.append(['v1.2.1: AREA with an outlet of zero flow area left open (overflow pipe reopened by a control rule; v1.2 strands 14.8 cfs and floods 3.718 ac-ft)',
+              f'flooding HEAD {res["1"][0]}, CAPACITY {res["2"][0]}, AREA {res["3"][0]} ac-ft (the 40 closed minutes); largest allocation gap {max(v[1] for v in res.values()):.2g} cfs', ok])
+
 for g in gates: print(('PASS ' if g[2] else 'FAIL ') + g[0] + ': ' + g[1])
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
 json.dump(dict(date=datetime.date.today().isoformat(), build=B, gates=gates,

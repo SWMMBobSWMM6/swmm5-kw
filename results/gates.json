@@ -1,6 +1,6 @@
 {
- "date": "2026-12-04",
- "build": "/home/claude/swmm5-kw/build/kw",
+ "date": "2026-12-10",
+ "build": "/home/claude/swmm5-kw-v121/build/kw",
  "gates": [
   [
    "Null effect: networks with nothing to split or loop, modes 0/0, 1/1, 2/1, 3/1 against stock",
@@ -61,18 +61,23 @@
    "Patch: patch/swmm524-kw.patch on pristine EPA v5.2.4 reproduces src/",
    "src/ = pristine v5.2.4 + patch, byte for byte (9 files)",
    true
+  ],
+  [
+   "v1.2.1: AREA with an outlet of zero flow area left open (overflow pipe reopened by a control rule; v1.2 strands 14.8 cfs and floods 3.718 ac-ft)",
+   "flooding HEAD 0.402, CAPACITY 0.402, AREA 0.402 ac-ft (the 40 closed minutes); largest allocation gap 3.6e-15 cfs",
+   true
   ]
  ],
  "engines": [
   [
    "kwswmm",
    545912,
-   "c78a783cfafe93c594ca39e94d01421dc6ff1f40deb250cea93e2c916285fec6"
+   "7efcac0a6f5be38559549b8bf911c8bcbbfbcd140d7be334aa6d0d9795e42ec1"
   ],
   [
    "kwswmm-musl",
    539120,
-   "7a28df60264cae457ed1c23012bffb8d834573e5d6578df51ef5159fbf5496b7"
+   "162f503acc3356972ccf28ba539d610f39d6824566767283fd5ecb73184acd61"
   ],
   [
    "stockseq",
@@ -91,8 +96,8 @@
   ],
   [
    "swmm524kw.wasm",
-   857943,
-   "da1db78ee5a0d863df4182feb9b1ad1310c4b5e7be31965dd870be8a46cb937f"
+   857982,
+   "6cebfe846fb60c32ba4129fb03c3709dfd5b4f70471b86773c574118a9efbcb9"
   ]
  ]
 }
