@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.3, wasm32-wasi **reactor**, 878,102 bytes, sha256 `58ce1e310732316c6bdc4a9f3d19cafa971f638bccfad25be080b37a37b203bb` (v1.2 was 857,943 bytes, `da1db78e…`; v1.1 853,429 bytes, `8d57faa0…`; v1 853,130 bytes, `e62aa569…`; with no v1.3 option set it writes v1.2's bytes, so apps embedding v1.2 can take this file unchanged) |
+| `wasm/swmm524kw.wasm` | EPA SWMM 5.2.4 + extension v1.3, wasm32-wasi **reactor**, 878,141 bytes, sha256 `24252951470fd00d963e8ebf3723007c32c0d86c549861b0c15f213c1795ac9d` (with the v1.2.1 fix; v1.2.1 alone, branch `v1.2.1`, `6cebfe84…`; v1.2 was 857,943 bytes, `da1db78e…`; v1.1 853,429 bytes, `8d57faa0…`; v1 853,130 bytes, `e62aa569…`; with no v1.3 option set it writes v1.2's bytes except where the v1.2.1 fix applies, so apps embedding v1.2 can take this file unchanged) |
 | `wasm/swmm524.wasm` | stock EPA SWMM 5.2.4, same toolchain and flags, 840,503 bytes, sha256 `9714657c0306f5673e287dbd1f71f371f8f3285fa8ad5542f0285db33f7f455f` |
 | `wasm/wasi-shim.iife.js` | @bjorn3/browser_wasi_shim 0.4.2 bundled to a 22 KB IIFE; sets `globalThis.WasiShim` |
 | `wasm/kwengine.js` | `new KWEngine(module).run(inpText, {split, loop, reverse, features, flat, totalDays}, onProgress, shouldStop)` → `{rc, stopped, rpt, out, stats, statsEx, ms}`; runs either wasm (`reverse` needs v1.2, `features` and `flat` v1.3). A setting left undefined is not passed, so the file's `;;KW_OPTIONS` line can set it; `features` is a number or an array of names (`KWEngine.FEATURES`) |

@@ -8,7 +8,7 @@ Stock SWMM routes KINWAVE and STEADY in one upstream-to-downstream pass, so it n
 |---|---|
 | Base | EPA SWMM 5.2.4, [USEPA/Stormwater-Management-Model](https://github.com/USEPA/Stormwater-Management-Model/tree/v5.2.4) tag `v5.2.4` (commit 7952ca8), imported unchanged as this repository's first commit, `4cbd1eb` |
 | Change | the second commit, `5c6c060`: one new file (`src/solver/kwmod.c`) and edits to six, 622 lines added (587 not blank), 4 removed. `git diff 4cbd1eb 5c6c060` is the whole extension; [`patch/swmm524-kw.patch`](patch/swmm524-kw.patch) is the same change as a file |
-| Version | **v1.3** (4 December 2026): eleven opt-in options and the `;;KW_OPTIONS` line; see [What changed in v1.3](#what-changed-in-v13). With no v1.3 option set it writes v1.2's bytes (830 run pairs on 29 networks). v1.2 (the same day): weirs, orifices and outlets may leave a junction, and adverse conduits can be reversed on request ([What changed in v1.2](#what-changed-in-v12)). v1.1 (31 October 2026) fixed two allocation defects in v1 ([Defects fixed in v1.1](#defects-fixed-in-v11)). [`patch/kw-v1-to-v1.1.patch`](patch/kw-v1-to-v1.1.patch), [`patch/kw-v1.1-to-v1.2.patch`](patch/kw-v1.1-to-v1.2.patch) and [`patch/kw-v1.2-to-v1.3.patch`](patch/kw-v1.2-to-v1.3.patch) are those changes alone; `patch/swmm524-kw.patch` is v1.3 against pristine 5.2.4 (11 files, 1,727 lines added, 12 removed). |
+| Version | **v1.3** (4 December 2026): eleven opt-in options and the `;;KW_OPTIONS` line; see [What changed in v1.3](#what-changed-in-v13). With no v1.3 option set it writes v1.2's bytes on 828 of 830 run pairs on 29 networks; the other two are the same run, OWA user2 under STEADY with AREA, loops and reversal, where the v1.2.1 AREA fix applies (v1.2 left up to 796 cfs at a junction). v1.2 (the same day): weirs, orifices and outlets may leave a junction, and adverse conduits can be reversed on request ([What changed in v1.2](#what-changed-in-v12)). v1.1 (31 October 2026) fixed two allocation defects in v1 ([Defects fixed in v1.1](#defects-fixed-in-v11)). [`patch/kw-v1-to-v1.1.patch`](patch/kw-v1-to-v1.1.patch), [`patch/kw-v1.1-to-v1.2.patch`](patch/kw-v1.1-to-v1.2.patch) and [`patch/kw-v1.2-to-v1.3.patch`](patch/kw-v1.2-to-v1.3.patch) are those changes alone ([`patch/kw-v1.2-to-v1.2.1.patch`](patch/kw-v1.2-to-v1.2.1.patch) is the AREA fix by itself); `patch/swmm524-kw.patch` is v1.3 against pristine 5.2.4 (11 files, 1,727 lines added, 12 removed). |
 | API | `swmm_setKwOptions(split, loop)`, from v1.2 `swmm_setKwReverse(reverse)`, from v1.3 `swmm_setKwFeatures(bits)` and `swmm_setKwFlat(length, slope)`, before `swmm_open` (or before `swmm_start`, as in v1.2); `swmm_getKwStats(double v[10])` and, from v1.3, `swmm_getKwStatsEx(double* v, int n)` after `swmm_end`. The command-line driver reads `KWSPLIT`, `KWLOOP`, `KWREVERSE`, `KWFEATURES` and `KWFLAT`. A file may say the same in a `;;KW_OPTIONS` comment line in `[OPTIONS]`; what the caller sets wins |
 | Gates | see [Results](#results) |
 | WebAssembly | [`wasm/swmm524kw.wasm`](wasm/) (the extension) and `wasm/swmm524.wasm` (stock), wasm32-wasi reactors, rebuilt byte for byte by `tools/build.sh`; [`wasm/kwengine.js`](wasm/kwengine.js) runs either in a browser or Node |
@@ -45,7 +45,7 @@ Kinematic wave cannot run a pipe backwards, cannot surcharge it, and has no back
 <!-- RESULTS -->
 Written by `tools/update_readme.py` from `results/`; the app's Verify tab and the Doc essay read the same files.
 
-**Shipped test networks** (`python3 tools/gates.py build/kw`, 2026-12-04):
+**Shipped test networks** (`python3 tools/gates.py build/kw`, 2026-12-10):
 
 | Gate | Result | |
 |---|---|---|
@@ -64,7 +64,8 @@ Written by `tools/update_readme.py` from `results/`; the app's Verify tab and th
 | v1.3: every option off (KWFEATURES=0 given) against no v1.3 setting at all | 46 run pairs, 0 .out differences | pass |
 | v1.3: a ;;KW_OPTIONS SPLIT=HEAD LOOP=ON line in [OPTIONS] | file alone runs (same .out as KWSPLIT=1 KWLOOP=1); KWSPLIT=0 from the caller wins (ERROR 133); stock EPA reads it as a comment (same .out and errors as without it) | pass |
 | v1.3: LOOP_SCOPE on four loop networks | 4 of 4 .out files byte-identical to full sweeps | pass |
-| v1.3: STRICT_KW + KW_STORAGE, routing continuity on every kinematic-wave test network (stock 5.2.4 reaches -10.18%) | 19 networks, largest \|error\| 0.003% | pass |
+| v1.3: STRICT_KW + KW_STORAGE, routing continuity on every kinematic-wave test network (stock 5.2.4 reaches -10.18%) | 20 networks, largest \|error\| 0.003% | pass |
+| v1.2.1 fix: AREA with an outlet of zero flow area left open (overflow pipe reopened by a control rule; v1.2 strands 14.8 cfs and floods 3.718 ac-ft) | flooding HEAD 0.402, CAPACITY 0.402, AREA 0.402 ac-ft (the 40 closed minutes); largest allocation gap 3.6e-15 cfs | pass |
 | v1.3: options in WebAssembly against native musl (seven networks, every option at least once) | 7 of 7 .out files byte-identical | pass |
 
 **Corpus** ([SWMMBobSWMM6/1729-SWMM5-Models-2030](https://github.com/SWMMBobSWMM6/1729-SWMM5-Models-2030) at 9ee63bd, the 3,759-model set swmm5-rust was gated on; `tools/corpus_gate.py`, 8,747 engine runs):
@@ -223,6 +224,8 @@ On 4 December 2026 Bob passed on an outside list of five upgrades (written again
 
 **FLAT in the corpus.** <!-- FLATCORPUS --> Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).<!-- /FLATCORPUS -->
 
+**The v1.2.1 fix (11 December 2026).** Bob sent a patch from another session for a defect in v1.2's AREA rule: once every open outlet left had no flow area from the last step, the water-filling loop stopped (`if ( wSum <= 0.0 ) break;`) and left the rest of the inflow at the junction. An overflow pipe closed by a control rule and then opened (`tests/v13/area_reopened.inp`) shows it: v1.2 strands 14.8 cfs and floods 3.718 ac-ft; with the fix, AREA floods 0.402 ac-ft, as HEAD and CAPACITY do. It also fires on a shipped network: OWA user2 under STEADY with AREA, loops and reversal, where v1.2 left up to 796 cfs at a junction and flooded 34.25 ac-ft; with the fix, 16.19. It is in v1.3, and on its own as v1.2.1 on branch `v1.2.1` (wasm `6cebfe84…`, every v1.2 gate plus the new one passing). Code and details: [docs/DESIGN.md](docs/DESIGN.md#the-v121-fix-folded-into-v13-11-december-2026).
+
 **What the list had wrong,** with the code as it was, is in [docs/DESIGN.md](docs/DESIGN.md#what-the-suggestion-list-had-wrong): ERROR 141 under kinematic wave is an outfall with an outlet link, not one with several inlets; a zero slope is not refused; the loop quality gap does not exist (quality routing does not use the sorted order; measured continuity 0.139% with flow at 0.131%); finding F3 is not the storage weights (KW_STORAGE leaves it at −11.013%) but a first wet step with no root; and of the 68 corpus models a fork still stops once FLAT clears their adverse conduits, 67 have a pump at the fork (14 of them made by reversal) and one a DUMMY link, which DUMMY then runs.
 
 ## Building
@@ -230,10 +233,10 @@ On 4 December 2026 Bob passed on an outside list of five upgrades (written again
 ```sh
 tools/build.sh build/kw                       # kwswmm, stockseq, musl twins, both wasm (see the script for the toolchain)
 KWSPLIT=1 KWLOOP=1 build/kw/kwswmm model.inp model.rpt model.out
-python3 tools/gates.py build/kw               # every gate on models/ and tests/, writes results/gates.json (17, five of them v1.3)
-python3 tools/v13_null.py build/v12 build/kw  # v1.3 with no v1.3 option against a v1.2 build, 830 run pairs (build v1.2 from git first)
+python3 tools/gates.py build/kw               # every gate on models/ and tests/, writes results/gates.json (18: five for v1.3, one for the v1.2.1 fix)
+python3 tools/v13_null.py build/v12 build/kw  # v1.3 with no v1.3 option against a v1.2 build, 830 run pairs, 2 differ by the AREA fix (build v1.2 from git first)
 python3 tools/v13_features.py build/kw        # what each v1.3 option does, writes results/v13_features.json
-node tools/v13_wasm_check.js build/kw         # the v1.3 options in wasm against native musl, 272 runs
+node tools/v13_wasm_check.js build/kw         # the v1.3 options in wasm against native musl, 287 runs
 python3 tools/owa_user_check.py build/kw      # OWA user1 to user5 against stock 5.2.4, writes results/owa_user.json
 python3 tools/corpus_gate.py build/kw /path/to/1729-SWMM5-Models-2030 results/gate_kwsf.jsonl \
         --list results/corpus_set.txt --routing KINWAVE,STEADY,STEADYFLOW --modes 00,11,21,31

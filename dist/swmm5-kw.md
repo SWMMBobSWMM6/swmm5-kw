@@ -7,7 +7,7 @@ author: Robert Dickinson
 links: {netlify: not deployed, artifact: "https://claude.ai/artifact/QaFtX92xbzLnarHpToK5UC", repo: "https://github.com/SWMMBobSWMM6/swmm5-kw"}
 engines:
   - {name: EPA SWMM, version: 5.2.4, source: "USEPA tag v5.2.4, commit 7952ca8 (repo commit 4cbd1eb)", build: "wasm32-wasi reactor, wasm/swmm524.wasm, sha256 9714657c0306f5673e287dbd1f71f371f8f3285fa8ad5542f0285db33f7f455f", license: public domain}
-  - {name: swmm5-kw, version: "engine v1.3 (EPA 5.2.4 + KW/SF extension)", source: "github.com/SWMMBobSWMM6/swmm5-kw, patch/swmm524-kw.patch", build: "wasm32-wasi reactor, wasm/swmm524kw.wasm, 878,102 bytes, sha256 58ce1e310732316c6bdc4a9f3d19cafa971f638bccfad25be080b37a37b203bb", license: "public domain base; extension in Bob's repository"}
+  - {name: swmm5-kw, version: "engine v1.3 (EPA 5.2.4 + KW/SF extension)", source: "github.com/SWMMBobSWMM6/swmm5-kw, patch/swmm524-kw.patch", build: "wasm32-wasi reactor, wasm/swmm524kw.wasm, 878,141 bytes, sha256 24252951470fd00d963e8ebf3723007c32c0d86c549861b0c15f213c1795ac9d", license: "public domain base; extension in Bob's repository"}
 units: US customary (cfs, ft, ac-ft) as the model's FLOW_UNITS give them
 ai_use: "Built with Claude (Anthropic) under Robert Dickinson's direction; this summary was written by Claude from the v1.3 build and its test runs. See AI use."
 ---
@@ -30,21 +30,21 @@ Runs any SWMM5 .inp three ways in the browser: stock EPA 5.2.4, swmm5-kw (the sa
 
 ## Inputs and outputs
 
-- Reads: a SWMM5 .inp (dropped, picked, or one of 25 test networks in the menu). The routing can be forced to KINWAVE or STEADY; the page writes nothing else into the file.
+- Reads: a SWMM5 .inp (dropped, picked, or one of 26 test networks in the menu). The routing can be forced to KINWAVE or STEADY; the page writes nothing else into the file.
 - Writes: each run's .inp, .rpt and .out for saving (Results tab); a CSV of link peaks; a GIF of the page; the Doc essay as .docx.
 
 ## Checks
 
 Engine (tools in the repository; native builds GCC 13 and musl 1.2.4, wasm Clang 18 + wasi-libc):
 
-- 17 gates on the shipped networks, all pass (`tools/gates.py`, `results/gates.json`), five of them for v1.3.
-- v1.3 with no v1.3 option against a v1.2 build: 830 run pairs on 29 networks, 0 differences (`tools/v13_null.py`).
-- v1.3 options in wasm against native musl: 272 of 272 .out files byte-identical, 18 networks (`tools/v13_wasm_check.js`).
-- STRICT_KW + KW_STORAGE: routing continuity 0.000% on 17 of 19 kinematic-wave test networks, largest |error| 0.003%; chain 37.5 cfs -10.181% -> 0.000%; flat channel -11.013% -> 0.000% (`tools/v13_features.py`, `results/v13_features.json`).
+- 18 gates on the shipped networks, all pass (`tools/gates.py`, `results/gates.json`), five of them for v1.3 and one for the v1.2.1 fix (AREA with a reopened outlet: flooding 3.718 -> 0.402 ac-ft, as HEAD).
+- v1.3 with no v1.3 option against a v1.2 build: 830 run pairs on 29 networks, 828 identical; the 2 others are OWA user2 under STEADY with AREA, where the v1.2.1 AREA fix applies (v1.2 left up to 796 cfs at a junction; flooding 34.25 -> 16.19 ac-ft) (`tools/v13_null.py`).
+- v1.3 options in wasm against native musl: 287 of 287 .out files byte-identical, 19 networks (`tools/v13_wasm_check.js`).
+- STRICT_KW + KW_STORAGE: routing continuity 0.000% on 18 of 20 kinematic-wave test networks, largest |error| 0.003%; chain 37.5 cfs -10.181% -> 0.000%; flat channel -11.013% -> 0.000% (`tools/v13_features.py`, `results/v13_features.json`).
 - FLAT on the corpus what-if pass: Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). (`results/v13_whatif.json`).
 - Earlier: 3,759 corpus models against stock 5.2.4, 3,737 identical, 0 different (v1.1, `results/summary.json`).
 
-Page: `tools/app_check.js`, `tests/app/review2.test.js`, `tools/v13_app_check.js` (9 checks), in-page gate: 26 networks, 127 runs, all pass.
+Page: `tools/app_check.js`, `tests/app/review2.test.js`, `tools/v13_app_check.js` (9 checks), in-page gate: 27 networks, 132 runs, all pass.
 
 ## What this does not show
 
@@ -65,11 +65,12 @@ EPA SWMM 5.2.4 (U.S. EPA, Lewis Rossman; public domain). swmm5-kw extension (Bob
 
 ## AI use
 
-The engine extension, this page, its tests and the Doc essay were made with Claude, Anthropic's AI model, under the direction of Robert (Bob) Dickinson. v1.3 (4 December 2026, Claude Opus 5.5): at Bob's request to make an outside list of upgrades, with his three choices (all opt-in, a screening mode for adverse conduits, a comment line rather than a keyword), Claude wrote the options, the tests and this summary, found the causes of stock findings F1 and F3, and checked the list against the 5.2.4 source. The checks are mechanical. No person has reviewed the v1.3 changes.
+The engine extension, this page, its tests and the Doc essay were made with Claude, Anthropic's AI model, under the direction of Robert (Bob) Dickinson. v1.3 (4 December 2026, Claude Opus 5.5): at Bob's request to make an outside list of upgrades, with his three choices (all opt-in, a screening mode for adverse conduits, a comment line rather than a keyword), Claude wrote the options, the tests and this summary, found the causes of stock findings F1 and F3, and checked the list against the 5.2.4 source. On 11 December 2026 Claude applied Bob's AREA patch (from another session) to v1.3 and, as v1.2.1, to v1.2, rebuilt both wasm engines and gated them. The checks are mechanical. No person has reviewed the v1.3 changes.
 
 ## Changes
 
-- 1.3.0 (2026-12-04): engine v1.3 (eleven opt-in options, `;;KW_OPTIONS` line); options box and "Let the file decide" on the Run tab; eight v1.3 networks in the menu; v1.3 report lines on the swmm5-kw card; engine errors read only at a line's start; Doc essay section on v1.3; this file.
+- 1.3.0 (2026-12-11): the v1.2.1 fix folded in (AREA no longer strands water when the open outlets left have no flow area; Bob's patch); wasm rebuilt.
+- 1.3.0 (2026-12-04): engine v1.3 (eleven opt-in options, `;;KW_OPTIONS` line); options box and "Let the file decide" on the Run tab; nine v1.3 networks in the menu; v1.3 report lines on the swmm5-kw card; engine errors read only at a line's start; Doc essay section on v1.3; this file.
 - 1.2 (2026-12-04): engine v1.2 (weirs, orifices, outlets; reversal); Results tab.
 - 1.1 (2026-10-31): two allocation defects fixed; five ways the page could misreport a run fixed.
 - 1.0 (2026-10-29): first release.

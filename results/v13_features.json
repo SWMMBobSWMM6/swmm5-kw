@@ -1363,6 +1363,16 @@
    "STRICT_KW+KW_STORAGE": 0.0
   },
   {
+   "net": "tests/v13/area_reopened.inp",
+   "off": -0.078,
+   "STRICT_KW": 0.0,
+   "strictN": 60.0,
+   "strictMaxStep_ft3": 324.6,
+   "KW_STORAGE": -0.078,
+   "KW_STORAGE_out_identical": false,
+   "STRICT_KW+KW_STORAGE": 0.0
+  },
+  {
    "net": "tests/v13/dummy_split.inp",
    "off": 0.064,
    "STRICT_KW": 0.0,
@@ -1532,8 +1542,8 @@
     "cut": null
    },
    "loop_scope_identical": true,
-   "ms_default": 39.5,
-   "ms_scope": 39.5,
+   "ms_default": 39.3,
+   "ms_scope": 39.4,
    "WEIGHTED_CUTS": {
     "cont": -2.245,
     "meanSweeps": 2.312,
@@ -1589,8 +1599,8 @@
     "cut": null
    },
    "loop_scope_identical": true,
-   "ms_default": 37.2,
-   "ms_scope": 37.1,
+   "ms_default": 36.9,
+   "ms_scope": 37.0,
    "WEIGHTED_CUTS": {
     "cont": 0.131,
     "meanSweeps": 1.553,
@@ -1647,7 +1657,7 @@
    },
    "loop_scope_identical": true,
    "ms_default": 38.3,
-   "ms_scope": 38.8,
+   "ms_scope": 38.2,
    "WEIGHTED_CUTS": {
     "cont": 0.131,
     "meanSweeps": 1.553,
@@ -1704,7 +1714,7 @@
    },
    "loop_scope_identical": true,
    "ms_default": 38.9,
-   "ms_scope": 39.1,
+   "ms_scope": 39.0,
    "WEIGHTED_CUTS": {
     "cont": 0.131,
     "meanSweeps": 1.553,
@@ -1764,8 +1774,8 @@
     "cut": null
    },
    "loop_scope_identical": true,
-   "ms_default": 750.0,
-   "ms_scope": 693.6,
+   "ms_default": 704.6,
+   "ms_scope": 687.4,
    "WEIGHTED_CUTS": {
     "cont": 0.286,
     "meanSweeps": 2.316,
@@ -1821,8 +1831,8 @@
     "cut": null
    },
    "loop_scope_identical": true,
-   "ms_default": 1545.1,
-   "ms_scope": 1464.0,
+   "ms_default": 1518.7,
+   "ms_scope": 1395.5,
    "WEIGHTED_CUTS": {
     "cont": -0.51,
     "meanSweeps": 1.104,
@@ -1907,5 +1917,5 @@
    "quality": 0.002
   }
  },
- "engine_runs": 627
+ "engine_runs": 631
 }

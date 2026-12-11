@@ -4,6 +4,7 @@
   "tests/v13/adverse_outfall.inp",
   "tests/v13/adverse_short.inp",
   "tests/v13/area_gate.inp",
+  "tests/v13/area_reopened.inp",
   "tests/v13/dummy_split.inp",
   "tests/v13/inlet_steep.inp",
   "tests/v13/loop_quality.inp",
@@ -20,7 +21,7 @@
   "models/diamond.inp",
   "models/braid.inp"
  ],
- "runs": 272,
- "identical": 272,
+ "runs": 287,
+ "identical": 287,
  "differences": []
 }

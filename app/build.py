@@ -36,17 +36,18 @@ MODEL_INFO = {
     'adverse_short.inp': ('8 ft uphill connector (v1.3)', 'An 8 ft connector rises 0.2 ft mid-chain. Reversed, it strands every drop at J2 (outfall peak 0). Tick FLAT: it passes its inflow straight through.'),
     'loopactive_renamed.inp': ('relief loop renamed (v1.3)', 'loopactive.inp with J1 renamed K1, which moves the stock loop cut to the main pipe. Tick WEIGHTED_CUTS: the cut returns to the relief pipe and the flows match loopactive.inp exactly.'),
     'loop_quality.inp': ('loop with TSS (v1.3)', 'loopactive.inp with 100 mg/L TSS in the inflow: quality routing continuity 0.139%, as close as flow routing (0.131%).'),
+    'area_reopened.inp': ('AREA, outlet reopened (v1.2.1 fix)', 'A control rule closes the 3 ft overflow pipe for 40 minutes, then opens it. Under AREA, v1.2 never gave it water again and flooded 3.718 ac-ft; with the fix AREA floods 0.402 ac-ft, as HEAD does.'),
     'split_pragma.inp': ('split with ;;KW_OPTIONS (v1.3)', 'split.inp with the comment line ;;KW_OPTIONS SPLIT=HEAD LOOP=ON. Tick "Let the file decide": swmm5-kw runs it with no settings passed; stock EPA reads the line as a comment and stops with ERROR 133.'),
 }
 SUBDIR = {n: 'tests/regulators' for n in ('weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp')}
 SUBDIR.update({n: 'tests/v13' for n in ('inlet_steep.inp', 'area_gate.inp', 'dummy_split.inp', 'adverse_outfall.inp', 'adverse_short.inp',
-                                         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp')})
+                                         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp', 'area_reopened.inp')})
 GATE_FEAT = {'dummy_split.inp': 8, 'adverse_outfall.inp': 16}   # v1.3 options a network needs to run at all (the in-page gate)
 ORDER = ['split.inp', 'diamond.inp', 'braid.inp', 'loopactive.inp', 'loop.inp', 'chain30.inp', 'chain34.inp', 'chain40.inp', 'storage.inp',
          'split_dynwave.inp', 'diamond_dynwave.inp', 'braid_dynwave.inp', 'loopactive_dynwave.inp',
          'weir_overflow.inp', 'weirs_compound.inp', 'outlet_rating.inp', 'adverse_backwards.inp',
          'inlet_steep.inp', 'area_gate.inp', 'dummy_split.inp', 'adverse_outfall.inp', 'adverse_short.inp',
-         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp']
+         'loopactive_renamed.inp', 'loop_quality.inp', 'split_pragma.inp', 'area_reopened.inp']
 
 
 def main():

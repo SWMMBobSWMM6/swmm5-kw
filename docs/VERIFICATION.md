@@ -161,28 +161,37 @@ Every v1.3 behaviour is opt-in, so the first promise is that v1.3 with none of i
   `074276c`): the 29 networks in `models/`, `tests/fanout/`, `tests/regulators/`,
   `tests/findings/` and `tests/owa_user/`, each under KINWAVE and STEADY (dynamic-wave decks also as
   written), in seven settings of split, loop and reversal, each run once with no v1.3 setting and
-  once with `KWFEATURES=0` given: 830 run pairs, 0 differences in the `.out` bytes or the `.rpt`
-  (clock lines and the one line naming the extension's version aside). From v1.3 that line reads
-  v1.3 whenever the block appears.
-- **Five gates in `tools/gates.py`** (17 in all, every one passing): `KWFEATURES=0` given
+  once with `KWFEATURES=0` given: 830 run pairs. Before the v1.2.1 fix was folded in, 0 differed in
+  the `.out` bytes or the `.rpt` (clock lines and the one line naming the extension's version
+  aside). With it, 2 differ, both the same run: OWA `user2.inp` under STEADY with AREA, loops and
+  reversal, where v1.2 left up to 796 cfs unallocated at a junction (`swmm_getKwStats` max
+  imbalance 796) and flooded 34.253 ac-ft, and the fixed engine leaves 2.3e-13 cfs and floods
+  16.187 ac-ft. From v1.3 the version line reads v1.3 whenever the block appears.
+- **Five gates in `tools/gates.py`** (18 in all with the v1.2.1 gate below, every one passing): `KWFEATURES=0` given
   changes nothing (46 run pairs); the `;;KW_OPTIONS` file runs alone with the same `.out` as
   `KWSPLIT=1 KWLOOP=1`, `KWSPLIT=0` from the caller wins (ERROR 133), and stock EPA reads the line
   as a comment (same `.out` and errors as the file without it); LOOP_SCOPE gives full sweeps' bytes
-  on four loop networks; STRICT_KW with KW_STORAGE keeps routing continuity within 0.003% on all 19
+  on four loop networks; STRICT_KW with KW_STORAGE keeps routing continuity within 0.003% on all 20
   kinematic-wave test networks; and seven option runs in WebAssembly match native musl byte for
   byte, every option used at least once.
+- **The v1.2.1 fix** (gate in `tools/gates.py`, `tests/v13/area_reopened.inp`): an overflow pipe
+  closed by a control rule for 40 minutes and then opened; HEAD, CAPACITY and AREA all flood
+  0.402 ac-ft (the closed minutes) with an allocation gap of 3.6e-15 cfs, where v1.2's AREA left
+  14.8 cfs behind and flooded 3.718 ac-ft. Branch `v1.2.1` (v1.2 plus only this fix) passes all
+  twelve v1.2 gates and this one; its wasm (`6cebfe84…`) rebuilds byte for byte.
 - **WebAssembly** (`tools/v13_wasm_check.js`): each of the eleven options on its own, STRICT_KW
   with KW_STORAGE, AREA with AREA_GATE, all eleven together, and FLAT with non-default limits, on
-  the 10 networks in `tests/v13/` and 8 in `models/`, plus the `;;KW_OPTIONS` files with nothing
-  passed: 272 of 272 `.out` files byte-identical to the native musl build. `tools/build.sh` run
-  twice into two directories gives the same `swmm524kw.wasm` (`58ce1e31…`).
-- **What each option does** (`tools/v13_features.py`, `results/v13_features.json`, 627 engine runs):
+  the 11 networks in `tests/v13/` and 8 in `models/`, plus the `;;KW_OPTIONS` files with nothing
+  passed: 287 of 287 `.out` files byte-identical to the native musl build (272 of 272 before the
+  AREA fix and its network were added). `tools/build.sh` run
+  twice into two directories gives the same `swmm524kw.wasm` (`24252951…`, with the AREA fix).
+- **What each option does** (`tools/v13_features.py`, `results/v13_features.json`, 631 engine runs):
   the measurements in [DESIGN.md](DESIGN.md) ("The other options, measured") and
   [FINDINGS.md](FINDINGS.md) ("What causes F1 and F3").
 - **The app** (`tools/v13_app_check.js`, Chromium): an option ticked reaches the engine and the
   page names it; a ticked option marks an earlier result out of date; "Let the file decide" runs
-  `split_pragma.inp` with nothing passed (stock: ERROR 133). 9 of 9. The in-page gate runs all 25
-  menu networks plus the 65-outlet case: 26 of 26, 127 runs.
+  `split_pragma.inp` with nothing passed (stock: ERROR 133). 9 of 9. The in-page gate runs all 26
+  menu networks plus the 65-outlet case: 27 of 27, 132 runs.
 
 **FLAT in the what-if pass.** <!-- V13WHATIF --> Every dynamic-wave corpus model forced to KINWAVE that v1.2 left refused for an adverse conduit, rerun with FLAT (`tools/corpus_gate.py --features 16`, HEAD with loops, 120 s cap). Of the 230 models v1.2's reversal sent to ERROR 141, FLAT runs 205 to the end; of the 1,054 that stop on an adverse conduit (ERROR 115), FLAT runs 996 with reversal off and 984 with it on. With reversal off, 662 keep routing continuity within 1%, 141 between 1% and 5%, 192 beyond. Rerun with STRICT_KW and KW_STORAGE as well, 180 of the 332 beyond 1% come within it (117 stay beyond 5%). What still stops: ERROR 141 in 20 of the first group (outfalls with an outlet link as drawn, which stock refuses too) and ERROR 133 in 4; in the second, ERROR 133 in 51 and 65 (forks with a pump among the outlets; one, `Hydraulics/EXAM2_WITH_DUMMY_LINK_SW5.inp`, a DUMMY link, which the DUMMY option runs) and ERROR 141 in 5 and 3 (stock refuses every one of these with ERROR 141 too); 3 runs hit the 120 s cap. Records: `results/gate_whatif_v13_141.jsonl`, `_115.jsonl`, `_strict.jsonl`; summary `results/v13_whatif.json` (`tools/v13_whatif_summary.py`).<!-- /V13WHATIF -->
 

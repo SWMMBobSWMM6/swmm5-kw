@@ -151,6 +151,18 @@ for f in sorted(glob.glob(os.path.join(M, '*.inp'))) + sorted(glob.glob(os.path.
     worst = max(worst, abs(r[2]) if r[2] is not None else 99)
 gates.append(['v1.3: STRICT_KW + KW_STORAGE, routing continuity on every kinematic-wave test network (stock 5.2.4 reaches -10.18%)',
               f'{nn} networks, largest |error| {worst:.3f}%', worst <= 0.02])
+# 7d2. the v1.2.1 fix: AREA must not strand water when every open outlet left has zero flow area
+#      (an overflow pipe closed by a control rule, then opened: its area is zero, the small pipe is full)
+ra = os.path.join(V13, 'area_reopened.inp')
+h = kwrun(ra, {'KWSPLIT': '1', 'KWLOOP': '1'}); a3 = kwrun(ra, {'KWSPLIT': '3', 'KWLOOP': '1'}); c2 = kwrun(ra, {'KWSPLIT': '2', 'KWLOOP': '1'})
+def flood(r):
+    m = re.search(r'Flow Routing Continuity.*?Flooding Loss \.+\s+(\S+)', r[0], re.S); return float(m.group(1)) if m else None
+p = sh([os.path.join(B, 'kwswmm-musl'), ra, os.path.join(TD, 'q.rpt'), os.path.join(TD, 'q.out')], env={'KWSPLIT': '3', 'KWLOOP': '1'})
+gap = float(re.search(r'maxImb=(\S+)', p.stdout).group(1))
+ok = flood(a3) == flood(h) == flood(c2) and gap < 1e-9
+gates.append(['v1.2.1 fix: AREA with an outlet of zero flow area left open (overflow pipe reopened by a control rule; v1.2 strands 14.8 cfs and floods 3.718 ac-ft)',
+              f'flooding HEAD {flood(h)}, CAPACITY {flood(c2)}, AREA {flood(a3)} ac-ft (the 40 closed minutes); largest allocation gap {gap:.2g} cfs', ok])
+
 # 7e. v1.3 options in WebAssembly, a quick subset (tools/v13_wasm_check.js runs 272)
 p = sh(['node', '-e', '''
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');const R=process.argv[1],B=process.argv[2];

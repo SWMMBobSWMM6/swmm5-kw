@@ -485,8 +485,9 @@ All from `tools/v13_features.py` on `tests/v13/` and `models/` (native musl buil
   KINWAVE stops at a fork with a DUMMY outlet (ERROR 133), and DUMMY runs it (continuity −3.90%).
 * **FLAT**, below, and in the corpus ([VERIFICATION.md](VERIFICATION.md)).
 * **LOOP_SCOPE** writes the same bytes on every loop network tried; it saved 5% to 9% of the run
-  time on OWA user5 (medians of seven runs, two sessions on a busy two-core machine: 1,545 to 1,464 ms
-  and 1,522 to 1,390 ms) and 4% to 7% on `loop_tree.inp`, nothing measurable on the small loops. The snapshot, the restore and the
+  time on OWA user5 (medians of seven runs, three sessions on a busy two-core machine: 1,545 to 1,464 ms,
+  1,522 to 1,390 ms and 1,519 to 1,396 ms) and 2% to 7% on `loop_tree.inp`, nothing measurable on the
+  small loops. The snapshot, the restore and the
   per-step work outside the sweep still touch every node and link, and mean sweeps were 1.1 to 2.3.
 * **WEIGHTED_CUTS**: on the shipped loops the stock rule already cuts the relief pipe, so the bytes
   do not change. Rename `loopactive.inp`'s J1 to K1 (`tests/v13/loopactive_renamed.inp`) and the
@@ -539,6 +540,47 @@ passed-through ones (ft³), steps with adverse head around a loop, the largest s
 conduit steps STRICT_KW changed, the most water one of them would have made or lost in stock (ft³),
 junctions with a DUMMY outlet, AREA steps allocated by HEAD, outlet allocations limited by inlet
 control.
+
+### The v1.2.1 fix, folded into v1.3 (11 December 2026)
+
+Found in another session and sent by Bob as `kw-v1.2-to-v1.2.1-kwmod.patch` (kept as
+[`patch/kw-v1.2-to-v1.2.1.patch`](../patch/kw-v1.2-to-v1.2.1.patch)). Under AREA, the water-filling
+loop in `allocate()` stopped as soon as every outlet still open had zero weight, and in v1.2 it read:
+
+```c
+        for ( iter = 0; iter < nOut + 1 && remaining > 0.0; iter++ )
+        {
+            ...
+            if ( wSum <= 0.0 ) break;
+```
+
+An outlet's AREA weight is its flow area from the last step. One that took nothing last step has
+none, and AREA never gives it any again unless every outlet is dry (the cold start, which falls
+back to CAPACITY). So when the outlets with area are all at capacity, the rest of the inflow was
+left at the junction although an open outlet could take it. `tests/v13/area_reopened.inp` shows
+it: a control rule closes a 3 ft overflow pipe for the first 40 minutes and then opens it; under
+AREA in v1.2 the allocation leaves 14.8 cfs behind and the junction floods 3.718 ac-ft, against
+0.402 ac-ft (the 40 closed minutes) under HEAD and CAPACITY. The fix weighs what is left by
+capacity once no open outlet has area, and allows twice the passes for the switch:
+
+```c
+        for ( iter = 0; iter < 2 * nOut + 2 && remaining > 0.0; iter++ )
+        ...
+            if ( wSum <= 0.0 )
+            {
+                if ( useArea ) { useArea = 0; continue; }
+                break;
+            }
+```
+
+With it AREA floods 0.402 ac-ft, the same as HEAD and CAPACITY, and the largest allocation gap is
+3.6e-15 cfs (new gate in `tools/gates.py`). It fires on one shipped network too: OWA `user2.inp`
+under STEADY with AREA, loops and reversal, where v1.2 left up to 796 cfs unallocated at a junction
+and flooded 34.253 ac-ft; with the fix, 2.3e-13 cfs and 16.187 ac-ft. No other of the 830 run pairs
+in `tools/v13_null.py` changes. AREA_GATE already avoided the case, by allocating such a step by
+HEAD. The fix is in v1.3 (report line `KW/SF extension v1.3`, wasm `24252951…`), and on its
+own as v1.2.1, branch `v1.2.1`: v1.2 plus the patch, wasm `6cebfe84…`, every v1.2 gate and the new
+one passing, its report still stamped v1.2 until Bob numbers it.
 
 ### What the suggestion list had wrong
 
